@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Marquee Hero",
+  "theme": "console",
+  "axes": "light/grotesk-sans/chromatic-blue",
+  "hero": "Banner",
+  "nav": "hairline panel cut into cells, sticky",
+  "footer": "mast",
+  "imagery": "the product facts built as a diff; one photograph (founder, user-supplied); client marks",
+  "photos": [],
+  "entry": "diff panel (pilot struck through beside production)",
+  "fingerprint": "marquee-banner/diff/rows/figures+index+case/trail-band+statement/split+rail+logos/faq-rows/form-band/mast",
+  "sections": [
+   "Hero (Banner, poster type)",
+   "Diff (signature)",
+   "Rows (services beside the claim and AWS badge)",
+   "Figures, Index (nine case studies), Split (one case opened as a reading and record)",
+   "Trail on a band, Statement (guarantee)",
+   "Split (founder) and Rail (client quotes) and logo row",
+   "Rows (questions as disclosures)",
+   "Form band (booking, facts, readiness check)",
+   "Footer mast"
+  ],
+  "signature": "the pilot struck through beside the production system, one diff panel",
+  "waived": [],
+  "prompt": "AI engineering studio home page: founders and CTOs with a pilot that works in a demo; book a scoping call",
+  "route": "/hallmark",
+  "draw": "d8129a",
+  "date": "2026-12-03"
+ }
+]

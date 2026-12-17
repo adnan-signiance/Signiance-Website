@@ -1,0 +1,57 @@
+/* Scoped to the page's root (.hm), not :root: this route shares the document with the rest of the
+   site, so the tokens apply only inside the redesign and nothing leaks to other pages. */
+.hm {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-poster: clamp(3.25rem, 10vw, 9rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Console, the paper colourway, re-anchored on the Signiance blue (hue 265, from --blue-500 #193daa in
+     app/globals.css). Neutrals lean toward that hue, as the brand's own home palette does. */
+  --color-paper: oklch(97.4% 0.006 265);
+  --color-paper-2: oklch(99.4% 0.003 265);
+  --color-paper-3: oklch(94.2% 0.012 265);
+  --color-ink: oklch(18.9% 0.058 267);
+  --color-ink-2: oklch(31% 0.045 266);
+  --color-muted: oklch(46% 0.03 265);
+  --color-rule: oklch(88.5% 0.018 265);
+  --color-rule-2: oklch(76% 0.03 265);
+
+  /* The brand blue is the accent: the one primary control, the current state, a link on hover. */
+  --color-accent: oklch(41.2% 0.179 265);
+  --color-accent-hover: oklch(34.8% 0.147 265.8);
+  --color-accent-ink: oklch(99.2% 0.003 265);
+  --color-accent-soft: oklch(96.1% 0.013 266.7);
+  --color-focus: oklch(41.2% 0.179 265);
+
+  /* Console keeps a second signal for a person (amber); here it marks a human sign-off only. */
+  --color-person: oklch(50% 0.12 65);
+  --color-ok: oklch(45% 0.11 150); --color-ok-soft: oklch(96.2% 0.03 150);
+  --color-bad: oklch(50% 0.16 25); --color-bad-soft: oklch(96.4% 0.018 25);
+  --color-error: oklch(50% 0.16 25); --color-success: oklch(45% 0.11 150);
+
+  /* Fonts come from next/font on the page (Host Grotesk, Atkinson Hyperlegible Mono). The site-wide
+     names are pointed at them inside this root, so the reused contact form speaks the same face. */
+  --font-display: var(--font-hm-grotesk, "Host Grotesk"), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-sans: var(--font-display);
+  --font-outlier: var(--font-hm-mono, "Atkinson Hyperlegible Mono"), ui-monospace, monospace;
+
+  --radius-card: 10px; --radius-pill: 6px; --radius-chip: 4px; --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.03em; --tracking-poster: -0.045em; --display-weight: 500;
+
+  /* The site's own names, which the reused booking widget and form read. */
+  --color-white: var(--color-paper-2);
+  --color-text: var(--color-ink-2);
+  --color-ink-soft: var(--color-ink-2);
+  --color-line: var(--color-rule);
+  --color-border-ui: var(--color-rule-2);
+  --color-danger: var(--color-bad);
+}

@@ -727,8 +727,8 @@ a {
   --dot: var(--color-accent);
   --gap-top: var(--color-white);
   --gap-bottom: var(--color-white);
-  --line-hi: var(--blue-200);
-  --line-lo: var(--blue-100);
+  --line-hi: var(--blue-300);
+  --line-lo: color-mix(in srgb, var(--blue-100) 45%, white);
   --run: 9px;
   --cx: 8.5px;
   --cy: 7.5px;

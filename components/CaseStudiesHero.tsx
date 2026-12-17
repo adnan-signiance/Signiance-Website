@@ -54,7 +54,8 @@ export default function CaseStudiesHero({ featured }: { featured?: CaseStudyEntr
                 flexDirection: "column",
                 justifyContent: "center",
                 padding: "0 40px",
-                maxWidth: 620,
+                // Wide enough for the featured title to stay on two lines at the 48px title step.
+                maxWidth: 700,
               }}
             >
               <p style={{ margin: 0, fontSize: "var(--fs-base)", fontWeight: 500, color: "var(--color-on-dark-muted)" }}>

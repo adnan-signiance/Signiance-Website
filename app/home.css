@@ -212,14 +212,16 @@
 /* The positioning claim is a full field, not another bordered text section. */
 .hp-home .home-why {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  /* Even halves: at the 48px title size the claim needs about 600px to sit on two lines. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 32px var(--sp-column);
   background: var(--color-accent);
   color: var(--color-white);
 }
 
 .hp-home .home-why .section-label {
-  max-width: 20ch;
+  /* The column sets the measure: a 20ch cap broke the claim onto three lines at the 48px title size. */
+  max-width: none;
   margin: 0;
   color: var(--color-white);
 }
