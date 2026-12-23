@@ -6,6 +6,8 @@ import MethodMock from "./MethodMocks";
 import { RevealHeading } from "./Reveal";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { steps } from "@/lib/data";
+import Icon from "./Icon";
+import { NavArrowDown, CheckCircleSolid } from "iconoir-react";
 
 const COUNT = steps.length;
 
@@ -146,17 +148,12 @@ export default function HowWeWorkSlides() {
                           <span className="hw-pane-title">{st.title}</span>
                         </span>
                         {/* Finished steps are ticked off. */}
-                        <svg className="hw-step-done" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                          <circle cx="9" cy="9" r="8.25" fill="currentColor" />
-                          <path d="m5.4 9.3 2.5 2.5 4.7-5.2" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        <Icon as={CheckCircleSolid} size={18} className="hw-step-done" />
                       </button>
                       {/* A joint on the divider below, pointing on to the next step. */}
                       {i < COUNT - 1 && (
                         <span className="hw-step-joint" aria-hidden="true">
-                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                            <path d="M6 2v7m0 0L3 6.2M6 9l3-2.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
+                          <Icon as={NavArrowDown} size={14} />
                         </span>
                       )}
                     </li>
@@ -186,9 +183,7 @@ export default function HowWeWorkSlides() {
                         <span className="hw-panel-next" aria-hidden="true">
                           <span className="hw-panel-next-label">Next</span>
                           <span className="hw-panel-next-title">{next.title}</span>
-                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                            <path d="M7 2.5v8m0 0L3.8 7.4M7 10.5l3.2-3.1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
+                          <Icon as={NavArrowDown} size={16} />
                         </span>
                       )}
                     </div>

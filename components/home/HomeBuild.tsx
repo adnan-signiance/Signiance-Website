@@ -1,29 +1,28 @@
 import Link from "next/link";
 import Section from "./Section";
-import { AgentTrace, CitedAnswer, DraftReply, OnCall, Pipeline, ReadOut } from "./Fragments";
+import { OnCallArt, SERVICE_ART } from "../iso/art";
 import { services } from "@/lib/data";
 
-const FRAGMENTS: Record<string, () => React.ReactElement> = {
-  "agentic-ai-development": AgentTrace,
-  "gen-ai-rag-solutions": CitedAnswer,
-  "ai-poc-mvp-development": ReadOut,
-  "copilots-conversational-ai": DraftReply,
-  "cloud-architecture-devops": Pipeline,
+/** Each practice said as what it does for the reader; the page behind it carries the practice's own name. */
+const PLAIN: Record<string, string> = {
+  "agentic-ai-development": "Hand routine work to AI agents",
+  "gen-ai-rag-solutions": "Get answers from your own files",
+  "ai-poc-mvp-development": "Test your idea in weeks",
+  "copilots-conversational-ai": "Put an assistant in your product",
+  "cloud-architecture-devops": "Build on a cloud that holds up",
 };
+const GROUND = ["", " iso--dark", "", " iso--volt", "", " iso--ink"];
 
-/**
- * The five practices and the run plan, each cell holding an example screen of the system it ships. The
- * fragments alternate top and bottom across the rows, so they form a checkerboard.
- */
+/** The five practices and the run plan: one plain title and one picture each. */
 export default function HomeBuild() {
   const cells = [
-    ...services.map((s) => ({ key: s.id, href: `/services/${s.slug}`, title: s.homeTitle ?? s.title, body: s.body, Frag: FRAGMENTS[s.slug] })),
+    ...services.map((s) => ({ key: s.id, href: `/services/${s.slug}`, title: PLAIN[s.slug] ?? s.title, body: s.body, Art: SERVICE_ART[s.slug] })),
     {
       key: "run",
       href: "/how-we-work",
-      title: "Running it for you",
+      title: "Keep it all running",
       body: "Monitoring, eval regression, model upgrades, cost tuning and on-call, on a monthly plan. Or take the code and runbook and run it yourselves.",
-      Frag: OnCall,
+      Art: OnCallArt,
     },
   ];
 
@@ -38,22 +37,19 @@ export default function HomeBuild() {
         </Link>
       </div>
       <div className="hv-cells">
-        {cells.map(({ key, href, title, body, Frag }, i) => {
-          const flip = (i < 3 ? i % 2 === 1 : i % 2 === 0) ? " hv-cell--flip" : "";
-          return (
-            <article key={key} className={`hv-cell${flip}`} data-r style={{ "--d": `${(i % 3) * 80}ms` } as React.CSSProperties}>
-              <div className="hv-cell-text">
-                <h3 className="hv-h3">
-                  <Link href={href} className="hv-cell-link">
-                    {title}
-                  </Link>
-                </h3>
-                <p>{body}</p>
-              </div>
-              <div className="hv-cell-frag">{Frag ? <Frag /> : null}</div>
-            </article>
-          );
-        })}
+        {cells.map(({ key, href, title, body, Art }, i) => (
+          <article key={key} className={`hv-cell hv-cell--${i}`} data-r style={{ "--d": `${(i % 3) * 80}ms` } as React.CSSProperties}>
+            <div className="hv-cell-art">{Art ? <Art className={GROUND[i]?.trim()} /> : null}</div>
+            <div className="hv-cell-text">
+              <h3 className="hv-h3">
+                <Link href={href} className="hv-cell-link">
+                  {title}
+                </Link>
+              </h3>
+              <p>{body}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </Section>
   );

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import PageHero from "@/components/PageHero";
+import { AnswersArt } from "@/components/iso/art";
 import CtaArrow from "@/components/CtaArrow";
+import Icon from "./Icon";
+import { NavArrowRight } from "iconoir-react";
 
 /**
  * Shown at /blog until the first post is published in the CMS. The page that
@@ -13,6 +16,7 @@ export default function BlogComingSoon() {
     <PageShell>
       <PageHero
         title="Field notes, coming soon"
+        art={<AnswersArt />}
         lead={
           <p>
             We&apos;re putting together writing on shipping cloud infrastructure and production AI, from the engagements
@@ -24,19 +28,19 @@ export default function BlogComingSoon() {
             <li>
               <Link href="/case-studies">
                 <span>Case studies</span>
-                <span aria-hidden="true">&rarr;</span>
+                <Icon as={NavArrowRight} size={16} />
               </Link>
             </li>
             <li>
               <Link href="/how-we-work">
                 <span>How we work</span>
-                <span aria-hidden="true">&rarr;</span>
+                <Icon as={NavArrowRight} size={16} />
               </Link>
             </li>
             <li>
               <Link href="/services">
                 <span>Services</span>
-                <span aria-hidden="true">&rarr;</span>
+                <Icon as={NavArrowRight} size={16} />
               </Link>
             </li>
           </ul>

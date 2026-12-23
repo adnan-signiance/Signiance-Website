@@ -7,6 +7,8 @@ import { RevealGroup, RevealHeading } from "./Reveal";
 import ServiceArt from "./ServiceArt";
 import { staggerItem } from "@/lib/motion";
 import { services } from "@/lib/data";
+import Icon from "./Icon";
+import { NavArrowRight } from "iconoir-react";
 
 // Each cell is a Next <Link>, so it is made a motion component once here, not on every render.
 const MotionLink = m.create(Link);
@@ -83,9 +85,7 @@ export default function Services() {
                 <p className="grid-services-body">{sv.body}</p>
               </div>
               <span className="grid-services-arrow" aria-hidden="true">
-                <svg width="15" height="18" viewBox="0 0 12 14" fill="none">
-                  <path d="M4 3 8 7 4 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <Icon as={NavArrowRight} size={18} />
               </span>
             </MotionLink>
           );

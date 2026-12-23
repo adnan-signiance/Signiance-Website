@@ -3,6 +3,8 @@ import CornerDots from "./CornerDots";
 import CaseStudies from "./CaseStudies";
 import { getCaseStudies, pickHome } from "@/lib/content/caseStudies";
 import { RevealHeading } from "./Reveal";
+import Icon from "./Icon";
+import { NavArrowRight } from "iconoir-react";
 
 export default async function CaseStudiesSection() {
   const entries = pickHome(await getCaseStudies());
@@ -34,15 +36,11 @@ export default async function CaseStudiesSection() {
         </div>
         <Link href="/case-studies" className="btn-primary cs-cta-head">
           <span className="btn-primary-arrow-in">
-            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-              <path d="M3 2.5 7 6 3 9.5" stroke="var(--color-tint)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon as={NavArrowRight} size={14} style={{ color: "var(--color-tint)" }} />
           </span>
           <span className="btn-primary-label">See all case studies</span>
           <span className="btn-primary-arrow-out">
-            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-              <path d="M3 2.5 7 6 3 9.5" stroke="var(--color-tint)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon as={NavArrowRight} size={14} style={{ color: "var(--color-tint)" }} />
           </span>
         </Link>
       </div>
@@ -57,15 +55,11 @@ export default async function CaseStudiesSection() {
       <div className="cs-cta-foot">
         <Link href="/case-studies" className="btn-primary">
           <span className="btn-primary-arrow-in">
-            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-              <path d="M3 2.5 7 6 3 9.5" stroke="var(--color-tint)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon as={NavArrowRight} size={14} style={{ color: "var(--color-tint)" }} />
           </span>
           <span className="btn-primary-label">See all case studies</span>
           <span className="btn-primary-arrow-out">
-            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-              <path d="M3 2.5 7 6 3 9.5" stroke="var(--color-tint)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon as={NavArrowRight} size={14} style={{ color: "var(--color-tint)" }} />
           </span>
         </Link>
       </div>

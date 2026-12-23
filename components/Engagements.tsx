@@ -2,6 +2,8 @@ import Link from "next/link";
 import CornerDots from "./CornerDots";
 import { Reveal, RevealGroup, RevealHeading, RevealItem } from "./Reveal";
 import { models } from "@/lib/data";
+import Icon from "./Icon";
+import { Check, Clock, NavArrowRight } from "iconoir-react";
 
 export default function Engagements() {
   return (
@@ -91,10 +93,7 @@ export default function Engagements() {
                 <span style={{ fontSize: "var(--fs-sm)", fontWeight: 600, color: "var(--color-accent)", whiteSpace: "nowrap" }}>{m.badge}</span>
               </div>
               <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center", gap: 8, fontSize: "var(--fs-base)", fontWeight: 500, color: "var(--color-ink)" }}>
-                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <circle cx="7" cy="7" r="5.4" stroke="var(--color-accent)" strokeWidth="1.2" />
-                  <path d="M7 4.2V7l2 1.4" stroke="var(--color-accent)" strokeWidth="1.2" strokeLinecap="round" />
-                </svg>
+                <Icon as={Clock} size={16} style={{ color: "var(--color-accent)" }} />
                 <span style={{ whiteSpace: "nowrap" }}>{m.duration}</span>
               </div>
               <p style={{ flex: "0 0 auto", margin: 0, fontSize: "var(--fs-base)", lineHeight: 1.6, color: "var(--color-text)" }}>{m.body}</p>
@@ -110,9 +109,7 @@ export default function Engagements() {
               >
                 {m.includes.map((i) => (
                   <div key={i} style={{ flex: "0 0 auto", display: "flex", gap: 9, alignItems: "flex-start", fontSize: "var(--fs-base)", lineHeight: 1.5, color: "var(--color-ink-soft)" }}>
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" style={{ flex: "0 0 auto", marginTop: 4 }}>
-                      <path d="M2 6.4 4.4 8.8 10 3.2" stroke="var(--color-accent)" strokeWidth="1.4" strokeLinecap="round" />
-                    </svg>
+                    <Icon as={Check} size={16} style={{ flex: "0 0 auto", marginTop: 3, color: "var(--color-accent)" }} />
                     <span>{i}</span>
                   </div>
                 ))}
@@ -122,15 +119,11 @@ export default function Engagements() {
                   where that anchor has no target. */}
               <Link href="/#contact" className="btn-primary" style={{ marginTop: "auto", alignSelf: "flex-start" }}>
                 <span className="btn-primary-arrow-in">
-                  <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-                    <path d="M3 2.5 7 6 3 9.5" stroke="var(--color-tint)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <Icon as={NavArrowRight} size={14} style={{ color: "var(--color-tint)" }} />
                 </span>
                 <span className="btn-primary-label">{m.cta}</span>
                 <span className="btn-primary-arrow-out">
-                  <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-                    <path d="M3 2.5 7 6 3 9.5" stroke="var(--color-tint)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <Icon as={NavArrowRight} size={14} style={{ color: "var(--color-tint)" }} />
                 </span>
               </Link>
             </RevealItem>

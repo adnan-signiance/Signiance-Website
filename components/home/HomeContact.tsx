@@ -5,6 +5,7 @@ import { useState } from "react";
 import Section from "./Section";
 import CalBooking from "@/components/CalBooking";
 import ContactForm from "@/components/ContactForm";
+import { MeetingArt } from "@/components/iso/art";
 import { booking, contactEmail, READINESS_HREF } from "@/lib/data";
 import { useConsent } from "@/lib/consent";
 import { PHOTO_CREDITS } from "./credits";
@@ -49,6 +50,9 @@ export default function HomeContact() {
             <span className="hv-way-t">Not ready for a call?</span>
             <span className="hv-way-n">Take the readiness check: reliability, evals, observability, cost and security, scored in 5 minutes.</span>
           </Link>
+        </div>
+        <div className="hv-contact-art iso-hover">
+          <MeetingArt className="iso--dark" />
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+import { CoinsArt } from "@/components/iso/art";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/PageShell";
@@ -18,6 +19,7 @@ export default function GuaranteePage() {
     <PageShell>
       <LegalPage
         eyebrow="Guarantee"
+        art={<CoinsArt />}
         title="How the guarantee works"
         updated="October 28, 2026"
         intro="We'll cut your AI inference bill by 30% in 30 days, measured against your current baseline. If we don't hit it, you don't pay. These are the terms behind that sentence."

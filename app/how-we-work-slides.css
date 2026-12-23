@@ -296,7 +296,7 @@
 .hw-panel-week {
   display: inline-block;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--color-tint);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -668,7 +668,7 @@
 
 .hw-doc-tag {
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--color-tint);
   font-size: var(--fs-xs);
   color: var(--color-text);
@@ -727,7 +727,7 @@
 
 .hw-doc-pill {
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--color-tint);
   font-weight: 600;
 }
@@ -808,13 +808,13 @@
 .hw-doc-seg {
   display: inline-flex;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--color-tint);
 }
 
 .hw-doc-seg span {
   padding: 3px 14px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-weight: 600;
   color: var(--color-text);
 }

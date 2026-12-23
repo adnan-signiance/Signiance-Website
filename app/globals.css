@@ -85,9 +85,9 @@
 
   /* Radii. Sixteen distinct values were in use; these three cover every case:
      sm for tight chrome, md for cards and panels, pill for buttons. */
-  --radius-sm: 4px;
-  --radius-md: 12px;
-  --radius-pill: 999px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 4px;
 
   /* ------------------------------------------------------------------ TOKENS-END */
 
@@ -250,7 +250,7 @@ a {
   color: var(--color-white);
   background: var(--color-accent);
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 4px;
   white-space: nowrap;
   border: none;
   cursor: pointer;
@@ -262,6 +262,14 @@ a {
 }
 
 /* Arrow that sits before the text — hidden at rest, slides in from the left on hover */
+/* The chevrons are 14px Iconoir glyphs in 10px slots: centre them (the glyph's ink is 4px wide). */
+.btn-primary-arrow-in svg,
+.btn-primary-arrow-out svg {
+  flex: none;
+  max-width: none;
+  margin-inline: -2px;
+}
+
 .btn-primary-arrow-in {
   display: inline-flex;
   align-items: center;
@@ -340,7 +348,7 @@ a {
   color: var(--color-white);
   background: var(--color-accent);
   padding: 11px 22px;
-  border-radius: 999px;
+  border-radius: 4px;
   white-space: nowrap;
   overflow: hidden;
   /* This class is also put on a real <button> (the enquiry form), which would
@@ -366,7 +374,7 @@ a {
   background: var(--color-white);
   border: 1px solid var(--color-border-ui);
   padding: 11px 22px;
-  border-radius: 999px;
+  border-radius: 4px;
   white-space: nowrap;
   overflow: hidden;
   transition: border-color 0.2s ease;
@@ -922,7 +930,7 @@ a {
   position: relative;
   width: clamp(240px, 24vw, 320px);
   aspect-ratio: 1 / 1;
-  border-radius: 14px;
+  border-radius: 6px;
   overflow: hidden;
   background: var(--color-navy);
 }
@@ -1588,7 +1596,7 @@ a {
   }
 }
 
-/* Footer: the brand and the link columns in one band, a legal row under it, then the name. */
+/* Footer: the brand and the link columns in one band, a legal row under it. */
 .footer-main {
   position: relative;
   display: grid;
@@ -1635,37 +1643,6 @@ a {
   display: flex;
   flex-direction: column;
   gap: 9px;
-}
-
-/* The company name as the last thing on the page: the display face, sized so the word spans the content
-   width (the container's own width is the unit, so it holds at every screen size), cut off about
-   halfway down its letters by the foot of the page and faded out toward the cut. */
-.footer-wordmark {
-  container-type: inline-size;
-  padding: 0 var(--pad-x);
-}
-
-.fw-clip {
-  height: 14.3cqw;
-  overflow: hidden;
-}
-
-/* The gradient is laid over the whole line box, of which the clip shows the upper 62%, so it ends on
-   a mid blue at the cut and the word keeps its colour all the way down. */
-.fw-text {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 26.6cqw;
-  font-weight: 500;
-  line-height: 0.86;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  color: var(--color-accent);
-  background: linear-gradient(to bottom, var(--blue-500) 0%, var(--blue-400) 38%, var(--blue-300) 62%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  user-select: none;
 }
 
 .footer-bottom {
@@ -1805,7 +1782,7 @@ a {
 
 .cs-detail-facts {
   border: 1px solid var(--color-line);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 22px;
   height: fit-content;
 }
@@ -1875,7 +1852,7 @@ a {
   width: min(100%, 380px);
   aspect-ratio: 1 / 1.08;
   overflow: hidden;
-  border-radius: var(--radius-card, 16px);
+  border-radius: var(--radius-card, 6px);
 }
 
 .founders-note-photo img {
@@ -1994,7 +1971,7 @@ a {
   flex-wrap: wrap;
   padding: 6px;
   background: var(--color-warm-alt);
-  border-radius: 999px;
+  border-radius: 4px;
   width: fit-content;
 }
 
@@ -2007,7 +1984,7 @@ a {
   font-size: var(--fs-sm);
   font-weight: 500;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: none;
   background: transparent;
   color: var(--color-text-soft);
@@ -2040,7 +2017,7 @@ a {
   font-size: var(--fs-xs);
   font-weight: 500;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 1px solid var(--color-line-ui);
   color: var(--color-text);
   background: var(--color-white);
@@ -2082,7 +2059,7 @@ a {
   max-height: 640px;
   overflow-y: auto;
   border: 1px solid var(--color-line);
-  border-radius: 16px;
+  border-radius: 6px;
   background: var(--color-white);
 }
 
@@ -2249,6 +2226,12 @@ a {
   filter: grayscale(0);
 }
 
+.case-cell-plate {
+  position: absolute;
+  inset: 0;
+  padding-bottom: 40%;
+}
+
 .case-cell-scrim {
   position: absolute;
   inset: 0;
@@ -2330,7 +2313,7 @@ a {
   display: inline-flex;
   align-items: center;
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--color-white);
   color: var(--color-ink);
   font-size: var(--fs-xs);
@@ -2501,8 +2484,7 @@ a {
 @media (max-width: 640px) {
   .btn-hero-primary,
   .btn-hero-outline {
-    padding: 9px 18px;
-    font-size: var(--fs-sm);
+    padding: 0 20px;
   }
 }
 
@@ -3099,19 +3081,10 @@ section:has(+ .sec-split.home-why) > .corner-dot {
   transition: transform 0.7s cubic-bezier(0.22, 0.9, 0.24, 1);
 }
 
-.cs-card-media--plain {
-  display: grid;
-  place-items: center;
-  background: var(--color-accent);
-}
-
-.cs-card-figure {
-  font-family: var(--font-display);
-  font-size: var(--fs-figure-sm);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
-  color: var(--color-white);
+.cs-card-media--plain .iso-plate {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
 }
 
 .cs-card-meta {

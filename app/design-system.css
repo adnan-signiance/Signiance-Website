@@ -1,0 +1,625 @@
+/* THE SIGNIANCE DESIGN SYSTEM, applied to the site.
+   Source: the "Signiance" design-system artifact (claude.ai/artifact/CWwGfCyuK2FZy89SnUQ472, version
+   1797668585-376b), project/tokens.css and README.md. Its tokens are copied below under a --ds- prefix
+   (its own names, such as --ink and --accent, already mean other things inside the home page), and the
+   site's existing colour layer is pointed at them, so every page takes the system without its markup
+   changing. Loaded after palette-home.css in app/layout.tsx, so it wins over both palettes.
+
+   What the system sets: Bone paper (never pure white), green-black Ink, Pine as the brand colour on actions
+   and links, Volt and Ember kept for rare highlights, warm hairlines, soft corners. Fonts are unchanged:
+   the system's Bricolage Grotesque and Geist are already the site's faces (next/font). */
+
+/* ------------------------------------------------------------------ the system's tokens (light theme) */
+:root {
+  --ds-bg: #f6f4ee; /* Bone */
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #ece9e0;
+  --ds-line: #dcd8cc;
+  --ds-ink: #0d1a15;
+  --ds-ink-muted: #56605b;
+  --ds-brand: #134e3a; /* Pine */
+  --ds-on-brand: #f6f4ee;
+  --ds-brand-soft: #dcebe3;
+  --ds-brand-dark: #6fd3a8; /* Pine as the system sets it on a dark ground */
+  --ds-accent: #d4f24a; /* Volt: a fill under ink, never text on a light ground */
+  --ds-ember: #ff6b3d;
+  --ds-on-accent: #0d1a15;
+  --ds-danger: #b42318;
+  --ds-night: #0d1210;
+
+  --ds-radius-sm: 2px;
+  --ds-radius-md: 4px;
+  --ds-radius-lg: 6px;
+  --ds-radius-xl: 8px;
+  --ds-radius-2xl: 32px;
+  --ds-radius-full: 999px;
+
+  /* ---------------------------------------------------------------- the site's ramp, now Pine
+     The site names its brand ramp --blue-50 to --blue-900 and uses every step by role (tints, hairlines,
+     muted text on dark, the action, its hover, the dark field, ink). Each step is re-pointed at the
+     system's green, with its own values at the anchors: brand-soft at 100, Pine at 500, Pine-on-dark at
+     400, Ink at 900. The names stay so no markup or stylesheet has to change. */
+  --blue-50: #edf4f0;
+  --blue-100: var(--ds-brand-soft);
+  --blue-200: #b3d4c4;
+  --blue-300: #7fb59c;
+  --blue-400: var(--ds-brand-dark);
+  --blue-500: var(--ds-brand);
+  --blue-600: #0f4030;
+  --blue-700: #0c3426;
+  --blue-800: #13261e;
+  --blue-900: var(--ds-ink);
+
+  /* ---------------------------------------------------------------- the site's semantic colours */
+  --color-white: var(--ds-bg); /* every "white" ground is Bone; text on dark fields becomes on-brand Bone */
+  --color-tint: var(--blue-50);
+  --color-warm: #efece4;
+  --color-warm-alt: var(--ds-surface-sunken);
+  --color-spot: rgba(19, 78, 58, 0.07);
+
+  --color-accent-faint: var(--blue-100);
+  --color-accent-pale: var(--blue-200);
+  --color-accent-lighter: var(--blue-300);
+  --color-accent-light: var(--blue-300);
+  --color-accent-mid: var(--blue-600);
+  --color-accent: var(--ds-brand);
+  --color-accent-strong: var(--blue-600);
+  --color-accent-deep: var(--blue-700);
+  --color-navy: var(--blue-800);
+  --color-on-dark-muted: var(--blue-200);
+  --color-numeral: var(--blue-300);
+
+  --color-ink: var(--ds-ink);
+  --color-ink-soft: color-mix(in srgb, var(--ds-ink) 90%, var(--ds-bg));
+  --color-text: color-mix(in srgb, var(--ds-ink) 82%, var(--ds-bg));
+  --color-text-soft: var(--ds-ink-muted);
+  --color-muted: var(--ds-ink-muted);
+
+  --color-line: var(--ds-line);
+  --color-line-strong: var(--ds-line);
+  --color-line-ui: var(--ds-line);
+  --color-dot: var(--blue-300);
+  --color-danger: var(--ds-danger);
+}
+
+/* The home palette (palette-home.css) derives its neutrals from the ramp mixed toward white; on Bone they
+   take the system's own neutrals instead. */
+.page-frame--home {
+  --color-ink-soft: color-mix(in srgb, var(--ds-ink) 90%, var(--ds-bg));
+  --color-text: color-mix(in srgb, var(--ds-ink) 82%, var(--ds-bg));
+  --color-text-soft: var(--ds-ink-muted);
+  --color-muted: var(--ds-ink-muted);
+  --color-line: var(--ds-line);
+  --color-line-strong: var(--ds-line);
+  --color-line-ui: var(--ds-line);
+}
+
+/* The home board: cards sit on Bone as white surfaces, the dark fields are the system's Night-green, and
+   the corners take the system's card radius. Prefixed with .page-frame because the home stylesheet loads
+   after this file and sets the same tokens on .hv. */
+.page-frame .hv {
+  --ground: var(--ds-bg);
+  --paper: var(--ds-surface);
+  --ink-soft: color-mix(in srgb, var(--ds-ink) 78%, var(--ds-bg));
+  --hv-r: var(--ds-radius-lg);
+  /* The board fills some tiles with --mid under Bone text; the system's light Pine-on-dark is too pale for
+     that, so the fill is a mid Pine that keeps Bone text at 4.7:1. */
+  --mid: #2f7a5c;
+}
+
+/* Focus: the system's Pine outline; on Pine fills a Volt halo keeps it visible. */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--ds-brand);
+}
+.hv-hero-btn:focus-visible {
+  outline: 2px solid var(--ds-brand);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ds-accent);
+}
+
+/* Buttons ------------------------------------------------------------------
+   One button, two sizes, one corner. Everything that acts like a button takes
+   its height, type and padding from here, whichever stylesheet drew it first.
+   - Default: 48px tall, 16px text, 24px side padding (page and hero actions).
+   - Compact: 40px tall, 14px text, 16px side padding (header, cards, cookie bar).
+   Corners are the system's small radius: close to a rectangle, never a pill. */
+:root {
+  --btn-pad: 24px;
+  --btn-fs: 16px;
+  --btn-pad-sm: 16px;
+  --btn-fs-sm: 14px;
+  --btn-r: var(--ds-radius-md);
+}
+
+html body :is(.btn-primary, .btn-hero-primary, .btn-hero-outline, .hv-btn, .hv-hero-btn) {
+  min-height: var(--btn-h, 48px);
+  padding: 0 var(--btn-pad);
+  justify-content: center;
+  font-size: var(--btn-fs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  border-radius: var(--btn-r);
+}
+
+html body :is(.case-cell-cta, .cookie-consent-accept, .cookie-consent-decline),
+html body .page-frame .site-cta,
+html body .site-header .site-cta {
+  min-height: var(--btn-h-sm, 40px);
+  padding: 0 var(--btn-pad-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--btn-fs-sm);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  border-radius: var(--btn-r);
+}
+
+/* Navigation ---------------------------------------------------------------
+   A 72px Bone bar in three parts: the logo on the left, the four links centred
+   on the page, the one action on the right. Links sit on a 36px target that
+   takes a tone step under the pointer; the page you are on keeps that tone and
+   a short Pine bar. Over a dark section the bar turns Pine and the action Volt.
+   The menus are white sheets that float under the bar: Services is a three-part
+   panel (the practices, the one you point at with a real result, a foot row),
+   Resources a short list with a line under each item. */
+html body .page-frame,
+html body .site-header {
+  --header-h: 72px;
+}
+html body .site-header {
+  --hdr-fg: var(--ds-ink);
+  --hdr-soft: color-mix(in srgb, var(--ds-ink) 78%, var(--ds-bg));
+  --hdr-hi: var(--ds-ink);
+  --hdr-step: var(--ds-surface-sunken);
+  --hdr-mark: var(--ds-brand);
+  --hdr-bg: var(--ds-bg);
+}
+html body .site-header[data-tone="navy"] {
+  --hdr-fg: var(--ds-on-brand);
+  --hdr-soft: color-mix(in srgb, var(--ds-on-brand) 76%, var(--ds-brand));
+  --hdr-hi: var(--ds-on-brand);
+  --hdr-step: color-mix(in srgb, var(--ds-on-brand) 12%, var(--ds-brand));
+  --hdr-mark: var(--ds-accent);
+  --hdr-bg: var(--ds-brand);
+}
+html body .site-header .site-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  height: var(--header-h);
+  border-bottom: 1px solid var(--ds-line);
+  box-shadow: none;
+}
+html body .site-header[data-tone="navy"] .site-bar {
+  border-bottom-color: var(--ds-brand);
+}
+html body .site-header .site-bar-left {
+  display: contents;
+}
+html body .site-header .site-logo {
+  justify-self: start;
+}
+html body .site-header .site-cta,
+html body .site-header .site-toggle {
+  grid-column: 3;
+  justify-self: end;
+}
+html body .page-frame .site-links,
+html body .site-header .site-links {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* One 36px target per link. Services pairs its link with its chevron button,
+   so the pair shares one tone step. */
+html body .site-header .site-item {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--ds-radius-md);
+  transition: background-color 0.2s ease;
+}
+html body .page-frame .site-link,
+html body .site-header .site-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--ds-radius-md);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  color: var(--hdr-soft);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+html body .site-header .site-item > .site-link {
+  padding-right: 4px;
+}
+html body .site-header .site-item > .site-link--button {
+  padding-right: 12px;
+}
+html body .page-frame .site-disclosure,
+html body .site-header .site-disclosure {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  min-height: 36px;
+  margin-left: 0;
+  padding: 0 10px 0 0;
+  color: var(--hdr-soft);
+}
+html body .site-header .site-links > .site-link:hover,
+html body .site-header .site-item:hover,
+html body .site-header .site-item:has([aria-expanded="true"]) {
+  background: var(--hdr-step);
+}
+html body .site-header .site-link:hover,
+html body .site-header .site-item:hover :is(.site-link, .site-disclosure),
+html body .site-header .site-item:has([aria-expanded="true"]) :is(.site-link, .site-disclosure),
+html body .site-header .site-link.is-current {
+  color: var(--hdr-hi);
+}
+html body .site-header .site-link.is-current::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -18px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--hdr-mark);
+}
+html body .site-header .site-chevron {
+  transition: transform 0.25s var(--ease-out, ease);
+}
+html body .site-header[data-tone="navy"] .site-cta {
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+}
+html body .site-header[data-tone="navy"] .site-cta:hover {
+  background: color-mix(in srgb, var(--ds-accent) 86%, var(--ds-on-brand));
+  color: var(--ds-on-accent);
+}
+
+/* The menus: white sheets under the bar, 8px from it, small corners all round,
+   the warm line and one soft shadow because they float. */
+html body .site-header .site-panel {
+  top: calc(100% + 8px);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-xl);
+  box-shadow: 0 24px 48px -12px rgba(13, 26, 21, 0.18), 0 2px 6px rgba(13, 26, 21, 0.04);
+  overflow: hidden;
+}
+html body .site-header .site-panel::before {
+  /* Bridges the 8px gap so the pointer can travel from the link to the panel. */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -9px;
+  height: 9px;
+}
+html body .site-header .site-panel--services {
+  left: var(--pad-x);
+  right: var(--pad-x);
+}
+
+/* Services: the list, the card, the foot row. */
+html body .site-header .site-mega {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "list card" "foot foot";
+}
+html body .site-header .site-mega-list {
+  grid-area: list;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+}
+html body .site-header .site-mega-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name arrow" "blurb arrow";
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-lg);
+  color: var(--ds-ink);
+  transition: background-color 0.2s ease;
+}
+html body .site-header .site-mega-item[data-active="true"],
+html body .site-header .site-mega-item:focus-visible {
+  background: var(--ds-bg);
+}
+html body .site-header .site-mega-name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+html body .site-header .site-mega-item[data-active="true"] .site-mega-name {
+  color: var(--ds-brand);
+}
+html body .site-header .site-mega-blurb {
+  grid-area: blurb;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ds-ink-muted);
+}
+html body .site-header .site-mega-item .site-panel-arrow {
+  grid-area: arrow;
+  color: var(--ds-brand);
+}
+html body .site-header .site-mega-item[data-active="true"] .site-panel-arrow {
+  opacity: 1;
+  transform: none;
+}
+html body .site-header .site-mega-card {
+  grid-area: card;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 16px 16px 16px 0;
+  padding: 28px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-brand);
+  color: var(--ds-on-brand);
+  animation: sitePanelIn 0.35s ease both;
+}
+html body .site-header .site-mega-desc {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ds-on-brand);
+}
+html body .site-header .site-mega-result {
+  display: grid;
+  gap: 6px;
+  color: var(--ds-on-brand);
+}
+html body .site-header .site-mega-figure {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ds-accent);
+}
+html body .site-header .site-mega-figure-label {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--ds-on-brand) 78%, var(--ds-brand));
+}
+html body .site-header .site-mega-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ds-on-brand) 40%, var(--ds-brand));
+  text-underline-offset: 4px;
+}
+html body .site-header .site-mega-result:hover .site-mega-case {
+  text-decoration-color: var(--ds-accent);
+}
+html body .site-header .site-mega-foot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 32px;
+  background: var(--ds-bg);
+  font-size: 14px;
+}
+html body .site-header :is(.site-mega-all, .site-mega-note) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ds-ink-muted);
+  transition: color 0.2s ease;
+}
+html body .site-header .site-mega-all {
+  font-weight: 500;
+  color: var(--ds-ink);
+}
+html body .site-header .site-mega-note span {
+  font-weight: 500;
+  color: var(--ds-brand);
+}
+html body .site-header :is(.site-mega-all, .site-mega-note):hover {
+  color: var(--ds-brand);
+}
+html body .site-header .site-panel.is-open .site-mega-list li {
+  animation: sitePanelItem 0.4s cubic-bezier(0.22, 0.9, 0.24, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 40ms);
+}
+
+/* Resources: a short list, each item with its line underneath. */
+html body .site-header .site-panel--small {
+  width: 320px;
+  padding: 8px;
+}
+html body .page-frame .site-panel-small-item,
+html body .site-header .site-panel-small-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: var(--ds-radius-lg);
+  color: var(--ds-ink);
+}
+html body .site-header .site-panel-small-text {
+  display: grid;
+  gap: 2px;
+}
+html body .site-header .site-panel-small-label {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+html body .site-header .site-panel-small-blurb {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ds-ink-muted);
+}
+html body .site-header .site-panel-small-item:hover,
+html body .site-header .site-panel-small-item:focus-visible {
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+}
+html body .site-header .site-panel-small-item:hover .site-panel-small-label,
+html body .site-header .site-panel-small-item:focus-visible .site-panel-small-label {
+  color: var(--ds-brand);
+}
+html body .site-header .site-panel-small-item .site-panel-arrow {
+  color: var(--ds-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .site-header .site-panel.is-open .site-mega-list li,
+  html body .site-header .site-mega-card {
+    animation: none;
+  }
+}
+
+/* The phone menu: a Pine sheet, Bone links, the action in Volt. */
+@media (max-width: 1080px) {
+  html body .site-header .site-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html body .page-frame .site-links,
+  html body .site-header .site-links,
+  html body .page-frame .site-cta,
+  html body .site-header .site-cta {
+    display: none;
+  }
+  html body .site-header .site-sheet-cta {
+    display: inline-flex;
+  }
+  html body .site-header .site-toggle {
+    grid-column: 2;
+  }
+  html body .site-header .site-sheet {
+    background: var(--ds-brand);
+    color: var(--ds-on-brand);
+  }
+  html body .site-header .site-sheet .site-logo-img {
+    filter: none;
+  }
+  html body .site-header .site-sheet-link {
+    color: var(--ds-on-brand);
+  }
+  html body .site-header :is(.site-sheet-caret, .site-sheet-caret-mark) {
+    color: var(--ds-brand-dark);
+  }
+  html body .site-header .site-sheet-cta {
+    background: var(--ds-accent);
+    color: var(--ds-on-accent);
+  }
+  html body .site-header .site-sheet-cta:hover {
+    background: color-mix(in srgb, var(--ds-accent) 86%, var(--ds-on-brand));
+    color: var(--ds-on-accent);
+  }
+}
+
+/* Footer -------------------------------------------------------------------
+   The page closes on an Ink field that runs the full width of the screen: the
+   Bone logo and line, Bone column heads, softer Bone links that turn Volt
+   under the pointer, square social buttons on a tone step, and the legal row
+   in the same band with no divider. */
+html body .site-footer {
+  --ft-fg: var(--ds-bg);
+  --ft-soft: color-mix(in srgb, var(--ds-bg) 70%, var(--ds-ink));
+  --ft-line: color-mix(in srgb, var(--ds-bg) 14%, var(--ds-ink));
+  background: var(--ds-ink);
+  color: var(--ft-fg);
+  /* The Ink runs past the frame's rails to both edges of the screen: a spread
+     shadow paints the sides, and the clip keeps it from spilling up or down. */
+  box-shadow: 0 0 0 100vmax var(--ds-ink);
+  clip-path: inset(0 -100vmax);
+}
+html body .site-footer .footer-main,
+html body .page-frame--home:has(.hv) .site-footer .footer-main {
+  padding: 64px var(--pad-x) 48px;
+  border-bottom: 0;
+  border-image-source: none;
+  border-image-width: 0;
+  border-image-outset: 0;
+}
+html body .site-footer .footer-brand {
+  gap: 20px;
+}
+html body .site-footer .footer-logo img {
+  height: 32px;
+}
+html body .site-footer .footer-tagline {
+  max-width: 32ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ft-soft);
+}
+html body .site-footer .footer-col {
+  gap: 10px;
+}
+html body .page-frame .site-footer .footer-col-head,
+html body .site-footer .footer-col-head {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500 !important;
+  color: var(--ft-fg);
+}
+html body .site-footer .footer-link,
+html body .site-footer .cookie-settings-button {
+  font-size: 14px;
+  color: var(--ft-soft);
+  transition: color 0.2s ease;
+}
+html body .site-footer .footer-link:hover,
+html body .site-footer .cookie-settings-button:hover {
+  color: var(--ds-accent);
+}
+html body .site-footer .footer-bottom {
+  padding: 0 var(--pad-x) 40px;
+  font-size: 14px;
+  color: var(--ft-soft);
+}
+html body .site-footer .footer-socials {
+  gap: 8px;
+  margin-top: 4px;
+}
+html body .site-footer .social-icon-link,
+html body .page-frame--home:has(.hv) .site-footer .social-icon-link:not(:hover) {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: color-mix(in srgb, var(--ds-bg) 8%, var(--ds-ink));
+  color: var(--ft-fg);
+}
+html body .site-footer .social-icon-link:hover {
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+}
+html body .site-footer :focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}

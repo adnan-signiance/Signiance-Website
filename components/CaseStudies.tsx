@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import "../app/case-index.css";
 import type { CaseStudyEntry } from "@/lib/data";
+import Icon from "./Icon";
+import { NavArrowRight } from "iconoir-react";
 
 /**
  * The work as an editorial index: each study is a line of type with its result set large on
@@ -33,9 +35,7 @@ export default function CaseStudies({ entries }: { entries: CaseStudyEntry[] }) 
                 <span className="case-index-text">{cs.teaser}</span>
                 <span className="case-index-more">
                   Read the case study
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M3 7h8m0 0L7.5 3.5M11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <Icon as={NavArrowRight} size={16} />
                 </span>
               </span>
               {cs.statValue && (

@@ -17,6 +17,7 @@ export default function PageHero({
   lead,
   meta,
   aside,
+  art,
   children,
   flush = false,
   compact = false,
@@ -25,6 +26,8 @@ export default function PageHero({
   lead?: ReactNode;
   meta?: ReactNode;
   aside?: ReactNode;
+  /** An isometric drawing (components/iso/art): beside the title, or under it where there is no aside. */
+  art?: ReactNode;
   children?: ReactNode;
   /** Drops the bottom padding and line, for a hero that carries more of its own below. */
   flush?: boolean;
@@ -41,7 +44,10 @@ export default function PageHero({
 
   return (
     <section className={flush ? "page-hero page-hero--flush" : "page-hero"}>
-      <HeroHeading className={compact ? "page-hero-title page-hero-title--compact" : "page-hero-title"}>{title}</HeroHeading>
+      <div className="page-hero-head">
+        <HeroHeading className={compact ? "page-hero-title page-hero-title--compact" : "page-hero-title"}>{title}</HeroHeading>
+        {art && aside ? <div className="page-hero-art page-hero-art--side iso-hover hero-rise hero-d2">{art}</div> : null}
+      </div>
       <div className="page-hero-row">
         {aside ? (
           <>
@@ -49,7 +55,10 @@ export default function PageHero({
             <div className="page-hero-aside hero-rise hero-d2">{aside}</div>
           </>
         ) : (
-          <div className="page-hero-intro page-hero-intro--right">{intro}</div>
+          <>
+            <div className="page-hero-intro page-hero-intro--right">{intro}</div>
+            {art ? <div className="page-hero-art page-hero-art--under iso-hover hero-rise hero-d2">{art}</div> : null}
+          </>
         )}
       </div>
       {flush ? null : <CornerDots />}

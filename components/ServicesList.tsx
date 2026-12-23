@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import CornerDots from "./CornerDots";
 import CtaArrow from "./CtaArrow";
 import { Reveal, RevealHeading } from "./Reveal";
+import { ServicePlate } from "./iso/art";
 import { services } from "@/lib/data";
 
 export default function ServicesList() {
@@ -29,11 +29,8 @@ export default function ServicesList() {
                   inline reveal transform would smooth every frame and then override
                   the hover rule. */}
               <Reveal style={{ order: imgOrder }}>
-                {/* The artwork is 250px square, so the panel is a square capped near
-                    the size it stays sharp at, centred in its half of the row,
-                    rather than a wide box it would have to be stretched to fill. */}
                 <div className="svc-art">
-                  <Image src={sv.image} alt="" fill sizes="(max-width: 900px) 90vw, 420px" style={{ objectFit: "contain" }} />
+                  <ServicePlate slug={sv.slug} />
                 </div>
               </Reveal>
               <Reveal delay={0.12} style={{ order: contentOrder }}>

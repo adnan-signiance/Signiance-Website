@@ -6,8 +6,11 @@ import { useState } from "react";
 import Link from "next/link";
 import CornerDots from "./CornerDots";
 import { RevealGroup, RevealHeading, RevealItem } from "./Reveal";
+import { ServicePlate } from "./iso/art";
 import { hasCasePhoto } from "@/lib/caseMedia";
-import { caseStudyFilters, type CaseStudyEntry } from "@/lib/data";
+import { caseStudyFilters, services, type CaseStudyEntry } from "@/lib/data";
+import Icon from "./Icon";
+import { NavArrowRight } from "iconoir-react";
 
 export default function CaseStudiesGrid({ entries }: { entries: CaseStudyEntry[] }) {
   const [filter, setFilter] = useState("All");
@@ -87,12 +90,12 @@ export default function CaseStudiesGrid({ entries }: { entries: CaseStudyEntry[]
           return (
             <RevealItem key={cs.id}>
               <Link href={`/case-studies/${cs.slug}`} className="cs-card">
-                {/* A study with a photograph shows it; one without shows its result on a flat field. */}
+                {/* A study with a photograph shows it; one without shows its practice's drawing. */}
                 <span className={photo ? "cs-card-media" : "cs-card-media cs-card-media--plain"}>
                   {photo ? (
                     <Image src={cs.image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
                   ) : (
-                    <span className="cs-card-figure">{cs.statValue ?? cs.industry}</span>
+                    <ServicePlate slug={services.find((s) => s.short === cs.category)?.slug ?? ""} />
                   )}
                 </span>
                 <span className="cs-card-meta">
@@ -106,7 +109,7 @@ export default function CaseStudiesGrid({ entries }: { entries: CaseStudyEntry[]
                   </p>
                 )}
                 <span className="cs-card-more">
-                  View case study <span aria-hidden="true">&rarr;</span>
+                  View case study <Icon as={NavArrowRight} size={16} />
                 </span>
               </Link>
             </RevealItem>

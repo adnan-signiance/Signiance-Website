@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { testimonials } from "@/lib/data";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import Icon from "./Icon";
+import { NavArrowLeft, NavArrowRight } from "iconoir-react";
 
 const COUNT = testimonials.length;
 const SLOT_STEP = 100;
@@ -290,9 +292,7 @@ export default function Testimonials() {
             (WCAG 2.2.2). The active dot fills as the countdown runs, so it shows
             how long the current quote has left. */}
         <button type="button" className="testimonial-arrow" onClick={() => goTo(tIdx - 1)} aria-label="Previous testimonial">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M8.5 2.5 4 7l4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Icon as={NavArrowLeft} size={16} />
         </button>
         <div className="testimonial-dots" role="group" aria-label="Choose a testimonial">
           {testimonials.map((t, i) => {
@@ -318,9 +318,7 @@ export default function Testimonials() {
           })}
         </div>
         <button type="button" className="testimonial-arrow" onClick={() => goTo(tIdx + 1)} aria-label="Next testimonial">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M5.5 2.5 10 7l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Icon as={NavArrowRight} size={16} />
         </button>
       </div>
     </div>

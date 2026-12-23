@@ -1,5 +1,5 @@
 import "./home-v2.css";
-import "./home-palettes.css";
+import "./home-iso.css";
 import PageShell from "@/components/PageShell";
 import JsonLd from "@/components/JsonLd";
 import HomeRoot from "@/components/home/HomeRoot";
@@ -16,7 +16,6 @@ import HomeGuarantee from "@/components/home/HomeGuarantee";
 import HomeFaq from "@/components/home/HomeFaq";
 import HomeFounder from "@/components/home/HomeFounder";
 import HomeContact from "@/components/home/HomeContact";
-import PaletteSwitcher from "@/components/home/PaletteSwitcher";
 import { faqSchema, jsonLdGraph, organizationSchema, websiteSchema } from "@/lib/schema";
 
 /**
@@ -51,7 +50,6 @@ export default function Home() {
         <HomeFaq />
         <HomeFounder />
         <HomeContact />
-        <PaletteSwitcher />
       </HomeRoot>
     </PageShell>
   );

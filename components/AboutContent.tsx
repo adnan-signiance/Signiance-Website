@@ -3,6 +3,7 @@
 import CornerDots from "./CornerDots";
 import SectionEyebrow from "./SectionEyebrow";
 import PageHero from "./PageHero";
+import { MeetingArt } from "./iso/art";
 import ClientsStrip from "./ClientsStrip";
 import FoundersNote from "./FoundersNote";
 import MetricsGrid from "./MetricsGrid";
@@ -65,6 +66,7 @@ export default function AboutContent() {
     <>
       <PageHero
         title="The team that makes AI pilots real"
+        art={<MeetingArt />}
         meta="Bengaluru · Rajkot"
         lead={
           <p>

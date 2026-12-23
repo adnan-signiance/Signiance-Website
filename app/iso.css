@@ -1,0 +1,194 @@
+/* Isometric line art (components/iso). The drawing names each face by the way it points; the colours are
+   set here, once per ground, so the same solid sits on Bone, soft Pine, Pine, Ink or Volt. */
+.iso {
+  --l: var(--ds-ink);
+  --top: var(--ds-surface);
+  --left: var(--ds-bg);
+  --right: var(--ds-brand-soft);
+  --hi-top: var(--ds-accent);
+  --hi-left: color-mix(in srgb, var(--ds-accent) 86%, var(--ds-brand));
+  --hi-right: color-mix(in srgb, var(--ds-accent) 66%, var(--ds-brand));
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.iso--dark {
+  --l: var(--ds-brand-soft);
+  --top: var(--blue-600);
+  --left: var(--ds-brand);
+  --right: var(--blue-700);
+}
+.iso--ink {
+  --l: var(--ds-brand-soft);
+  --top: var(--blue-700);
+  --left: var(--blue-800);
+  --right: var(--ds-ink);
+}
+.iso--volt {
+  --top: var(--ds-surface);
+  --left: color-mix(in srgb, var(--ds-accent) 45%, var(--ds-surface));
+  --right: color-mix(in srgb, var(--ds-accent) 84%, var(--ds-brand));
+  --hi-top: color-mix(in srgb, var(--ds-brand) 78%, var(--ds-brand-dark));
+  --hi-left: var(--ds-brand);
+  --hi-right: var(--blue-700);
+}
+.iso :is(polygon, path, ellipse, polyline) {
+  stroke: var(--l);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.iso polyline {
+  fill: none;
+}
+.iso-a {
+  fill: var(--top);
+}
+.iso-b {
+  fill: var(--left);
+}
+.iso-c {
+  fill: var(--right);
+}
+.iso-a.iso-hi {
+  fill: var(--hi-top);
+}
+.iso-b.iso-hi {
+  fill: var(--hi-left);
+}
+.iso-c.iso-hi {
+  fill: var(--hi-right);
+}
+.iso .iso-ghost {
+  fill: none;
+}
+.iso .iso-ghost,
+.iso .iso-dash {
+  stroke-dasharray: 4 5;
+}
+.iso .iso-dots {
+  stroke-dasharray: 1 6;
+  stroke-width: 2.5px;
+}
+.iso .iso-thin {
+  stroke-width: 1px;
+}
+.iso .iso-glass {
+  fill: color-mix(in srgb, var(--ds-surface) 14%, transparent);
+}
+.iso-label {
+  fill: var(--l);
+  font: 500 17px/1 var(--font-sans), system-ui, sans-serif;
+  text-anchor: middle;
+}
+
+/* a drawing on its own field */
+.iso-plate {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: clamp(20px, 4vw, 56px);
+  background: var(--blue-50);
+}
+.iso-plate .iso {
+  height: 100%;
+}
+.iso-plate--dark {
+  background: var(--ds-brand);
+}
+.iso-plate--volt {
+  background: var(--ds-accent);
+}
+
+/* a floor of isometric squares, for the grounds the scenes stand on */
+:root {
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23dcd8cc'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ motion */
+@keyframes iso-float {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes iso-blink {
+  50% {
+    opacity: 0.6;
+  }
+}
+@keyframes iso-press {
+  0%,
+  78%,
+  100% {
+    transform: none;
+  }
+  86% {
+    transform: translateY(6px);
+  }
+}
+@keyframes iso-hop {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes iso-run {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+@keyframes iso-beat {
+  from {
+    stroke-dashoffset: 160;
+  }
+}
+@keyframes iso-land {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+.iso-lift {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iso-part {
+    animation: iso-ride 36s linear infinite;
+  }
+  .iso-float {
+    animation: iso-float 5s ease-in-out calc(var(--i, 0) * 260ms) infinite;
+  }
+  .iso-blink {
+    animation: iso-blink 2.2s ease-in-out infinite;
+  }
+  .iso-press {
+    animation: iso-press 4s ease-in-out infinite;
+  }
+  .iso-hop {
+    animation: iso-hop 2.4s ease-in-out calc(var(--i, 0) * 240ms) infinite;
+  }
+  .iso .iso-flow {
+    animation: iso-run 1.2s linear infinite;
+  }
+  .iso .iso-pulse {
+    stroke-dasharray: 160;
+    animation: iso-beat 3.6s ease-out infinite;
+  }
+  .iso-stop {
+    animation: iso-land 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(500ms + var(--i) * 90ms) both;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.hv-cell, .hv-stage, .iso-plate, .cs-card, .iso-hover):hover .iso-lift {
+    transform: translateY(-14px);
+  }
+  :is(.hv-cell, .iso-plate, .cs-card):hover .iso-lift--out {
+    transform: translate(-12px, 7px);
+  }
+}
