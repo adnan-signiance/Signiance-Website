@@ -1,0 +1,136 @@
+/* THE SITE'S PALETTE: Signiance Blue on white, the default.
+   Source: the company's "Signiance Design System" artifact (claude.ai/artifact/Cy3amQXZ4Vfp5mCn8xoTWr,
+   version 1797413468-a3a5), project/tokens.css: its blue scale, its ink scale and its status colours. Colour
+   only: type, spacing and corners stay as they are.
+
+   design-system.css holds the green palette and maps both onto the site's roles. This file gives those same
+   tokens their blue values unless the visitor picks green in the switcher (components/PaletteSwitch.tsx),
+   which sets data-palette="green" on <html>. */
+
+:root:not([data-palette="green"]) {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #f2f4f7; /* ink-100 */
+  --ds-line: #eceef2; /* between ink-100 and ink-200: the frame, just visible on white */
+  --ds-line-ui: #c7ccd4; /* ink-300 */
+  --ds-ink: #0a0f1e; /* ink-900 */
+  --ds-ink-muted: #4b5260; /* ink-600 */
+  --ds-brand: #193daa; /* Signiance Blue */
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #d6def3; /* blue-100 */
+  --ds-brand-dark: #7c93d5; /* blue-300: the brand on a dark ground */
+  /* The system has one hue and no highlight colour, so what Volt does in green a pale step of the blue does here. */
+  --ds-accent: #a9b8e4; /* blue-200 */
+  --ds-on-accent: #0a0f1e;
+  --ds-ember: #d97706;
+  --ds-danger: #c02626;
+  --ds-night: #0a0f1e;
+
+  --blue-50: #eef2fb;
+  --blue-100: #d6def3;
+  --blue-200: #a9b8e4;
+  --blue-300: #7c93d5;
+  --blue-400: #4f6ec6;
+  --blue-500: #193daa;
+  --blue-600: #152f85;
+  --blue-700: #112567;
+  --blue-800: #0d1b4a;
+  --blue-900: #08112d;
+
+  --color-warm: #f8f9fb; /* ink-50 */
+  --color-spot: rgba(25, 61, 170, 0.07);
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23d6def3'/%3E%3C/svg%3E");
+}
+:root:not([data-palette="green"]) .page-frame .hv {
+  --mid: var(--blue-400);
+}
+
+/* The logo is drawn in both colours; only the palette's own is shown. */
+:root:not([data-palette="green"]) .logo-green,
+[data-palette="green"] .logo-blue {
+  display: none !important;
+}
+/* The light logo is Bone for the green palette; on blue it is white. */
+:root:not([data-palette="green"]) .logo-light {
+  filter: brightness(0) invert(1);
+}
+
+/* ------------------------------------------------------------------ the switcher */
+.palette-switch {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--ds-line-ui);
+  border-radius: var(--btn-r);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+}
+.palette-switch label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border-radius: var(--btn-r);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.palette-switch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.palette-switch label:has(:checked) {
+  background: var(--blue-100);
+}
+.palette-switch label:has(:focus-visible) {
+  outline: 2px solid var(--ds-brand);
+  outline-offset: 2px;
+}
+.palette-switch i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.palette-blue {
+  background: #193daa;
+}
+.palette-green {
+  background: #134e3a;
+}
+/* The cookie notice uses the same corner, so it stands above the switcher. */
+.cookie-consent {
+  bottom: 72px;
+}
+body[data-sheet-open="true"] .palette-switch {
+  display: none;
+}
+@media (max-width: 639px) {
+  .palette-switch {
+    right: 12px;
+    bottom: 12px;
+  }
+  .palette-switch label {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palette-switch label {
+    transition: none;
+  }
+}
+@media print {
+  .palette-switch {
+    display: none;
+  }
+}

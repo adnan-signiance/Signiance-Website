@@ -14,10 +14,13 @@ import "./fallbacks.css";
 import "./consent.css";
 import "./contact-form.css";
 import "./iso.css";
+import "./palette-signiance.css";
 import PageTransition from "@/components/PageTransition";
 import MotionProvider from "@/components/MotionProvider";
 import CookieConsent from "@/components/CookieConsent";
 import Analytics from "@/components/Analytics";
+import PaletteSwitch from "@/components/PaletteSwitch";
+import { paletteScript } from "@/lib/palette";
 import { siteDescription } from "@/lib/data";
 
 /**
@@ -89,8 +92,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${geist.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${geist.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
         {/* Scroll reveals render hidden on the server and are shown by script. With
             JavaScript off nothing would ever show them, so this undoes the hidden
             state for everything marked data-reveal. */}
@@ -109,6 +113,7 @@ export default function RootLayout({
         <MotionProvider>
           <PageTransition />
           {children}
+          <PaletteSwitch />
           <CookieConsent />
           <Analytics />
         </MotionProvider>

@@ -47,15 +47,10 @@ function Logo({ compact }: { compact: boolean }) {
   return (
     <Link href="/" className={`site-logo${compact ? " is-compact" : ""}`} aria-label={brand}>
       <span className="site-logo-clip">
-        <Image
-          src="/media/logo-pine.svg"
-          alt=""
-          // Intrinsic size of the source file; the style below controls the rendered size.
-          width={538}
-          height={125}
-          priority
-          className="site-logo-img"
-        />
+        {/* One for each palette; palette-signiance.css shows the right one. The size is the source file's
+            own, and the stylesheet sets the rendered size. */}
+        <Image src="/media/logo_2_blue.svg" alt="" width={538} height={125} priority className="site-logo-img logo-blue" />
+        <Image src="/media/logo-pine.svg" alt="" width={538} height={125} loading="eager" className="site-logo-img logo-green" />
       </span>
     </Link>
   );
@@ -497,7 +492,7 @@ export default function Header() {
         <div className="site-sheet-top">
           <Link href="/" className="site-logo is-light" aria-label={brand}>
             <span className="site-logo-clip">
-              <Image src="/media/logo-bone.svg" alt="" width={538} height={125} className="site-logo-img" />
+              <Image src="/media/logo-bone.svg" alt="" width={538} height={125} className="site-logo-img logo-light" />
             </span>
           </Link>
           <button

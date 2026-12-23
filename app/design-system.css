@@ -1,4 +1,5 @@
-/* THE SIGNIANCE DESIGN SYSTEM, applied to the site.
+/* THE SITE'S DESIGN TOKENS, and the green palette. The default colours are Signiance Blue, which
+   palette-signiance.css lays over the same tokens; these are the ones shown when a visitor picks green.
    Source: the "Signiance" design-system artifact (claude.ai/artifact/CWwGfCyuK2FZy89SnUQ472, version
    1797668585-376b), project/tokens.css and README.md. Its tokens are copied below under a --ds- prefix
    (its own names, such as --ink and --accent, already mean other things inside the home page), and the
