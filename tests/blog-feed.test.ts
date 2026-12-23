@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildFeed } from "@/lib/content/feed";
 import { parsePosts, type RawPost } from "@/lib/content/posts";
 
-const site = { url: "https://www.signiance.com", title: "Signiance field notes", description: "Notes & news" };
+const site = { url: "https://signiance.com", title: "Signiance field notes", description: "Notes & news" };
 
 function posts(overrides: Partial<RawPost> = {}) {
   return parsePosts([
@@ -25,8 +25,8 @@ describe("buildFeed", () => {
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).toContain('<rss version="2.0"');
     expect(xml).toContain('rel="self" type="application/rss+xml"');
-    expect(xml).toContain("<link>https://www.signiance.com/blog/terraform-vs-cloudformation</link>");
-    expect(xml).toContain('<guid isPermaLink="true">https://www.signiance.com/blog/terraform-vs-cloudformation</guid>');
+    expect(xml).toContain("<link>https://signiance.com/blog/terraform-vs-cloudformation</link>");
+    expect(xml).toContain('<guid isPermaLink="true">https://signiance.com/blog/terraform-vs-cloudformation</guid>');
   });
 
   it("escapes anything that could break the XML", () => {

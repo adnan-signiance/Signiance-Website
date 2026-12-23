@@ -38,7 +38,9 @@ function collectRoutes() {
     const rel = relative(APP_DIR, file).replace(/\\/g, "/").replace(/\/page\.tsx$/, "");
     const route = rel === "page.tsx" ? "/" : `/${rel}`;
     if (route.includes("[")) {
-      dynamicPrefixes.push(route.replace(/\/\[[^\]]+\]$/, ""));
+      const prefix = route.replace(/\/\[[^\]]+\]$/, "");
+      // app/[slug] only forwards old post addresses. Counting it would make every link "valid".
+      if (prefix) dynamicPrefixes.push(prefix);
     } else {
       staticRoutes.add(route);
     }

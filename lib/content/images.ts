@@ -3,7 +3,8 @@
  *
  * Images in the CMS are served by Sanity's CDN, which crops and converts on request
  * from the URL, so a card is always a proper 1200x630 whatever size was uploaded.
- * Local images (the bundled case studies) are already sized and pass through.
+ * WordPress images are uploaded at a banner size already and pass through, as do
+ * local images (the bundled case studies).
  */
 export function socialImage(src: string): string {
   if (!src.startsWith("https://cdn.sanity.io/")) return src;

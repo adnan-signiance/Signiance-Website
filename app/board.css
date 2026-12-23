@@ -719,48 +719,12 @@ a.bd-tile .hv-h3 {
 .hv .blog-card-excerpt {
   color: var(--ink);
 }
-.hv .blog-pager {
-  padding: var(--hv-s-6) var(--hv-pad) 0;
-  color: var(--ink);
-}
-/* The first page: the newest post across the whole row, the next two in halves, the rest in thirds. */
-@media (min-width: 1024px) {
-  .hv .blog-grid--lead {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .blog-grid--lead > * {
-    grid-column: span 2;
-  }
-  .blog-grid--lead > :nth-child(-n + 3) {
-    grid-column: span 3;
-  }
-  .hv .blog-grid--lead > :first-child {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    grid-column: 1 / -1;
-    background: var(--accent);
-    color: var(--ds-on-brand);
-  }
-  .hv .blog-grid--lead > :first-child :is(.blog-card-title, .blog-card-excerpt, .blog-card-meta, .blog-card-cat) {
-    color: inherit;
-  }
-  .hv .blog-grid--lead > :first-child .blog-card-title {
-    font-size: clamp(24px, 18px + 1vw, 32px);
-  }
-  .hv .blog-grid--lead > :first-child .blog-card-excerpt {
-    font-size: var(--hv-lead);
-  }
-}
 @media (hover: hover) and (pointer: fine) {
   .hv .blog-card {
     transition: background-color 180ms ease;
   }
   .hv .blog-card:hover {
     background: var(--tile-2);
-  }
-  .hv .blog-grid--lead > :first-child:hover {
-    background: var(--accent-strong);
-    color: var(--ds-on-brand);
   }
 }
 

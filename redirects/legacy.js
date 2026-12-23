@@ -9,7 +9,7 @@
  *    A page whose address is unchanged (/about, /services, /case-studies, /blog) needs no entry.
  *  - `wordpress-posts.json`: one entry per blog post, /<slug> to /blog/<slug>, written by
  *    studio/scripts/import-wordpress.mjs. These only exist once the posts are in the CMS, so they
- *    apply only when SANITY_PROJECT_ID is set; without it the destinations would be 404s.
+ *    apply only when WORDPRESS_URL or SANITY_PROJECT_ID is set; without it the destinations would be 404s.
  *
  * Every entry is permanent (308), which is what search engines read as "this page has moved".
  */
@@ -33,6 +33,9 @@ const pages = [
   ["/customer-stories", "/case-studies"],
   ["/portfolio/achieving-high-availability-and-cost-optimization", "/case-studies"],
   ["/resources", "/blog"],
+  ["/category/:path*", "/blog"],
+  ["/tag/:path*", "/blog"],
+  ["/feed", "/blog/feed.xml"],
 
   // Legal.
   ["/privacy-policy", "/privacy"],
@@ -55,6 +58,7 @@ const pages = [
  *    outside, but the importer only saw the new one.
  *  - A post that was a copy of another: the copy is not in the CMS, and its address goes to the original.
  */
+/** @type {[string, string][]} */
 const postAliases = [
   ["/12-best-container-orchestration-tools-for-2025", "/blog/container-orchestration-tools"],
   [

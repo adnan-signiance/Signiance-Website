@@ -84,6 +84,7 @@ export function BoardHero({
   photo,
   aside,
   long = false,
+  className = "",
 }: {
   title: string;
   lead?: ReactNode;
@@ -95,10 +96,11 @@ export function BoardHero({
   aside?: ReactNode;
   /** A step down in size, for titles written as a sentence. */
   long?: boolean;
+  className?: string;
 }) {
   const plain = !art && !photo && !aside;
   return (
-    <Section board className={`bd-hero${plain ? " bd-hero--plain" : ""}${aside ? " bd-hero--aside" : ""}`}>
+    <Section board className={`bd-hero${plain ? " bd-hero--plain" : ""}${aside ? " bd-hero--aside" : ""} ${className}`.trim()}>
       <div className="bd-hero-text">
         <HeroHeading className={`bd-h1${long ? " bd-h1--long" : ""}`}>{title}</HeroHeading>
         {meta ? <div className="bd-hero-meta hero-rise hero-d1">{meta}</div> : null}

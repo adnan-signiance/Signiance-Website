@@ -1,0 +1,340 @@
+/* The blog list (/blog and /blog/page/N): a short opening, a search over every post, then one post to a row.
+   Loaded by BlogIndex only; the article page keeps its own styles in blog.css. Tokens come from home-v2.css. */
+
+/* A reader comes for the posts, so the opening leaves room for the first of them. */
+.hv-sec.bd-hero.bl-hero {
+  min-height: 300px;
+}
+.bl-hero .bd-hero-text {
+  padding-block: var(--hv-s-8);
+}
+/* The drawing fits the opening's height instead of setting it. */
+.bl-hero .bd-field > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--hv-s-6);
+}
+.hv-sec.bl-posts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--hv-g);
+}
+
+/* ------------------------------------------------------------------ search and topics */
+.bl-finder {
+  display: grid;
+  gap: var(--hv-s-4);
+  padding: var(--hv-s-8) var(--hv-pad) var(--hv-s-6);
+}
+.bl-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 640px;
+}
+.bl-search > svg {
+  position: absolute;
+  left: 18px;
+  pointer-events: none;
+}
+.hv .bl-search input {
+  width: 100%;
+  height: 52px;
+  padding: 0 52px 0 50px;
+  border: 1px solid var(--color-line-ui);
+  border-radius: var(--btn-r);
+  background: var(--color-white);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--hv-lead);
+}
+.bl-search input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+.bl-search button {
+  position: absolute;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--btn-r);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.bl-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hv-s-2);
+}
+.bl-topics button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--btn-r);
+  background: var(--tile);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.bl-topics button span {
+  margin-left: 4px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.bl-topics button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ds-on-brand);
+}
+.bl-status {
+  padding: 0 var(--hv-pad) var(--hv-s-3);
+  font-size: var(--hv-lead);
+  font-weight: 500;
+}
+.bl-more {
+  justify-self: center;
+  margin: var(--hv-s-6) 0;
+}
+
+.bl-status + .bl-more {
+  justify-self: start;
+  margin: 0 var(--hv-pad) var(--hv-s-16);
+}
+
+/* ------------------------------------------------------------------ the posts */
+.bl-list {
+  display: grid;
+  gap: var(--hv-g);
+}
+.bl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 160px;
+  overflow: hidden;
+  border-radius: var(--hv-r);
+  background: var(--tile);
+}
+/* The covers are banners with the title drawn in, so they are shown whole, never cut to a square. */
+.bl-cover {
+  position: relative;
+  align-self: start;
+  aspect-ratio: 19 / 10;
+  overflow: hidden;
+  background: var(--tile-2);
+}
+.bl-cover img {
+  object-fit: cover;
+}
+.bl-text {
+  display: grid;
+  align-content: center;
+  gap: var(--hv-s-3);
+  min-width: 0;
+  padding: var(--hv-s-4) var(--hv-s-8);
+}
+.hv .bl-title {
+  font-size: clamp(19px, 16px + 0.4vw, 23px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.bl-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 180ms ease;
+}
+/* The title link stretches over the row, so the row is one target. */
+.bl-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--hv-r);
+}
+.bl-title a:focus-visible {
+  outline: none;
+}
+.bl-title a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.bl-excerpt {
+  display: -webkit-box;
+  max-width: 68ch;
+  overflow: hidden;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.bl-facts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--hv-s-4) var(--hv-pad) var(--hv-s-4) 0;
+  font-size: var(--hv-small);
+}
+.bl-topic {
+  font-weight: 500;
+}
+
+/* The newest post: the cover at reading size, the words on the brand's green. */
+.bl-row--lead {
+  grid-template: 1fr auto / 1fr 1fr;
+  background: var(--accent);
+  color: var(--ds-on-brand);
+}
+.bl-row--lead .bl-cover {
+  grid-row: 1 / -1;
+}
+.bl-row--lead .bl-text {
+  padding: var(--hv-s-6);
+}
+.hv .bl-row--lead .bl-title {
+  font-size: clamp(23px, 17px + 0.8vw, 30px);
+  line-height: 1.14;
+}
+.bl-row--lead .bl-excerpt {
+  font-size: var(--hv-lead);
+  -webkit-line-clamp: 4;
+}
+.bl-row--lead .bl-facts {
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  gap: 4px var(--hv-s-5);
+  padding: 0 var(--hv-s-6) var(--hv-s-6);
+}
+.bl-row--lead .bl-title a:focus-visible::after {
+  outline-color: var(--ds-on-brand);
+}
+
+/* ------------------------------------------------------------------ the pages */
+.bl-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hv-s-1);
+  padding: var(--hv-s-8) 0;
+}
+.bl-pager > * {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: var(--btn-r);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.bl-pager a {
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+.bl-pager [aria-current] {
+  background: var(--accent);
+  color: var(--ds-on-brand);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bl-row {
+    transition: background-color 180ms ease;
+  }
+  .bl-row:hover,
+  .bl-topics button:not([aria-pressed="true"]):hover,
+  .bl-pager a:not([aria-current]):hover {
+    background: var(--tile-2);
+  }
+  .bl-row--lead:hover {
+    background: var(--accent-strong);
+  }
+  .bl-row:hover .bl-title a {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ------------------------------------------------------------------ smaller screens */
+@media (max-width: 1023px) {
+  .bl-row:not(.bl-row--lead) {
+    grid-template: 1fr auto / 280px minmax(0, 1fr);
+  }
+  .bl-row:not(.bl-row--lead) .bl-cover {
+    grid-row: 1 / -1;
+  }
+  .bl-text {
+    align-content: end;
+    padding: var(--hv-s-4) var(--hv-pad) var(--hv-s-2);
+  }
+  .bl-row:not(.bl-row--lead) .bl-facts {
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    gap: 4px var(--hv-s-4);
+    padding: 0 var(--hv-pad) var(--hv-s-4);
+  }
+}
+@media (max-width: 899px) {
+  .hv-sec.bd-hero.bl-hero {
+    min-height: 0;
+  }
+  .bl-hero .bd-field {
+    display: none;
+  }
+  .bl-hero .bd-hero-text {
+    padding-block: var(--hv-s-10) var(--hv-s-6);
+  }
+  .bl-row--lead {
+    grid-template: none / minmax(0, 1fr);
+  }
+  .bl-row--lead .bl-cover {
+    grid-row: auto;
+  }
+}
+@media (max-width: 639px) {
+  .bl-finder {
+    padding: var(--hv-s-6) var(--hv-pad) var(--hv-s-4);
+  }
+  /* One line to swipe, running to the edge, so the posts stay near the top. */
+  .bl-topics {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--hv-pad));
+    padding-inline: var(--hv-pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bl-topics button {
+    min-height: 44px;
+  }
+  .bl-row:not(.bl-row--lead) {
+    grid-template: none / minmax(0, 1fr);
+  }
+  .bl-row:not(.bl-row--lead) .bl-cover {
+    grid-row: auto;
+  }
+  .bl-text,
+  .bl-row--lead .bl-text {
+    padding: var(--hv-pad) var(--hv-pad) var(--hv-s-3);
+  }
+  .bl-row--lead .bl-facts {
+    padding: 0 var(--hv-pad) var(--hv-pad);
+  }
+  .bl-row--lead .bl-excerpt {
+    -webkit-line-clamp: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-row,
+  .bl-title a,
+  .bl-topics button,
+  .bl-pager a {
+    transition: none;
+  }
+}

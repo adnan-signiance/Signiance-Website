@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import BlogComingSoon from "@/components/BlogComingSoon";
 import BlogIndex from "@/components/BlogIndex";
-import { getPosts, pageCount, pageOf } from "@/lib/content/posts";
+import { getPosts } from "@/lib/content/posts";
+
+// A post published in WordPress appears here within about five minutes.
+export const revalidate = 300;
 
 const DESCRIPTION = "Field notes on shipping cloud infrastructure and production AI.";
 
@@ -26,5 +29,5 @@ export default async function BlogPage() {
   const posts = await getPosts();
   if (posts.length === 0) return <BlogComingSoon />;
 
-  return <BlogIndex posts={pageOf(posts, 1)} page={1} pages={pageCount(posts)} />;
+  return <BlogIndex posts={posts} page={1} />;
 }

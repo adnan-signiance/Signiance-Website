@@ -5,6 +5,9 @@ import { getPosts, pageCount } from "@/lib/content/posts";
 import { industries } from "@/lib/industries";
 import { SITE_URL } from "@/lib/schema";
 
+// New posts join on their own.
+export const revalidate = 3600;
+
 /**
  * `/careers` is deliberately absent: it is a "coming soon" placeholder marked
  * `noindex`, and listing a noindexed URL in a sitemap sends search engines

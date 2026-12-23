@@ -5,6 +5,9 @@
  * wherever it likes, usually mid-phrase. Writing the cut ourselves, at a word, means the part that
  * is shown is the part we chose. The page's own heading and its share card are not shortened: only the
  * `<title>` and the `description` meta tag are.
+ *
+ * Text an editor wrote for search is never cut (`written`): search engines read all of it even where
+ * they show less, and pages already rank with that wording.
  */
 
 /** Where the layout's title template adds the brand ("Title · Signiance"). */
@@ -30,8 +33,8 @@ function clip(text: string, max: number): string {
   return `${cut.replace(/[\s,;:–—-]+$/u, "")}…`;
 }
 
-export function metaDescription(text: string): string {
-  return clip(text, DESCRIPTION_MAX);
+export function metaDescription(text: string, { written = false } = {}): string {
+  return clip(text, written ? Infinity : DESCRIPTION_MAX);
 }
 
 /**
@@ -39,8 +42,8 @@ export function metaDescription(text: string): string {
  * the brand as usual. When they do not, the brand is dropped (the address bar and the result's site
  * name already say it) and the title is cut at a word if it is still too long.
  */
-export function metaTitle(title: string): string | { absolute: string } {
+export function metaTitle(title: string, { written = false } = {}): string | { absolute: string } {
   const clean = title.replace(/\s+/g, " ").trim();
   if (clean.length + SUFFIX.length <= TITLE_WITH_BRAND_MAX) return clean;
-  return { absolute: clip(clean, TITLE_MAX) };
+  return { absolute: clip(clean, written ? Infinity : TITLE_MAX) };
 }

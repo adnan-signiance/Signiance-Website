@@ -2,8 +2,8 @@ import { getPosts } from "@/lib/content/posts";
 import { buildFeed } from "@/lib/content/feed";
 import { SITE_URL } from "@/lib/schema";
 
-// Built once at build time, like every page.
 export const dynamic = "force-static";
+export const revalidate = 300;
 
 export async function GET() {
   const xml = buildFeed(await getPosts(), {
