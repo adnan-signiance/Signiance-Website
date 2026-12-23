@@ -6,17 +6,27 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { brand, caseStudyEntries, services } from "@/lib/data";
-import CornerDots from "./CornerDots";
 import "../app/header.css";
+import Icon from "./Icon";
+import { NavArrowDown, NavArrowRight } from "iconoir-react";
 
 type MenuName = "services" | "resources";
 
 const RESOURCES = [
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "AI readiness check", href: "/readiness" },
-  { label: "Blogs", href: "/blog" },
-  { label: "Careers", href: "/careers" },
+  { label: "Case Studies", href: "/case-studies", blurb: "AI in production, with the numbers" },
+  { label: "AI readiness check", href: "/readiness", blurb: "Score one workflow in five minutes" },
+  { label: "Blogs", href: "/blog", blurb: "Notes from shipping AI for real users" },
+  { label: "Careers", href: "/careers", blurb: "Build production AI with us" },
 ];
+
+/** One line under each practice in the Services menu, so the list reads without the side card. */
+const SERVICE_BLURB: Record<string, string> = {
+  s2: "Agents that act in your systems, with guardrails",
+  s3: "Answers from your own data, with a source for each",
+  s4: "A working version on your real data in weeks",
+  s5: "Assistants inside the tools your team already uses",
+  s1: "The cloud and pipelines that keep AI running",
+};
 
 /** The result each practice is shown with: its first case study that has a headline figure. */
 function resultFor(practice: string) {
@@ -25,22 +35,11 @@ function resultFor(practice: string) {
 }
 
 const ArrowIcon = () => (
-  <svg className="site-panel-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-    <path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <Icon as={NavArrowRight} size={14} className="site-panel-arrow" />
 );
 
 const Chevron = ({ open }: { open: boolean }) => (
-  <svg
-    className={`site-chevron${open ? " is-open" : ""}`}
-    width="10"
-    height="10"
-    viewBox="0 0 10 10"
-    fill="none"
-    aria-hidden="true"
-  >
-    <path d="M2 3.5 5 6.5 8 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <Icon as={NavArrowDown} size={12} className={`site-chevron${open ? " is-open" : ""}`} />
 );
 
 /** The wordmark. When the page has scrolled it folds down to the mark alone. */
@@ -49,7 +48,7 @@ function Logo({ compact }: { compact: boolean }) {
     <Link href="/" className={`site-logo${compact ? " is-compact" : ""}`} aria-label={brand}>
       <span className="site-logo-clip">
         <Image
-          src="/media/logo_2_blue.svg"
+          src="/media/logo-pine.svg"
           alt=""
           // Intrinsic size of the source file; the style below controls the rendered size.
           width={538}
@@ -286,15 +285,11 @@ export default function Header() {
   const cta = (className: string) => (
     <Link href="/#contact" className={`btn-primary ${className}`}>
       <span className="btn-primary-arrow-in">
-        <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-          <path d="M3 2.5 7 6 3 9.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <Icon as={NavArrowRight} size={14} />
       </span>
       <span className="btn-primary-label">Book a scoping call</span>
       <span className="btn-primary-arrow-out">
-        <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-          <path d="M3 2.5 7 6 3 9.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <Icon as={NavArrowRight} size={14} />
       </span>
     </Link>
   );
@@ -406,34 +401,48 @@ export default function Header() {
         onKeyDown={(e) => onPanelKeyDown(e, "services")}
       >
         {rendered === "services" && (
-        <div className="site-panel-grid">
-          <ul className="site-panel-list">
-            {services.map((sv, i) => (
-              <li key={sv.id} style={{ "--i": i } as React.CSSProperties}>
-                <Link
-                  href={`/services/${sv.slug}`}
-                  className="site-panel-item"
-                  data-active={i === activeService}
-                  onMouseEnter={() => setActiveService(i)}
-                  onFocus={() => setActiveService(i)}
-                >
-                  {sv.navLabel}
-                  <ArrowIcon />
+          <div className="site-mega">
+            <ul className="site-mega-list">
+              {services.map((sv, i) => (
+                <li key={sv.id} style={{ "--i": i } as React.CSSProperties}>
+                  <Link
+                    href={`/services/${sv.slug}`}
+                    className="site-mega-item"
+                    data-active={i === activeService}
+                    onMouseEnter={() => setActiveService(i)}
+                    onFocus={() => setActiveService(i)}
+                  >
+                    <span className="site-mega-name">{sv.navLabel}</span>
+                    <span className="site-mega-blurb">{SERVICE_BLURB[sv.id] ?? sv.short}</span>
+                    <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="site-mega-card" key={current.id}>
+              <p className="site-mega-desc">{current.long}</p>
+              {result && (
+                <Link href={result.href} className="site-mega-result">
+                  <span className="site-mega-figure">{result.value}</span>
+                  <span className="site-mega-figure-label">{result.label}</span>
+                  <span className="site-mega-case">
+                    {result.title}
+                    <Icon as={NavArrowRight} size={14} />
+                  </span>
                 </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="site-panel-detail" key={current.id}>
-            <p className="site-panel-desc">{current.long}</p>
-            {result && (
-              <Link href={result.href} className="site-panel-result">
-                <span className="site-panel-figure">{result.value}</span>
-                <span className="site-panel-figure-label">{result.label}</span>
-                <span className="site-panel-case">{result.title}</span>
+              )}
+            </div>
+            <div className="site-mega-foot">
+              <Link href="/services" className="site-mega-all">
+                All services
+                <Icon as={NavArrowRight} size={14} />
               </Link>
-            )}
+              <Link href="/readiness" className="site-mega-note">
+                Not sure where to start? <span>Take the AI readiness check</span>
+                <Icon as={NavArrowRight} size={14} />
+              </Link>
+            </div>
           </div>
-        </div>
         )}
       </div>
 
@@ -453,7 +462,10 @@ export default function Header() {
           {RESOURCES.map((r) => (
             <li key={r.href}>
               <Link href={r.href} className="site-panel-small-item">
-                {r.label}
+                <span className="site-panel-small-text">
+                  <span className="site-panel-small-label">{r.label}</span>
+                  <span className="site-panel-small-blurb">{r.blurb}</span>
+                </span>
                 <ArrowIcon />
               </Link>
             </li>
@@ -476,7 +488,7 @@ export default function Header() {
         <div className="site-sheet-top">
           <Link href="/" className="site-logo is-light" aria-label={brand}>
             <span className="site-logo-clip">
-              <Image src="/media/logo_2_blue.svg" alt="" width={538} height={125} className="site-logo-img" />
+              <Image src="/media/logo-bone.svg" alt="" width={538} height={125} className="site-logo-img" />
             </span>
           </Link>
           <button
@@ -563,7 +575,6 @@ export default function Header() {
         {cta("site-sheet-cta")}
       </div>
 
-      <CornerDots />
     </header>
   );
 }

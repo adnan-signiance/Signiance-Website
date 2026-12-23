@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageHero from "./PageHero";
+import { CratesArt } from "./iso/art";
 import { Reveal } from "./Reveal";
 import CtaArrow from "./CtaArrow";
 import MetricsGrid from "./MetricsGrid";
@@ -11,6 +12,7 @@ export default function CaseStudiesHero({ featured }: { featured?: CaseStudyEntr
     <>
       <PageHero
         title="The work behind the numbers"
+        art={<CratesArt />}
         lead={
           <p>
             Every engagement below shipped to production and was measured against a number the client cared about, not

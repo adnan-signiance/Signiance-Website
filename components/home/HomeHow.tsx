@@ -1,7 +1,10 @@
 import Link from "next/link";
 import Section from "./Section";
+import { HandoverArt, ScopeArt, ShipArt, SliceArt } from "../iso/art";
 import { steps } from "@/lib/data";
 
+const ART = [ScopeArt, SliceArt, ShipArt, HandoverArt];
+const GROUND = ["", "iso--dark", "iso--dark", "iso--ink"];
 const WHEN = ["The first week", "The second week", "The third week", "Then, for as long as it runs"];
 
 /**
@@ -20,22 +23,21 @@ export default function HomeHow() {
         </Link>
       </div>
       <ol className="hv-stages" data-ui>
-        {steps.map((s, i) => (
-          <li
-            key={s.n}
-            className={`hv-stage hv-stage--${i}`}
-            data-r
-            style={{ "--grow": i < 3 ? 1 : 2.3, "--d": `${i * 110}ms` } as React.CSSProperties}
-          >
-            <div className="hv-stage-fill">
-              <span className="hv-stage-dur">{WHEN[i]}</span>
-            </div>
-            <div className="hv-stage-note">
-              <h3 className="hv-h3">{s.title}</h3>
-              <p>{s.body}</p>
-            </div>
-          </li>
-        ))}
+        {steps.map((s, i) => {
+          const Art = ART[i];
+          return (
+            <li key={s.n} className={`hv-stage hv-stage--${i}`} data-r style={{ "--grow": i < 3 ? 1 : 2.3, "--d": `${i * 110}ms` } as React.CSSProperties}>
+              <div className="hv-stage-fill">
+                <span className="hv-stage-dur">{WHEN[i]}</span>
+                {Art ? <Art className={GROUND[i]} /> : null}
+              </div>
+              <div className="hv-stage-note">
+                <h3 className="hv-h3">{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </Section>
   );

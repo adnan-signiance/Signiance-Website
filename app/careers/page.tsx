@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import PageHero from "@/components/PageHero";
+import { OnCallArt } from "@/components/iso/art";
 import CtaArrow from "@/components/CtaArrow";
 import { contactEmail } from "@/lib/data";
 
@@ -19,6 +20,7 @@ export default function CareersPage() {
     <PageShell>
       <PageHero
         title="Open roles, when we have them"
+        art={<OnCallArt />}
         lead={
           <p>
             We&apos;re not hiring publicly yet, but we&apos;re always open to hearing from senior cloud and AI

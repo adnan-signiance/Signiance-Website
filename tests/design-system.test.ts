@@ -23,6 +23,7 @@ const sources = [join(ROOT, "components"), join(ROOT, "app"), join(ROOT, "lib")]
  */
 const ALLOWED = new Map<string, string>([
   ["app/globals.css", "defines the tokens"],
+  ["app/design-system.css", "defines the Signiance design-system tokens that re-point the globals"],
   [
     "components/PracticeIcon.tsx",
     "serviceColor is concatenated with an alpha suffix at call sites",

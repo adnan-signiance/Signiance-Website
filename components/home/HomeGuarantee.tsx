@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Section from "./Section";
+import { CoinsArt } from "../iso/art";
 import { GUARANTEE_APPROVED } from "@/lib/data";
 
 const GUARANTEE = GUARANTEE_APPROVED
@@ -41,7 +42,9 @@ export default function HomeGuarantee() {
           </Link>
         </div>
       </div>
-      <div className="hv-cta-flank hv-cta-flank--flat" data-r aria-hidden="true" />
+      <div className="hv-cta-flank hv-cta-flank--flat" data-r aria-hidden="true">
+        <CoinsArt />
+      </div>
     </Section>
   );
 }

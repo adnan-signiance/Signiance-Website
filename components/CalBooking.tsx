@@ -10,13 +10,13 @@ const CONTACT_EMAIL = contactEmail;
 // Booking target lives in lib/data.ts alongside the duration that the site's
 // copy quotes, so the link and the promised length can never drift apart.
 
-// Matches the embed's accent to the site's own brand blue instead of Calendly's
+// Matches the embed's accent to the site's own brand colour instead of Calendly's
 // default, so the widget reads as part of the page, not a third-party iframe
 // dropped in.
 // Literal hex, not a token: the value travels in the embed URL and is applied
 // inside Calendly's frame, where our custom properties do not exist.
-// Keep in step with --color-accent in globals.css.
-const BRAND_COLOR = "193DAA";
+// Keep in step with --ds-brand (Pine) in app/design-system.css.
+const BRAND_COLOR = "134E3A";
 
 /**
  * Calendly's embed URL: the event page plus the documented embed parameters.

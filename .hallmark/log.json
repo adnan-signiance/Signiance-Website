@@ -2,6 +2,43 @@
  {
   "mode": "redesign",
   "depth": "full",
+  "scope": "site",
+  "shape": "Feature Stack",
+  "theme": "brand",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "Poster",
+  "nav": "three-part bar, kept",
+  "footer": "Ink field, kept",
+  "imagery": "blank slots by request; real case photo and founder photo",
+  "photos": [],
+  "entry": "the Monday switch",
+  "fingerprint": "poster+switch/logo-strip/stack/todo-field/calendar/statement+figures/quotes/faq/contact-field/ink-footer",
+  "sections": [
+   "Hero",
+   "Client strip",
+   "Work stack",
+   "Services list",
+   "Mondays",
+   "Presence",
+   "Quotes",
+   "FAQ",
+   "Contact",
+   "Footer"
+  ],
+  "signature": "the Monday switch, one real job before and after",
+  "waived": [
+   "81",
+   "59",
+   "39b",
+   "23"
+  ],
+  "prompt": "Signiance whole site: minimal, interactive, market presence, blank picture spaces",
+  "route": "/",
+  "date": "2026-12-22"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
   "scope": "page",
   "shape": "Marquee Hero",
   "theme": "console",

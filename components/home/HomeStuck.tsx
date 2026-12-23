@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Section from "./Section";
+import Icon from "../Icon";
+import { Plus } from "iconoir-react";
 
 /** The five ways an AI pilot stalls, each with what we do about it. */
 const FAILURES = [
@@ -45,7 +47,9 @@ export default function HomeStuck() {
             <details key={f.title} className="hv-barrow" open={i === 0} data-r style={{ "--d": `${i * 60}ms` } as React.CSSProperties}>
               <summary>
                 <span>{f.title}</span>
-                <span className="hv-plus" aria-hidden="true" />
+                <span className="hv-plus" aria-hidden="true">
+                  <Icon as={Plus} size={20} />
+                </span>
               </summary>
               <div className="hv-barrow-body">
                 <p>{f.body}</p>

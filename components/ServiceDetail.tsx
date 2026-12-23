@@ -5,28 +5,32 @@ import { m } from "motion/react";
 import CornerDots from "./CornerDots";
 import SectionEyebrow from "./SectionEyebrow";
 import PageHero from "./PageHero";
+import { SERVICE_ART } from "./iso/art";
 import CtaArrow from "./CtaArrow";
 import CalBooking from "./CalBooking";
 import { Reveal, RevealGroup, RevealHeading, RevealItem } from "./Reveal";
 import { staggerItem } from "@/lib/motion";
 import RelatedCaseStudies from "./RelatedCaseStudies";
 import { services, type CaseStudyEntry, type Service } from "@/lib/data";
+import Icon from "./Icon";
+import { NavArrowRight } from "iconoir-react";
 
 // Each other-practice cell is a Next <Link>; made a motion component once, here.
 const MotionLink = m.create(Link);
 
 const GoArrow = () => (
-  <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-    <path d="M3 2.5 7 6 3 9.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <Icon as={NavArrowRight} size={14} />
 );
 
 export default function ServiceDetail({ service, relatedCases }: { service: Service; relatedCases: CaseStudyEntry[] }) {
   const otherServices = services.filter((s) => s.id !== service.id);
 
+  const Art = SERVICE_ART[service.slug];
+
   return (
     <>
       <PageHero
+        art={Art ? <Art /> : undefined}
         title={service.title}
         lead={<p>{service.long}</p>}
         aside={
@@ -119,8 +123,11 @@ export default function ServiceDetail({ service, relatedCases }: { service: Serv
           <SectionEyebrow>Other practices</SectionEyebrow>
         </Reveal>
         <RevealGroup className="grid-other-practices" style={{ marginTop: 20 }} stagger={0.1}>
-          {otherServices.map((s) => (
-            <MotionLink key={s.id} variants={staggerItem} data-reveal="" href={`/services/${s.slug}`} className="other-practice-cell">
+          {otherServices.map((s) => {
+            const Other = SERVICE_ART[s.slug];
+            return (
+            <MotionLink key={s.id} variants={staggerItem} data-reveal="" href={`/services/${s.slug}`} className="other-practice-cell iso-hover">
+              {Other ? <Other className="other-practice-art" /> : null}
               <h3
                 style={{
                   fontFamily: "var(--font-display)",
@@ -137,7 +144,8 @@ export default function ServiceDetail({ service, relatedCases }: { service: Serv
                 <GoArrow />
               </span>
             </MotionLink>
-          ))}
+            );
+          })}
         </RevealGroup>
       </section>
 

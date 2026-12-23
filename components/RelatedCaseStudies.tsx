@@ -4,7 +4,11 @@ import Image from "next/image";
 
 import { useRef } from "react";
 import Link from "next/link";
-import type { CaseStudyEntry } from "@/lib/data";
+import { ServicePlate } from "./iso/art";
+import { hasCasePhoto } from "@/lib/caseMedia";
+import { services, type CaseStudyEntry } from "@/lib/data";
+import Icon from "./Icon";
+import { NavArrowRight } from "iconoir-react";
 
 export default function RelatedCaseStudies({ cases }: { cases: CaseStudyEntry[] }) {
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -16,7 +20,11 @@ export default function RelatedCaseStudies({ cases }: { cases: CaseStudyEntry[] 
       {cases.map((r) => (
         <div key={r.id} className="related-case-cell">
           <div className="case-cell-frame">
-            <Image src={r.image} alt="" fill className="case-cell-bg" sizes="(max-width: 900px) 100vw, 33vw" />
+            {hasCasePhoto(r.image) ? (
+              <Image src={r.image} alt="" fill className="case-cell-bg" sizes="(max-width: 900px) 100vw, 33vw" />
+            ) : (
+              <ServicePlate slug={services.find((s) => s.short === r.category)?.slug ?? ""} className="case-cell-plate" dark />
+            )}
             <div className="case-cell-scrim" />
             <Link href={`/case-studies/${r.slug}`} className="case-cell-overlay">
               <div className="case-cell-bottom-row">
@@ -28,15 +36,11 @@ export default function RelatedCaseStudies({ cases }: { cases: CaseStudyEntry[] 
                 </div>
                 <span className="case-cell-cta">
                   <span className="case-cell-cta-arrow-in">
-                    <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-                      <path d="M3 2.5 7 6 3 9.5" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <Icon as={NavArrowRight} size={14} style={{ color: "var(--color-ink)" }} />
                   </span>
                   <span>Read case study</span>
                   <span className="case-cell-cta-arrow-out">
-                    <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
-                      <path d="M3 2.5 7 6 3 9.5" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <Icon as={NavArrowRight} size={14} style={{ color: "var(--color-ink)" }} />
                   </span>
                 </span>
               </div>

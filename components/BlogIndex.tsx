@@ -3,11 +3,14 @@ import "../app/blog.css";
 import PageShell from "./PageShell";
 import CornerDots from "./CornerDots";
 import PageHero from "./PageHero";
+import { AnswersArt } from "./iso/art";
 import BlogCard from "./BlogCard";
 import CaseStudiesCTA from "./CaseStudiesCTA";
 import JsonLd from "./JsonLd";
 import { breadcrumbSchema, jsonLdGraph, organizationSchema } from "@/lib/schema";
 import type { BlogPost } from "@/lib/content/posts";
+import Icon from "./Icon";
+import { NavArrowLeft, NavArrowRight } from "iconoir-react";
 
 const pagePath = (page: number) => (page === 1 ? "/blog" : `/blog/page/${page}`);
 
@@ -27,6 +30,7 @@ export default function BlogIndex({ posts, page, pages }: { posts: BlogPost[]; p
 
       <PageHero
         compact
+        art={<AnswersArt />}
         title="Field notes on shipping cloud infrastructure and production AI"
         meta={page === 1 ? undefined : `Page ${page}`}
         lead={<p>Writing from the engagements we run, not theory: AWS, DevOps and getting AI into production.</p>}
@@ -48,7 +52,7 @@ export default function BlogIndex({ posts, page, pages }: { posts: BlogPost[]; p
           <nav className="blog-pager" aria-label="Blog pages">
             {page > 1 ? (
               <Link href={pagePath(page - 1)} rel="prev">
-                <span aria-hidden="true">←</span> Newer posts
+                <Icon as={NavArrowLeft} size={16} /> Newer posts
               </Link>
             ) : (
               <span className="blog-pager-spacer" />
@@ -58,7 +62,7 @@ export default function BlogIndex({ posts, page, pages }: { posts: BlogPost[]; p
             </span>
             {page < pages ? (
               <Link href={pagePath(page + 1)} rel="next">
-                Older posts <span aria-hidden="true">→</span>
+                Older posts <Icon as={NavArrowRight} size={16} />
               </Link>
             ) : (
               <span className="blog-pager-spacer" />

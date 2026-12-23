@@ -1,16 +1,18 @@
-import Image from "next/image";
 import Section from "./Section";
 import { READINESS_HREF, subhead } from "@/lib/data";
+import Icon from "../Icon";
+import { LineArt } from "../iso/art";
+import { NavArrowRight } from "iconoir-react";
 
 const arrow = (
   <span className="hv-hero-arr" aria-hidden="true">
-    →
+    <Icon as={NavArrowRight} size={18} />
   </span>
 );
 
 /**
- * The first screen, with the same words, sizes and actions as the /preview hero: the copy at the bottom
- * left on the page's white ground, the figure standing on the section's bottom line at the right.
+ * The first screen: the headline, one sentence and the two actions, centred on the page's ground,
+ * and under them the line that takes a pilot to production.
  */
 export default function HomeHero() {
   return (
@@ -36,16 +38,10 @@ export default function HomeHero() {
           </a>
         </div>
       </div>
-
-      <div className="hv-hero-figure">
-        <Image
-          src="/home/hero-visor.webp"
-          alt="A figure in a dark helmet whose visor shows lines of code and system readouts"
-          width={512}
-          height={768}
-          priority
-          unoptimized /* already a 40KB WebP at its full 512px; resizing only made it softer */
-        />
+      <div className="hv-hero-line" aria-hidden="true">
+        <div className="hv-hero-pan">
+          <LineArt />
+        </div>
       </div>
     </Section>
   );

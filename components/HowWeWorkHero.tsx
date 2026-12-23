@@ -1,4 +1,5 @@
 import PageHero from "./PageHero";
+import { SliceArt } from "./iso/art";
 
 const points = [
   "Fixed-fee scoping, credited to the build",
@@ -14,6 +15,7 @@ export default function HowWeWorkHero() {
   return (
     <PageHero
       title="The Thin Slice Method"
+      art={<SliceArt />}
       lead={
         <>
           <p>

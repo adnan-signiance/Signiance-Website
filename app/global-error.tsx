@@ -60,7 +60,7 @@ export default function GlobalError({
               display: "inline-block",
               marginTop: 24,
               padding: "11px 22px",
-              borderRadius: 999,
+              borderRadius: 4,
               background: "#193DAA",
               color: "#FFFFFF",
               textDecoration: "none",

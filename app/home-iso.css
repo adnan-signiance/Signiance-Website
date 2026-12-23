@@ -1,0 +1,266 @@
+/* Where the isometric art (app/iso.css, components/iso) sits on the home page. */
+
+/* A drawing that takes the room left in its tile. */
+.hv :is(.hv-cell-art, .hv-stage-fill, .hv-st) > .iso {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------ hero: the line under the words */
+.hv .hv-hero {
+  justify-content: space-between;
+  gap: var(--hv-s-12);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: var(--hv-s-16) 0 0;
+}
+.hv-hero-copy {
+  padding-inline: var(--hv-pad);
+}
+.hv .hv-hero-lead {
+  margin-top: var(--hv-s-6);
+}
+.hv .hv-hero-actions {
+  margin-top: var(--hv-s-8);
+}
+.hv-hero-line {
+  flex: none;
+  width: 100%;
+  position: relative;
+  padding: var(--hv-s-6) var(--hv-pad) var(--hv-s-12);
+  overflow: hidden;
+}
+/* The floor thins out toward the words above it. */
+.hv-hero-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--iso-floor) center bottom;
+  -webkit-mask-image: linear-gradient(transparent, black 55%); /* taste-skill-ignore: a mask that fades the floor pattern, not a colour fill */
+  mask-image: linear-gradient(transparent, black 55%); /* taste-skill-ignore: a mask that fades the floor pattern, not a colour fill */
+}
+.hv-hero-pan {
+  position: relative;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.hv-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.hv .hv-hero-lead {
+  max-width: 900px;
+  text-wrap: balance;
+}
+.hv-hero-line {
+  pointer-events: none;
+}
+/* The caret sits on the middle of its words. */
+.hv-hero-arr {
+  display: inline-flex;
+}
+/* On a computer the whole hero fits one screen: the words keep their size, the scene takes the height that
+   is left. */
+@media (min-width: 1024px) {
+  .hv .hv-hero {
+    gap: 0;
+    height: calc(100svh - 72px);
+    min-height: 620px;
+    max-height: 860px;
+    padding-top: clamp(32px, 6.4svh, 72px);
+  }
+  .hv .hv-hero-h1 {
+    font-size: min(var(--hv-display), 12.6svh);
+  }
+  .hv .hv-hero-lead {
+    margin-top: clamp(16px, 2.6svh, 24px);
+  }
+  .hv .hv-hero-actions {
+    margin-top: clamp(16px, 3svh, 32px);
+  }
+  .hv-hero-line {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: clamp(14px, 3svh, 32px);
+    padding-block: 0 clamp(12px, 2.6svh, 28px);
+  }
+  .hv-hero-pan {
+    height: 100%;
+  }
+  .hv-hero-pan .iso {
+    height: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------ what we build: a picture, then plain words */
+.hv .hv-cell {
+  height: auto;
+  min-height: 480px;
+}
+.hv-cell-art {
+  height: 290px;
+  padding: var(--hv-s-6) var(--hv-pad) 0;
+  display: flex;
+}
+.hv-cell--1 {
+  background: var(--accent);
+  color: var(--color-white);
+}
+.hv-cell--3 {
+  background: var(--ds-accent);
+}
+.hv-cell--5 {
+  background: var(--ink);
+  color: var(--color-white);
+}
+
+/* ------------------------------------------------------------------ how: the stages open like a bar, without squashing the art */
+.hv .hv-stage-fill {
+  height: 280px;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hv-s-4);
+}
+
+/* ------------------------------------------------------------------ numbers: each drawn to count */
+.hv-stats-grid {
+  grid-template-rows: repeat(10, clamp(48px, 6.4vh, 60px));
+}
+
+/* The drawing on top, the number and its line together under it. */
+.hv .hv-st {
+  gap: var(--hv-s-5);
+}
+.hv-st-text {
+  display: grid;
+  gap: var(--hv-s-2);
+}
+.hv-st--0 .hv-st-text {
+  gap: var(--hv-s-3);
+}
+
+/* ------------------------------------------------------------------ faq: the space under the answer */
+.hv-faq-art {
+  grid-column: 3;
+  grid-row: 7 / -1;
+  align-self: end;
+}
+.hv-faq-art .iso {
+  height: 160px;
+}
+.hv .hv-faq-a {
+  min-height: 200px;
+}
+@media (max-width: 1023px) {
+  .hv-faq-art {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ guarantee, contact */
+.hv-cta-flank--flat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hv-s-4);
+}
+.hv-cta-flank--flat .iso {
+  height: 100%;
+  max-height: 260px;
+}
+.hv-contact-art {
+  margin-top: var(--hv-s-6);
+}
+.hv-contact-art .iso {
+  max-width: 460px;
+  margin-inline: auto;
+}
+/* The shared button's own colour, which the home page's link reset was overriding with the ink. */
+.hv .btn-hero-primary {
+  color: var(--ds-on-brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hv.is-js .hv-stage .hv-stage-fill {
+    transition: clip-path 900ms var(--ease-expo);
+    transition-delay: var(--d, 0ms);
+    clip-path: inset(0 round var(--hv-r));
+  }
+  .hv.is-js .hv-stage:not(.is-in) .hv-stage-fill {
+    transform: none;
+    clip-path: inset(0 96% 0 0 round var(--hv-r));
+  }
+}
+
+@media (max-width: 1023px) {
+  .hv-stats-grid {
+    grid-template-rows: auto;
+  }
+  .hv .hv-st--0 {
+    min-height: 440px;
+  }
+  .hv :is(.hv-st--1, .hv-st--2, .hv-st--3) {
+    min-height: 280px;
+  }
+}
+@media (max-width: 639px) {
+  .hv .hv-hero {
+    gap: 0;
+    padding-top: var(--hv-s-10);
+  }
+  .hv-hero-line {
+    padding: var(--hv-s-4) 0 var(--hv-s-8);
+  }
+  /* On a phone the view follows the line from one end to the other. */
+  .hv-hero-pan {
+    width: 900px;
+    max-width: none;
+    margin: 0;
+    padding-inline: var(--hv-pad);
+  }
+  .hv .hv-cell {
+    min-height: 0;
+  }
+  .hv-cell-art {
+    height: 260px;
+  }
+  .hv .hv-stage-fill {
+    height: 230px;
+  }
+  .hv.is-js .hv-stage .hv-stage-fill,
+  .hv.is-js .hv-stage:not(.is-in) .hv-stage-fill {
+    clip-path: none;
+  }
+  .hv .hv-st--0 {
+    min-height: 380px;
+  }
+  .hv :is(.hv-st--1, .hv-st--2) {
+    min-height: 250px;
+  }
+  .hv .hv-st--3 {
+    min-height: 260px;
+  }
+  .hv-cta-flank--photo,
+  .hv .hv-cta-flank--flat {
+    height: 180px;
+  }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .hv-hero-pan {
+    animation: hv-follow 26s ease-in-out infinite alternate;
+  }
+}
+@keyframes hv-follow {
+  0%,
+  8% {
+    transform: none;
+  }
+  92%,
+  100% {
+    transform: translateX(calc(100vw - 100%));
+  }
+}

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import CornerDots from "./CornerDots";
 import PageHero from "./PageHero";
 
@@ -15,6 +16,7 @@ export default function LegalPage({
   updated,
   intro,
   sections,
+  art,
 }: {
   /** Kept so existing pages need no change; the title already says what the page is. */
   eyebrow?: string;
@@ -22,10 +24,11 @@ export default function LegalPage({
   updated: string;
   intro: string;
   sections: LegalSection[];
+  art?: ReactNode;
 }) {
   return (
     <>
-      <PageHero title={title} meta={`Last updated ${updated}`} lead={<p>{intro}</p>} />
+      <PageHero title={title} art={art} meta={`Last updated ${updated}`} lead={<p>{intro}</p>} />
 
       {sections.map((s) => (
         <section key={s.heading} className="legal-section">

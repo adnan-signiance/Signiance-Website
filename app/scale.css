@@ -98,9 +98,10 @@
   --sp-card: 16px;
   --sp-column: 24px;
   --sp-title: 16px;
-  --btn-h: 36px;
-  --radius-card: 16px;
-  --radius-panel: 12px;
+  --btn-h: 48px;
+  --btn-h-sm: 40px;
+  --radius-card: 6px;
+  --radius-panel: 4px;
 
   /* Tracking tightens as type grows: display is tight, text is open. */
   --tracking-display: -0.03em;
@@ -154,12 +155,6 @@
   }
 }
 
-/* A finger needs a bigger target than a pointer. */
-@media (pointer: coarse) {
-  .page-frame {
-    --btn-h: 44px;
-  }
-}
 
 /* ------------------------------------------------------------------ weight, all pages */
 
@@ -235,19 +230,19 @@
 .page-frame .btn-hero-outline {
   justify-content: center;
   min-height: var(--btn-h);
-  padding: 0 16px;
-  font-size: var(--t-small);
+  padding: 0 24px;
+  font-size: 16px;
+  line-height: 1;
   font-weight: var(--w-control);
   letter-spacing: var(--tracking-text);
+  border-radius: var(--ds-radius-md, 4px);
 }
 
 @media (max-width: 640px) {
-  /* responsive.css gives every phone button its own padding with !important; the scale keeps its own. */
   .page-frame .btn-primary,
   .page-frame .btn-hero-primary,
   .page-frame .btn-hero-outline {
-    min-height: var(--btn-h);
-    padding: 0 16px !important;
+    padding: 0 20px;
   }
 }
 
@@ -295,7 +290,7 @@
 }
 
 .page-frame .site-cta {
-  min-height: 36px;
+  min-height: var(--btn-h-sm);
   padding: 0 16px;
   font-size: var(--t-small);
   font-weight: var(--w-control);

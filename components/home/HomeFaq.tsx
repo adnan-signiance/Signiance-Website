@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import Section from "./Section";
+import { QuestionArt } from "../iso/art";
 import { faqs } from "@/lib/data";
 
 /**
@@ -51,6 +52,9 @@ export default function HomeFaq() {
             </div>
           );
         })}
+        <div className="hv-faq-art">
+          <QuestionArt />
+        </div>
       </div>
     </Section>
   );

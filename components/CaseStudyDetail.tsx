@@ -5,11 +5,12 @@ import Image from "next/image";
 import CornerDots from "./CornerDots";
 import SectionEyebrow from "./SectionEyebrow";
 import PageHero from "./PageHero";
+import { SERVICE_ART } from "./iso/art";
 import CalBooking from "./CalBooking";
 import { Reveal, RevealGroup, RevealHeading, RevealItem } from "./Reveal";
 import RelatedCaseStudies from "./RelatedCaseStudies";
 import { hasCasePhoto as hasPhoto } from "@/lib/caseMedia";
-import { bookingPromise, type CaseStudyEntry } from "@/lib/data";
+import { bookingPromise, services, type CaseStudyEntry } from "@/lib/data";
 
 
 /**
@@ -18,10 +19,13 @@ import { bookingPromise, type CaseStudyEntry } from "@/lib/data";
  * left and its text on the right.
  */
 export default function CaseStudyDetail({ entry, related }: { entry: CaseStudyEntry; related: CaseStudyEntry[] }) {
+  const Art = SERVICE_ART[services.find((s) => s.short === entry.category)?.slug ?? ""];
+
   return (
     <>
       <PageHero
         compact
+        art={Art && !hasPhoto(entry.image) ? <Art /> : undefined}
         flush={hasPhoto(entry.image)}
         title={entry.title}
         meta={`${entry.category} · ${entry.industry}`}

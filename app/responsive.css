@@ -388,8 +388,6 @@
   .btn-hero-primary,
   .btn-hero-outline,
   .btn-primary {
-    padding: 10px 20px !important;
-    min-height: 40px;
     box-sizing: border-box;
   }
 }
@@ -631,8 +629,6 @@
   .btn-hero-primary,
   .btn-hero-outline,
   .btn-primary {
-    padding: 10px 22px !important;
-    min-height: 42px;
     box-sizing: border-box;
   }
 
