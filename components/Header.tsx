@@ -69,6 +69,7 @@ export default function Header() {
     pathname.startsWith("/blog") ||
     pathname.startsWith("/readiness") ||
     pathname.startsWith("/careers");
+  const isIndustriesPage = pathname.startsWith("/industries");
   const isHowWeWorkPage = pathname.startsWith("/how-we-work");
   const isAboutPage = pathname.startsWith("/about");
 
@@ -283,7 +284,7 @@ export default function Header() {
   const result = resultFor(current.short);
 
   const cta = (className: string) => (
-    <Link href="/#contact" className={`btn-primary ${className}`}>
+    <Link href={pathname === "/" ? "/#contact" : "/contact#book"} className={`btn-primary ${className}`}>
       <span className="btn-primary-arrow-in">
         <Icon as={NavArrowRight} size={14} />
       </span>
@@ -333,6 +334,14 @@ export default function Header() {
                 <Chevron open={activeMenu === "services"} />
               </button>
             </span>
+
+            <Link
+              href="/industries"
+              className={`site-link${isIndustriesPage ? " is-current" : ""}`}
+              aria-current={isIndustriesPage ? "page" : undefined}
+            >
+              Industries
+            </Link>
 
             <span
               ref={resourcesTriggerRef}
@@ -537,6 +546,12 @@ export default function Header() {
           </div>
 
           <div className="site-sheet-row" style={{ "--i": 1 } as React.CSSProperties}>
+            <Link href="/industries" className="site-sheet-link">
+              Industries
+            </Link>
+          </div>
+
+          <div className="site-sheet-row" style={{ "--i": 2 } as React.CSSProperties}>
             <button
               type="button"
               className="site-sheet-link site-sheet-link--button"
@@ -560,14 +575,19 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="site-sheet-row" style={{ "--i": 2 } as React.CSSProperties}>
+          <div className="site-sheet-row" style={{ "--i": 3 } as React.CSSProperties}>
             <Link href="/how-we-work" className="site-sheet-link">
               How We Work
             </Link>
           </div>
-          <div className="site-sheet-row" style={{ "--i": 3 } as React.CSSProperties}>
+          <div className="site-sheet-row" style={{ "--i": 4 } as React.CSSProperties}>
             <Link href="/about" className="site-sheet-link">
               About
+            </Link>
+          </div>
+          <div className="site-sheet-row" style={{ "--i": 5 } as React.CSSProperties}>
+            <Link href="/contact" className="site-sheet-link">
+              Contact
             </Link>
           </div>
         </nav>

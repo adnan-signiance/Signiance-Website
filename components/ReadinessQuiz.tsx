@@ -275,7 +275,7 @@ export default function ReadinessQuiz() {
                     <CtaArrow>Send my results</CtaArrow>
                   </button>
                 )}
-                <Link href="/#contact" className="btn-hero-outline">
+                <Link href="/contact#book" className="btn-hero-outline">
                   <CtaArrow>Book a scoping call</CtaArrow>
                 </Link>
               </div>

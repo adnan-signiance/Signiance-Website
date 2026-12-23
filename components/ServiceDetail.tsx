@@ -1,177 +1,85 @@
-"use client";
-
 import Link from "next/link";
-import { m } from "motion/react";
-import CornerDots from "./CornerDots";
-import SectionEyebrow from "./SectionEyebrow";
-import PageHero from "./PageHero";
+import Section from "./home/Section";
 import { SERVICE_ART } from "./iso/art";
-import CtaArrow from "./CtaArrow";
-import CalBooking from "./CalBooking";
-import { Reveal, RevealGroup, RevealHeading, RevealItem } from "./Reveal";
-import { staggerItem } from "@/lib/motion";
-import RelatedCaseStudies from "./RelatedCaseStudies";
+import { Action, BoardClose, BoardHero, BoardSection, CaseTile, Drawing, later, PRACTICE_TONE, Tile, type Tone } from "./board/kit";
 import { services, type CaseStudyEntry, type Service } from "@/lib/data";
-import Icon from "./Icon";
-import { NavArrowRight } from "iconoir-react";
 
-// Each other-practice cell is a Next <Link>; made a motion component once, here.
-const MotionLink = m.create(Link);
+const CAPS: Tone[] = ["pale", "mid", "pine"];
 
-const GoArrow = () => (
-  <Icon as={NavArrowRight} size={14} />
-);
-
+/** One practice: what it does, what you get, who it suits, the work done in it, and the other four. */
 export default function ServiceDetail({ service, relatedCases }: { service: Service; relatedCases: CaseStudyEntry[] }) {
-  const otherServices = services.filter((s) => s.id !== service.id);
-
-  const Art = SERVICE_ART[service.slug];
+  const others = services.filter((s) => s.id !== service.id);
 
   return (
     <>
-      <PageHero
-        art={Art ? <Art /> : undefined}
-        title={service.title}
-        lead={<p>{service.long}</p>}
-        aside={
-          <div className="hero-sheet">
-            <h2>Best for</h2>
-            <p>{service.bestFor}</p>
-            <h2>Includes</h2>
-            <ul>
-              {service.deliverables.map((d) => (
-                <li key={d}>{d}</li>
+      <BoardHero title={service.title} art={SERVICE_ART[service.slug]} tone={PRACTICE_TONE[service.slug]} lead={<p>{service.long}</p>}>
+        <Action href="/contact#book">Book a scoping call</Action>
+        <Link href="#included" className="hv-link hv-link--line">
+          What you get
+        </Link>
+      </BoardHero>
+
+      <BoardSection id="included" title="What you get" note={<p>{service.whatIsIt}</p>}>
+        <div className="bd-row bd-steps3">
+          {service.capabilities.map((c, i) => (
+            <Tile key={c.title} title={c.title} body={c.body} tone={CAPS[i % 3]} i={i} className="bd-c4" />
+          ))}
+        </div>
+      </BoardSection>
+
+      <Section board labelledBy="bd-who-h">
+        <div className="bd-row">
+          <div className="bd-tile bd-t--ink bd-c6" data-r>
+            <h2 id="bd-who-h" className="hv-h2">
+              Who it&apos;s for
+            </h2>
+            <ul className="bd-list">
+              {service.whoItsFor.map((w) => (
+                <li key={w}>{w}</li>
               ))}
             </ul>
           </div>
-        }
-      >
-        <Link href="/#contact" className="btn-hero-primary">
-          <CtaArrow>Book a scoping call</CtaArrow>
-        </Link>
-      </PageHero>
+          <div className="bd-c6" data-r style={later(1)}>
+            <h2 className="sr-only">Built with</h2>
+            <ul className="bd-tech">
+              {service.techStackDetail.map((t) => (
+                <li key={t.name}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.logo} alt="" width={34} height={34} loading="lazy" />
+                  <span>{t.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
 
-      <section className="sec-split">
-        <Reveal className="sec-split-head">
-          <SectionEyebrow>What it is</SectionEyebrow>
-        </Reveal>
-        <Reveal as="p" delay={0.1} className="sec-split-body sec-split-lead">
-          {service.whatIsIt}
-        </Reveal>
-        <CornerDots />
-      </section>
+      {relatedCases.length > 0 ? (
+        <BoardSection id="bd-cases-h" title={`Shipped in ${service.short}`}>
+          <div className="bd-cases" data-count={relatedCases.length}>
+            {relatedCases.map((c, i) => (
+              <CaseTile key={c.id} entry={c} i={i} />
+            ))}
+          </div>
+        </BoardSection>
+      ) : null}
 
-      <section className="sec-split">
-        <Reveal className="sec-split-head">
-          <SectionEyebrow>What&apos;s included</SectionEyebrow>
-        </Reveal>
-        <RevealGroup className="sec-split-body sec-list" stagger={0.08}>
-          {service.capabilities.map((c) => (
-            <RevealItem key={c.title} className="sec-list-item">
-              <h3>{c.title}</h3>
-              <p>{c.body}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <CornerDots />
-      </section>
-
-      <section style={{ position: "relative", padding: "var(--section-pt) var(--pad-x) var(--section-pb)", borderBottom: "1px solid var(--color-line)" }}>
-        <Reveal>
-          <SectionEyebrow>Tech stack</SectionEyebrow>
-        </Reveal>
-        <RevealGroup className="grid-tech-stack" style={{ marginTop: 20 }} stagger={0.05} spotlight>
-          {service.techStackDetail.map((t) => (
-            <RevealItem key={t.name} className="tech-stack-cell" spotlight>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={t.logo} alt={t.name} className="tech-stack-logo" />
-              <span className="tech-stack-name">{t.name}</span>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <CornerDots />
-      </section>
-
-      <section style={{ position: "relative", padding: "var(--section-pt) var(--pad-x) var(--section-pb)", borderBottom: "1px solid var(--color-line)" }}>
-        <Reveal>
-          <SectionEyebrow>Who it&apos;s for</SectionEyebrow>
-        </Reveal>
-        <RevealGroup className="grid-who-for" style={{ marginTop: 20 }} stagger={0.1} spotlight>
-          {service.whoItsFor.map((w) => (
-            <RevealItem key={w} className="who-for-cell" spotlight>
-              {w}
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <CornerDots />
-      </section>
-
-      {relatedCases.length > 0 && (
-        <section style={{ position: "relative", padding: "var(--section-pt) var(--pad-x) var(--section-pb)", borderBottom: "1px solid var(--color-line)" }}>
-          <Reveal>
-            <SectionEyebrow>{`Case studies in ${service.short}`}</SectionEyebrow>
-          </Reveal>
-          <Reveal delay={0.1} style={{ marginTop: 24 }}>
-            <RelatedCaseStudies cases={relatedCases} />
-          </Reveal>
-          <CornerDots />
-        </section>
-      )}
-
-      <section style={{ padding: "var(--section-pt) var(--pad-x) var(--section-pb)" }}>
-        <Reveal>
-          <SectionEyebrow>Other practices</SectionEyebrow>
-        </Reveal>
-        <RevealGroup className="grid-other-practices" style={{ marginTop: 20 }} stagger={0.1}>
-          {otherServices.map((s) => {
-            const Other = SERVICE_ART[s.slug];
+      <BoardSection id="bd-others-h" title="The other practices">
+        <div className="bd-row">
+          {others.map((s, i) => {
+            const Art = SERVICE_ART[s.slug];
+            const tone = PRACTICE_TONE[s.slug] ?? "soft";
             return (
-            <MotionLink key={s.id} variants={staggerItem} data-reveal="" href={`/services/${s.slug}`} className="other-practice-cell iso-hover">
-              {Other ? <Other className="other-practice-art" /> : null}
-              <h3
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 600,
-                  fontSize: "var(--fs-lead)",
-                  letterSpacing: "var(--tracking-snug)",
-                  margin: 0,
-                }}
-              >
-                {s.title}
-              </h3>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 12, fontSize: "var(--fs-sm)", fontWeight: 500, color: "var(--color-accent)" }}>
-                See details
-                <GoArrow />
-              </span>
-            </MotionLink>
+              <Link key={s.id} href={`/services/${s.slug}`} className={`bd-tile bd-t--${tone} bd-c3`} data-r style={later(i)}>
+                {Art ? <Drawing art={Art} tone={tone} /> : null}
+                <h3 className="hv-h3">{s.title}</h3>
+              </Link>
             );
           })}
-        </RevealGroup>
-      </section>
+        </div>
+      </BoardSection>
 
-      <section style={{ position: "relative", padding: "var(--sp-field) var(--pad-x)", textAlign: "center", borderTop: "1px solid var(--color-line)", borderBottom: "1px solid var(--color-line)" }}>
-        <CornerDots position="top" />
-        <RevealHeading className="cta-title"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 600,
-            fontSize: "var(--fs-h2)",
-            lineHeight: 1.1,
-            letterSpacing: "var(--tracking-tight)",
-            margin: 0,
-            textWrap: "balance",
-          }}
-        >
-          Not sure this is the right practice?
-        </RevealHeading>
-        <Reveal as="p" delay={0.1} style={{ maxWidth: 440, margin: "14px auto 0", fontSize: "var(--fs-base)", lineHeight: 1.6, color: "var(--color-text)" }}>
-          Tell us the workflow. We&apos;ll tell you which of the five gets you there fastest.
-        </Reveal>
-        <Reveal delay={0.18} className="cal-frame" style={{ marginTop: 24 }}>
-          <CalBooking />
-        </Reveal>
-        <CornerDots />
-      </section>
+      <BoardClose title="Not sure this is the right practice?" lead="Tell us the workflow. We'll tell you which of the five gets you there fastest." />
     </>
   );
 }

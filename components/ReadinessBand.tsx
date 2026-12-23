@@ -1,29 +1,22 @@
-import "../app/readiness.css";
-import Link from "next/link";
-import CornerDots from "./CornerDots";
-import CtaArrow from "./CtaArrow";
-import { RevealHeading } from "./Reveal";
+import Section from "./home/Section";
+import { EvalsArt } from "./iso/art";
+import { Action, Drawing } from "./board/kit";
 import { READINESS_HREF } from "@/lib/data";
 
-/**
- * The readiness check, offered at the end of a blog post: the reader has just read about shipping AI, so
- * the next question is whether theirs is ready. It is the softer offer, ahead of the booking section.
- */
+/** The readiness check, offered at the end of a blog post: the softer step, ahead of the booking. */
 export default function ReadinessBand() {
   return (
-    <section className="rc-section" aria-labelledby="rb-title">
-      <div className="rc-cta">
+    <Section board labelledBy="rb-title">
+      <div className="bd-offer bd-t--volt" data-r>
         <div>
-          <RevealHeading className="rc-title" id="rb-title">
+          <h2 id="rb-title" className="hv-h2">
             Is your AI ready for production?
-          </RevealHeading>
-          <p className="rc-lead">Ten questions, five minutes, free. Score your system and see what to fix first.</p>
+          </h2>
+          <p className="hv-lead">Ten questions, five minutes, free. Score your system and see what to fix first.</p>
+          <Action href={READINESS_HREF}>Take the readiness check</Action>
         </div>
-        <Link href={READINESS_HREF} className="btn-hero-primary">
-          <CtaArrow>Take the readiness check</CtaArrow>
-        </Link>
+        <Drawing art={EvalsArt} tone="volt" />
       </div>
-      <CornerDots />
-    </section>
+    </Section>
   );
 }

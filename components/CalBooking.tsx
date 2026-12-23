@@ -53,7 +53,7 @@ function CalEmbed({ style }: { style?: React.CSSProperties }) {
         }}
         // Calendly's month view needs roughly this much room; the frame
         // scrolls internally if a step (or a narrow screen) needs more.
-        style={{ display: "block", width: "100%", height: 640, border: 0 }}
+        style={{ display: "block", width: "100%", height: 600, border: 0 }}
       />
     </div>
   );

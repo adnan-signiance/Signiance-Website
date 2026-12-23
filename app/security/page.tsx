@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function SecurityPage() {
   return (
-    <PageShell>
+    <BoardPage>
       <LegalPage
         eyebrow="Legal"
         title="Security"
@@ -74,6 +74,6 @@ export default function SecurityPage() {
           },
         ]}
       />
-    </PageShell>
+    </BoardPage>
   );
 }

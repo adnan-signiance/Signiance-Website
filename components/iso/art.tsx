@@ -333,17 +333,67 @@ const RIDE = `@keyframes iso-ride{${STOPS.map((p, i) => {
   return `${((i / 6) * 100).toFixed(2)}%{transform:translate(${(x - ox).toFixed(1)}px,${(y - oy).toFixed(1)}px)}`;
 }).join("")}}`;
 
+type Stop = (g: Scene, x: number, y: number) => void;
+const base = (g: Scene, x: number, y: number, h = 50, w = 92) => g.box(x - w / 2, y - w / 2, 0, w, w, h);
+const evals: Stop = (g, x, y) => {
+  base(g, x, y, 58);
+  g.face([[x - 34, y + 46, 12], [x + 34, y + 46, 12], [x + 34, y + 46, 46], [x - 34, y + 46, 46]], "iso-a");
+  [37, 29, 21].forEach((z) => g.line([[x - 8, y + 46, z], [x + 26, y + 46, z]], "iso-thin"));
+  g.line([[x - 27, y + 46, 30], [x - 22, y + 46, 24], [x - 14, y + 46, 37]]);
+  g.box(x - 26, y - 26, 58, 52, 52, 8);
+  g.line([[x - 14, y, 66], [x - 4, y + 12, 66], [x + 16, y - 12, 66]]);
+};
+
+const monitoring: Stop = (g, x, y) => {
+  base(g, x, y);
+  g.box(x - 6, y - 10, 50, 12, 12, 14).box(x - 42, y - 8, 64, 84, 8, 56);
+  g.line([[x - 34, y, 90], [x - 14, y, 90], [x - 7, y, 106], [x + 2, y, 74], [x + 9, y, 95], [x + 14, y, 90], [x + 34, y, 90]], "iso-line iso-pulse");
+};
+
+const costs: Stop = (g, x, y) => {
+  base(g, x, y);
+  for (let k = 0; k < 4; k++) g.cyl(x - 18, y + 12, 50 + k * 10, 18, 8);
+  for (let k = 0; k < 2; k++) g.cyl(x + 20, y - 14, 50 + k * 10, 18, 8);
+  g.line([[x - 30, y + 46, 34], [x - 8, y + 46, 34], [x + 8, y + 46, 18], [x + 30, y + 46, 18]]);
+};
+
+const guardrails: Stop = (g, x, y) => {
+  base(g, x, y);
+  g.box(x - 38, y - 6, 50, 10, 12, 52).box(x + 28, y - 6, 50, 10, 12, 52);
+  g.box(x - 42, y - 8, 78, 84, 16, 16);
+  [0, 1, 2, 3].forEach((k) => {
+    const a = x - 38 + k * 21;
+    g.face([[a, y + 8, 78], [a + 9, y + 8, 78], [a + 16, y + 8, 94], [a + 7, y + 8, 94]], "iso-b iso-hi");
+  });
+};
+
+const onCall: Stop = (g, x, y) => {
+  base(g, x, y, 40);
+  g.cyl(x, y, 40, 26, 8).box(x - 5, y - 5, 48, 10, 10, 30).cyl(x, y, 78, 18, 5);
+  g.group("iso-blink", (b) => b.cyl(x, y, 83, 13, 24, HI));
+};
+
+/* The same five checks, each on its own: what the readiness check scores. */
+const alone = (draw: Stop) =>
+  function StopArt({ className }: Art) {
+    const s = new Scene();
+    draw(s, 0, 0);
+    return s.svg(className);
+  };
+export const EvalsArt = alone(evals);
+export const MonitoringArt = alone(monitoring);
+export const CostsArt = alone(costs);
+export const GuardrailsArt = alone(guardrails);
+export const LampArt = alone(onCall);
+
 /**
  * The hero's scene. Triangles from the mark leave the pilot under its glass dome, ride one belt through
  * evals, monitoring, cost controls and guardrails, pass the on-call lamp and go into production.
  */
 export function LineArt({ className }: Art) {
   const s = new Scene();
-  const station = (g: Scene, i: number, h = 50, w = 92) => {
-    const [x, y] = STOPS[i];
-    g.box(x - w / 2, y - w / 2, 0, w, w, h);
-    return [x, y] as const;
-  };
+  const stop = (i: number, draw: Stop) =>
+    s.group("iso-stop", (g) => draw(g, STOPS[i][0], STOPS[i][1]), { "--i": i } as CSSProperties);
 
   for (let i = 0; i < 6; i++) {
     const [x, y] = STOPS[i];
@@ -359,27 +409,11 @@ export function LineArt({ className }: Art) {
     });
   }
 
-  s.group("iso-stop", (g) => {
-    const [x, y] = station(g, 1, 58);
-    g.face([[x - 34, y + 46, 12], [x + 34, y + 46, 12], [x + 34, y + 46, 46], [x - 34, y + 46, 46]], "iso-a");
-    [37, 29, 21].forEach((z) => g.line([[x - 8, y + 46, z], [x + 26, y + 46, z]], "iso-thin"));
-    g.line([[x - 27, y + 46, 30], [x - 22, y + 46, 24], [x - 14, y + 46, 37]]);
-    g.box(x - 26, y - 26, 58, 52, 52, 8);
-    g.line([[x - 14, y, 66], [x - 4, y + 12, 66], [x + 16, y - 12, 66]]);
-  }, { "--i": 1 } as CSSProperties);
+  stop(1, evals);
 
-  s.group("iso-stop", (g) => {
-    const [x, y] = station(g, 3);
-    for (let k = 0; k < 4; k++) g.cyl(x - 18, y + 12, 50 + k * 10, 18, 8);
-    for (let k = 0; k < 2; k++) g.cyl(x + 20, y - 14, 50 + k * 10, 18, 8);
-    g.line([[x - 30, y + 46, 34], [x - 8, y + 46, 34], [x + 8, y + 46, 18], [x + 30, y + 46, 18]]);
-  }, { "--i": 3 } as CSSProperties);
+  stop(3, costs);
 
-  s.group("iso-stop", (g) => {
-    const [x, y] = station(g, 5, 40);
-    g.cyl(x, y, 40, 26, 8).box(x - 5, y - 5, 48, 10, 10, 30).cyl(x, y, 78, 18, 5);
-    g.group("iso-blink", (b) => b.cyl(x, y, 83, 13, 24, HI));
-  }, { "--i": 5 } as CSSProperties);
+  stop(5, onCall);
 
   s.group("iso-stop", (g) => {
     const [x, y] = STOPS[0];
@@ -388,21 +422,9 @@ export function LineArt({ className }: Art) {
     g.dome(x, y, 30, 40, 78);
   }, { "--i": 0 } as CSSProperties);
 
-  s.group("iso-stop", (g) => {
-    const [x, y] = station(g, 2);
-    g.box(x - 6, y - 10, 50, 12, 12, 14).box(x - 42, y - 8, 64, 84, 8, 56);
-    g.line([[x - 34, y, 90], [x - 14, y, 90], [x - 7, y, 106], [x + 2, y, 74], [x + 9, y, 95], [x + 14, y, 90], [x + 34, y, 90]], "iso-line iso-pulse");
-  }, { "--i": 2 } as CSSProperties);
+  stop(2, monitoring);
 
-  s.group("iso-stop", (g) => {
-    const [x, y] = station(g, 4);
-    g.box(x - 38, y - 6, 50, 10, 12, 52).box(x + 28, y - 6, 50, 10, 12, 52);
-    g.box(x - 42, y - 8, 78, 84, 16, 16);
-    [0, 1, 2, 3].forEach((k) => {
-      const a = x - 38 + k * 21;
-      g.face([[a, y + 8, 78], [a + 9, y + 8, 78], [a + 16, y + 8, 94], [a + 7, y + 8, 94]], "iso-b iso-hi");
-    });
-  }, { "--i": 4 } as CSSProperties);
+  stop(4, guardrails);
 
   s.group("iso-stop", (g) => {
     const [x, y] = STOPS[6];

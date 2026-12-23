@@ -87,7 +87,7 @@
      sm for tight chrome, md for cards and panels, pill for buttons. */
   --radius-sm: 2px;
   --radius-md: 4px;
-  --radius-pill: 4px;
+  --radius-pill: 999px;
 
   /* ------------------------------------------------------------------ TOKENS-END */
 
@@ -1971,7 +1971,7 @@ a {
   flex-wrap: wrap;
   padding: 6px;
   background: var(--color-warm-alt);
-  border-radius: 4px;
+  border-radius: 24px;
   width: fit-content;
 }
 
@@ -1984,7 +1984,7 @@ a {
   font-size: var(--fs-sm);
   font-weight: 500;
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: var(--btn-r);
   border: none;
   background: transparent;
   color: var(--color-text-soft);

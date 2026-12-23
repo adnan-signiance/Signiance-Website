@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
 import HowWeWorkHero from "@/components/HowWeWorkHero";
 import HowWeWork from "@/components/HowWeWork";
 import WorkHandover from "@/components/WorkHandover";
 import Engagements from "@/components/Engagements";
-import HowWeWorkCTA from "@/components/HowWeWorkCTA";
+import { BoardClose } from "@/components/board/kit";
+import { bookingPromise } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, jsonLdGraph, organizationSchema } from "@/lib/schema";
 
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
  */
 export default function HowWeWorkPage() {
   return (
-    <PageShell>
+    <BoardPage>
       <JsonLd
         json={jsonLdGraph(
           organizationSchema(),
@@ -46,7 +47,7 @@ export default function HowWeWorkPage() {
       <HowWeWork variant="page" />
       <WorkHandover />
       <Engagements />
-      <HowWeWorkCTA />
-    </PageShell>
+      <BoardClose title="Start with the workflow that keeps breaking" lead={`${bookingPromise} You leave with a scoped plan either way.`} />
+    </BoardPage>
   );
 }

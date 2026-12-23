@@ -10,7 +10,7 @@
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   width: 100%;
   /* The form block is centred in the section; the fields inside keep their
      text left-aligned so labels and input values read normally. */
@@ -22,7 +22,7 @@
 .contact-form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 14px;
 }
 
 @media (max-width: 640px) {
@@ -59,7 +59,7 @@
   background: var(--color-white);
   border: 1px solid var(--color-border-ui);
   border-radius: 6px;
-  padding: 11px 14px;
+  padding: 9px 12px;
   width: 100%;
   transition:
     border-color 0.2s ease,

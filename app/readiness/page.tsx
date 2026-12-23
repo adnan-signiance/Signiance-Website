@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "../readiness.css";
-import CornerDots from "@/components/CornerDots";
-import CtaArrow from "@/components/CtaArrow";
 import JsonLd from "@/components/JsonLd";
-import PageHero from "@/components/PageHero";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
+import { BoardClose, BoardHero, BoardSection, Checks, later, Tile, type Art, type Tone } from "@/components/board/kit";
+import { CostsArt, EvalsArt, GuardrailsArt, LampArt, MonitoringArt } from "@/components/iso/art";
 import ReadinessProof from "@/components/ReadinessProof";
 import ReadinessQuiz from "@/components/ReadinessQuiz";
-import { RevealHeading } from "@/components/Reveal";
 import { bookingPromise } from "@/lib/data";
 import { BANDS, PILLARS } from "@/lib/readiness";
 import { breadcrumbSchema, jsonLdGraph, organizationSchema } from "@/lib/schema";
@@ -35,6 +33,16 @@ export const metadata: Metadata = {
   },
 };
 
+/** One drawing per area, in the order of PILLARS: the same five stops the home page's line runs through. */
+const AREA: { art: Art; tone: Tone }[] = [
+  { art: LampArt, tone: "pine" },
+  { art: EvalsArt, tone: "pale" },
+  { art: MonitoringArt, tone: "ink" },
+  { art: CostsArt, tone: "volt" },
+  { art: GuardrailsArt, tone: "mid" },
+];
+const BAND: Tone[] = ["pale", "mid", "pine"];
+
 const questions = [
   {
     q: "Is it free?",
@@ -56,7 +64,7 @@ const questions = [
 
 export default function ReadinessPage() {
   return (
-    <PageShell home>
+    <BoardPage>
       <JsonLd
         json={jsonLdGraph(
           organizationSchema(),
@@ -67,103 +75,68 @@ export default function ReadinessPage() {
         )}
       />
 
-      <PageHero title="Is your AI ready for production?" lead={<p>Ten questions, five minutes. See where your pilot will break, and what to fix first.</p>} aside={<ReadinessQuiz />}>
-        <ul className="rc-points">
-          <li>
-            <strong>Your score.</strong> A number out of 100, with a score for each of reliability, evals, observability, cost and
-            security.
-          </li>
-          <li>
-            <strong>What breaks first.</strong> The two gaps most likely to hurt you in production, and what to do about each.
-          </li>
-          <li>
-            <strong>Nothing to hand over.</strong> No email needed to see it. Nothing leaves your browser unless you choose to send it.
-          </li>
-        </ul>
-      </PageHero>
+      <BoardHero
+        title="Is your AI ready for production?"
+        lead={
+          <>
+            <p>Ten questions, five minutes. See where your pilot will break, and what to fix first.</p>
+            <Checks
+              items={[
+                "A score out of 100, and one for each of five areas",
+                "The two gaps most likely to hurt you, and what to do about each",
+                "No email needed, and nothing leaves your browser unless you send it",
+              ]}
+            />
+          </>
+        }
+        aside={<ReadinessQuiz />}
+      />
 
-      <section className="rc-section" aria-labelledby="rc-areas">
-        <div className="rc-split">
-          <div className="rc-split-head">
-            <RevealHeading className="rc-title" id="rc-areas">
-              Five places an AI pilot breaks first
-            </RevealHeading>
-            <p className="rc-lead">
-              These decide whether a pilot survives real users. They are the same five we build in when we take one to production.
-            </p>
-          </div>
-          <ul className="rc-list rc-split-body">
-            {PILLARS.map((p) => (
-              <li key={p.id}>
-                <h3 className="rc-item-title">{p.name}</h3>
-                <p className="rc-item-text">{p.checks}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <CornerDots />
-      </section>
-
-      <section className="rc-section" aria-labelledby="rc-score">
-        <RevealHeading className="rc-title" id="rc-score">
-          What your score means
-        </RevealHeading>
-        <ul className="rc-bands">
-          {BANDS.map((b) => (
-            <li key={b.id}>
-              <p className="rc-band-range">{b.range}</p>
-              <h3 className="rc-item-title" style={{ marginTop: 8 }}>
-                {b.title}
-              </h3>
-              <p className="rc-item-text">{b.text}</p>
-            </li>
+      <BoardSection
+        id="rc-areas"
+        title="Five places an AI pilot breaks first"
+        note={<p>They decide whether a pilot survives real users, and they are the five we build in when we take one to production.</p>}
+      >
+        <div className="bd-five">
+          {PILLARS.map((p, i) => (
+            <Tile key={p.id} title={p.name} body={p.checks} tone={AREA[i % 5].tone} art={AREA[i % 5].art} i={i} />
           ))}
-        </ul>
-        <CornerDots />
-      </section>
+        </div>
+      </BoardSection>
+
+      <BoardSection id="rc-score" title="What your score means">
+        <div className="bd-row bd-steps3 bd-steps3--up">
+          {BANDS.map((b, i) => (
+            <div key={b.id} className={`bd-tile bd-band bd-t--${BAND[i % 3]} bd-c4`} data-r style={later(i)}>
+              <p className="bd-band-n">{b.range}</p>
+              <div className="bd-tile-text">
+                <h3 className="hv-h3">{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </BoardSection>
 
       <ReadinessProof />
 
-      <section className="rc-section" aria-labelledby="rc-faq">
-        <div className="rc-split">
-          <div className="rc-split-head">
-            <RevealHeading className="rc-title" id="rc-faq">
-              Before you start
-            </RevealHeading>
-          </div>
-          <dl className="rc-list rc-split-body">
-            {questions.map((item) => (
-              <div key={item.q}>
-                <dt className="rc-item-title">{item.q}</dt>
-                <dd className="rc-item-text">
-                  {item.a}{" "}
-                  {item.q === "What happens to my answers?" ? (
-                    <Link href="/privacy" className="cookie-consent-link">
-                      Privacy policy
-                    </Link>
-                  ) : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
+      <BoardSection id="rc-faq" title="Before you start">
+        <div className="bd-qa">
+          {questions.map((item, i) => (
+            <Tile key={item.q} title={item.q} body={item.a} i={i % 2}>
+              {item.q === "What happens to my answers?" ? (
+                <p>
+                  <Link href="/privacy" className="hv-link hv-link--line">
+                    Privacy policy
+                  </Link>
+                </p>
+              ) : null}
+            </Tile>
+          ))}
         </div>
-        <CornerDots />
-      </section>
+      </BoardSection>
 
-      <section className="rc-section" aria-labelledby="rc-talk">
-        <div className="rc-cta">
-          <div>
-            <RevealHeading className="rc-title" id="rc-talk">
-              Prefer to talk it through?
-            </RevealHeading>
-            <p className="rc-lead">{bookingPromise} You leave with a scoped plan either way.</p>
-          </div>
-          <Link href="/#contact" className="btn-hero-primary">
-            <CtaArrow>Book a scoping call</CtaArrow>
-          </Link>
-        </div>
-        <CornerDots />
-      </section>
-    </PageShell>
+      <BoardClose title="Prefer to talk it through?" lead={`${bookingPromise} You leave with a scoped plan either way.`} />
+    </BoardPage>
   );
 }

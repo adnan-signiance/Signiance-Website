@@ -1,98 +1,44 @@
-import Link from "next/link";
-import CornerDots from "./CornerDots";
-import CtaArrow from "./CtaArrow";
-import { Reveal, RevealHeading } from "./Reveal";
-import { ServicePlate } from "./iso/art";
+import Section from "./home/Section";
+import { SERVICE_ART } from "./iso/art";
+import { Action, Checks, Drawing, isDark, PRACTICE_TONE } from "./board/kit";
 import { services } from "@/lib/data";
 
+/**
+ * The five practices, one full-width tile each on its own ground. On a computer each tile holds its place
+ * while the next slides over it, so the page reads as a deck of five; on a phone they simply follow.
+ */
 export default function ServicesList() {
   return (
-    <>
-      {services.map((sv, i) => {
-        const imgOrder = i % 2 === 0 ? 1 : 2;
-        const contentOrder = i % 2 === 0 ? 2 : 1;
+    <Section className="bd-stack" labelledBy="bd-stack-h">
+      <h2 id="bd-stack-h" className="sr-only">
+        Our five practices
+      </h2>
+      {services.map((sv) => {
+        const tone = PRACTICE_TONE[sv.slug] ?? "soft";
+        const Art = SERVICE_ART[sv.slug];
         return (
-          <section
-            key={sv.id}
-            id={sv.id}
-            className="svc-row"
-            style={{
-              position: "relative",
-              borderBottom: "1px solid var(--color-line)",
-              padding: "var(--sp-field) var(--pad-x)",
-              background: "var(--color-white)",
-            }}
-          >
-            <div className="grid-svc-detail">
-              {/* The reveal sits on an outer wrapper, not on .svc-panel itself: that
-                  class has its own transform transition and hover scale, and an
-                  inline reveal transform would smooth every frame and then override
-                  the hover rule. */}
-              <Reveal style={{ order: imgOrder }}>
-                <div className="svc-art">
-                  <ServicePlate slug={sv.slug} />
-                </div>
-              </Reveal>
-              <Reveal delay={0.12} style={{ order: contentOrder }}>
-                <RevealHeading
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 600,
-                    fontSize: "var(--fs-h2)",
-                    letterSpacing: "var(--tracking-snug)",
-                    margin: 0,
-                    textWrap: "balance",
-                  }}
-                >
-                  {sv.title}
-                </RevealHeading>
-                <p style={{ margin: "14px 0 0", fontSize: "var(--fs-lead)", lineHeight: 1.6, color: "var(--color-ink-soft)", textWrap: "pretty" }}>
-                  {sv.long}
-                </p>
-
-                <div className="svc-best">
-                  <h3 className="svc-sub">Best for</h3>
-                  <p>{sv.bestFor}</p>
-                </div>
-
-                {/* Titles only, not the full capability descriptions — those
-                    live on the detail page. Showing all three in full here
-                    made the row too dense to scan at a glance. */}
-                <div style={{ marginTop: 24 }}>
-                  <h3 className="svc-sub">Includes</h3>
-                  <ul className="hero-checks" style={{ marginTop: 12 }}>
-                    {sv.capabilities.map((c) => (
-                      <li key={c.title}>{c.title}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div style={{ marginTop: 22 }}>
-                  <h3 className="svc-sub" style={{ marginBottom: 12 }}>
-                    Tech stack
-                  </h3>
-                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 22 }}>
-                    {sv.techStack.map((t) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img key={t.name} src={t.logo} alt={t.name} title={t.name} className="tech-logo" />
-                    ))}
-                  </div>
-                </div>
-
-                <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 26, flexWrap: "wrap" }}>
-                  <Link href="/#contact" className="btn-hero-primary">
-                    <CtaArrow>Book a scoping call</CtaArrow>
-                  </Link>
-                  <Link href={`/services/${sv.slug}`} className="btn-hero-outline">
-                    <CtaArrow>See full details</CtaArrow>
-                  </Link>
-                </div>
-              </Reveal>
+          <article key={sv.id} id={sv.id} className={`bd-prac bd-t--${tone}`} data-dark={isDark(tone) || undefined}>
+            <div className="bd-prac-text">
+              <h3 className="hv-h2">{sv.title}</h3>
+              <p className="hv-lead">{sv.long}</p>
+              <Checks items={sv.deliverables} />
+              <p className="bd-prac-for">{sv.bestFor}</p>
+              <ul className="bd-logos-row" aria-label="Built with">
+                {sv.techStack.map((t) => (
+                  <li key={t.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.logo} alt={t.name} title={t.name} width={26} height={26} loading="lazy" />
+                  </li>
+                ))}
+              </ul>
+              <Action href={`/services/${sv.slug}`} tone={tone}>
+                {`See ${sv.short} in detail`}
+              </Action>
             </div>
-            <CornerDots position="top" />
-          </section>
+            {Art ? <Drawing art={Art} tone={tone} /> : null}
+          </article>
         );
       })}
-    </>
+    </Section>
   );
 }

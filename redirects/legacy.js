@@ -14,10 +14,9 @@
  * Every entry is permanent (308), which is what search engines read as "this page has moved".
  */
 const pages = [
-  // Booking and contact all land on the booking section of the home page.
-  ["/contact", "/#contact"],
-  ["/contact-us", "/#contact"],
-  ["/schedule-a-meeting", "/#contact"],
+  // /contact is a page of its own again; the other old addresses land on it.
+  ["/contact-us", "/contact"],
+  ["/schedule-a-meeting", "/contact#book"],
 
   // Services: the one generative AI page, then the five cloud pages that are now one practice.
   ["/services/generative-ai", "/services/gen-ai-rag-solutions"],

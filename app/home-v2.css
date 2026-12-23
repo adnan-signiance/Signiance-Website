@@ -36,13 +36,13 @@
      literal sizes below this block: display (the hero and the giant words), h2 (section heads), title
      (card heads, statements), lead (intro paragraphs), body, small (notes, captions) and caption (the
      13px text inside the interface fragments only). */
-  --hv-display: clamp(48px, 24px + 5vw, 96px);
-  --hv-h2: clamp(36px, 24px + 2.5vw, 56px); /* every section head, one size */
-  --hv-title: var(--t-title, clamp(20px, 18.51px + 0.38vw, 24px));
-  --hv-lead: var(--t-lead, clamp(18px, 17.26px + 0.19vw, 20px));
-  --hv-body: 16px;
-  --hv-small: 14px;
-  --hv-caption: 13px;
+  --hv-display: clamp(36px, 24px + 2.7vw, 68px);
+  --hv-h2: clamp(26px, 20px + 1.35vw, 40px); /* every section head, one size */
+  --hv-title: var(--t-title);
+  --hv-lead: var(--t-lead);
+  --hv-body: var(--t-body);
+  --hv-small: var(--t-small);
+  --hv-caption: var(--t-caption);
 
   /* SPACE: a 4px grid, the design system's steps. Every margin, padding and gap uses one of these. */
   --hv-s-1: 4px;
@@ -61,10 +61,10 @@
   --hv-m: 8px; /* the board's margin, inside the rails and the lines */
   --hv-g: 8px; /* the gap between tiles */
   --hv-r: 6px; /* the one radius */
-  --hv-pad: 24px; /* text inside a tile: margin + pad meets the site's gutter (32px) */
-  --hv-sp: 96px; /* a section's space above and below its content */
-  --hv-head-gap: var(--hv-s-12); /* a section head to the block under it */
-  --hv-lead-gap: var(--hv-s-6); /* a head to the paragraph under it */
+  --hv-pad: 20px; /* text inside a tile: margin + pad meets the site's gutter (28px) */
+  --hv-sp: 72px; /* a section's space above and below its content */
+  --hv-head-gap: var(--hv-s-8); /* a section head to the block under it */
+  --hv-lead-gap: var(--hv-s-4); /* a head to the paragraph under it */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -81,8 +81,7 @@
 
 @media (max-width: 1279px) {
   .hv {
-    --hv-pad: 20px;
-    --hv-sp: 80px;
+    --hv-sp: 64px;
   }
 }
 @media (max-width: 639px) {
@@ -90,11 +89,11 @@
     --hv-m: 8px;
     --hv-g: 8px;
     --hv-pad: 16px;
-    --hv-sp: 56px;
-    --hv-head-gap: var(--hv-s-8);
-    --hv-lead-gap: var(--hv-s-4);
-    --hv-display: min(44px, 9.4vw); /* the hero's size, so no display figure outgrows the headline */
-    --hv-h2: 32px;
+    --hv-sp: 48px;
+    --hv-head-gap: var(--hv-s-6);
+    --hv-lead-gap: var(--hv-s-3);
+    --hv-display: clamp(30px, 8.8vw, 40px); /* the hero's size, so no display figure outgrows the headline */
+    --hv-h2: 26px;
   }
 }
 
@@ -210,7 +209,7 @@
 .hv-btn {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 44px;
   padding: 0 var(--hv-s-6);
   border-radius: var(--hv-r);
   font-weight: 500;
@@ -664,7 +663,7 @@
 .hv-proof-run li {
   box-sizing: border-box;
   flex: none;
-  width: 176px;
+  width: 152px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -673,7 +672,7 @@
 }
 .hv-logo {
   display: block;
-  height: calc(44px * var(--lh, 1));
+  height: calc(36px * var(--lh, 1));
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -765,7 +764,7 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--hv-s-4);
-  min-height: 60px;
+  min-height: 52px;
   padding: var(--hv-s-3) var(--hv-s-5);
   font-family: var(--f-d);
   font-size: var(--hv-title);
@@ -833,7 +832,7 @@
   color: var(--color-white);
   border-radius: var(--hv-r);
   padding: var(--hv-pad);
-  min-height: 160px;
+  min-height: 128px;
   display: flex;
   align-items: flex-end;
   font-family: var(--f-d);
@@ -898,7 +897,7 @@
 .hv-cell {
   background: var(--tile);
   border-radius: var(--hv-r);
-  height: 420px;
+  height: 340px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1239,7 +1238,7 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 340px;
+  width: 300px;
   background: var(--paper);
   padding: var(--hv-s-5);
   border-radius: 0 0 0 var(--hv-r);
@@ -1560,20 +1559,20 @@
 }
 .hv-wall {
   display: grid;
-  gap: var(--hv-s-16);
+  gap: var(--hv-s-8);
 }
 .hv-wall-row {
   display: flex;
   gap: var(--hv-g);
 }
 .hv-wall-row--0 {
-  --rh: 240px;
+  --rh: 172px;
 }
 .hv-wall-row--1 {
-  --rh: 190px;
+  --rh: 144px;
 }
 .hv-wall-row--2 {
-  --rh: 215px;
+  --rh: 158px;
 }
 .hv-wk {
   flex: var(--gr) 1 0;
@@ -1649,13 +1648,13 @@
 }
 @media (max-width: 1023px) {
   .hv-wall-row--0 {
-    --rh: 210px;
+    --rh: 160px;
   }
   .hv-wall-row--1 {
-    --rh: 170px;
+    --rh: 140px;
   }
   .hv-wall-row--2 {
-    --rh: 190px;
+    --rh: 150px;
   }
 }
 @media (max-width: 639px) {
@@ -1746,11 +1745,11 @@
 .hv-q-frame {
   display: flex;
   gap: var(--hv-g);
-  height: 84px;
+  height: 64px;
 }
 .hv-q-face {
-  width: 84px;
-  height: 84px;
+  width: 64px;
+  height: 64px;
   flex-shrink: 0;
   object-fit: cover;
   border-radius: var(--hv-r);
@@ -1776,7 +1775,7 @@
   padding: 0 var(--hv-s-5);
 }
 .hv-q-logo {
-  height: 36px;
+  height: 28px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -1852,7 +1851,7 @@
     border: 0;
     background: var(--tile);
     color: var(--ink);
-    border-radius: var(--hv-r);
+    border-radius: var(--btn-r);
     padding: var(--hv-s-3) var(--hv-s-5);
     font-weight: 500;
     cursor: pointer;
@@ -1865,7 +1864,7 @@
   display: grid;
   grid-template-columns: 2fr 8fr 2fr;
   gap: var(--hv-s-3);
-  height: 360px;
+  height: 300px;
   box-sizing: content-box;
   padding-left: 0;
   padding-right: 0;
@@ -1893,7 +1892,7 @@
   background: var(--accent);
   color: var(--color-white);
   border-radius: var(--hv-r);
-  padding: var(--hv-s-10);
+  padding: var(--hv-s-8);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2089,14 +2088,14 @@
 }
 .hv-founder-photo img {
   width: 100%;
-  max-width: 420px;
+  max-width: 340px;
   height: auto;
   mix-blend-mode: multiply;
 }
 .hv-founder-note {
   background: var(--tile);
   border-radius: var(--hv-r);
-  padding: var(--hv-s-12);
+  padding: var(--hv-s-10);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2233,7 +2232,7 @@
   border: 0;
   background: var(--tile);
   color: var(--ink);
-  border-radius: var(--hv-r);
+  border-radius: var(--btn-r);
   padding: var(--hv-s-3) var(--hv-s-5);
   font-weight: 500;
   cursor: pointer;
@@ -2457,8 +2456,8 @@
   color: var(--accent);
 }
 .hv-hero-lead {
-  max-width: 640px;
-  margin-top: var(--hv-s-8);
+  max-width: 600px;
+  margin-top: var(--hv-s-6);
   font-size: var(--hv-lead);
   line-height: 1.5;
   color: var(--ink-soft);
@@ -2475,7 +2474,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--hv-s-3);
-  min-height: 48px;
+  min-height: 44px;
   padding: var(--hv-s-3) var(--hv-s-6);
   border-radius: 4px;
   background: var(--accent);
@@ -2494,7 +2493,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--hv-s-2);
-  min-height: 48px;
+  min-height: 44px;
   font-size: var(--hv-body);
   font-weight: 500;
   text-decoration: underline;

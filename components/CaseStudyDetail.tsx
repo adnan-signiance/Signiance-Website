@@ -1,171 +1,109 @@
-"use client";
-
-import Image from "next/image";
-
-import CornerDots from "./CornerDots";
-import SectionEyebrow from "./SectionEyebrow";
-import PageHero from "./PageHero";
+import Section from "./home/Section";
 import { SERVICE_ART } from "./iso/art";
-import CalBooking from "./CalBooking";
-import { Reveal, RevealGroup, RevealHeading, RevealItem } from "./Reveal";
-import RelatedCaseStudies from "./RelatedCaseStudies";
-import { hasCasePhoto as hasPhoto } from "@/lib/caseMedia";
-import { bookingPromise, services, type CaseStudyEntry } from "@/lib/data";
+import { BoardClose, BoardHero, BoardSection, CaseTile, Checks, later, practiceOf, PRACTICE_TONE, Tile, type Tone } from "./board/kit";
+import { hasCasePhoto } from "@/lib/caseMedia";
+import { bookingPromise, type CaseStudyEntry } from "@/lib/data";
 
+const BUILT: Tone[] = ["pale", "mid", "pine", "ink"];
 
-/**
- * One case study: the result and the facts on the first screen, the photograph across the
- * page, then the challenge, what was built and what came of it, each with its heading on the
- * left and its text on the right.
- */
+/** One case study: the picture and the number first, then the challenge, what was built and what it changed. */
 export default function CaseStudyDetail({ entry, related }: { entry: CaseStudyEntry; related: CaseStudyEntry[] }) {
-  const Art = SERVICE_ART[services.find((s) => s.short === entry.category)?.slug ?? ""];
+  const slug = practiceOf(entry.category);
+  const photo = hasCasePhoto(entry.image);
+  const facts = [
+    { dt: "Client", dd: entry.client },
+    { dt: "Engagement", dd: entry.engagementLength },
+    { dt: "Service", dd: entry.category },
+  ];
+  const n = entry.solutionPoints.length;
 
   return (
     <>
-      <PageHero
-        compact
-        art={Art && !hasPhoto(entry.image) ? <Art /> : undefined}
-        flush={hasPhoto(entry.image)}
+      <BoardHero
+        long
         title={entry.title}
-        meta={`${entry.category} · ${entry.industry}`}
+        photo={photo ? entry.image : undefined}
+        art={SERVICE_ART[slug]}
+        tone={PRACTICE_TONE[slug]}
+        meta={entry.industry}
         lead={<p>{entry.teaser}</p>}
-        aside={
-          <dl className="cs-facts">
-            {entry.statValue ? (
-              <div className="cs-facts-stat">
-                <dd>{entry.statValue}</dd>
-                <dt>{entry.statLabel}</dt>
-              </div>
-            ) : null}
-            <div>
-              <dt>Client</dt>
-              <dd>{entry.client}</dd>
-            </div>
-            <div>
-              <dt>Engagement</dt>
-              <dd>{entry.engagementLength}</dd>
-            </div>
-            <div>
-              <dt>Service</dt>
-              <dd>{entry.category}</dd>
-            </div>
-          </dl>
-        }
       />
 
-      {hasPhoto(entry.image) ? (
-        <section className="cs-photo hero-rise hero-d3">
-          {/* alt="" while the picture is a scene, not an artifact: it carries no information the
-              text does not. Above the fold, so preloaded. */}
-          <Image src={entry.image} alt="" fill priority sizes="(max-width: 700px) 100vw, 1280px" />
-          <CornerDots />
-        </section>
+      <Section board className="bd-facts-row">
+        <dl className="bd-facts-dl">
+          {entry.statValue ? (
+            <div className="bd-facts-n bd-t--volt" data-r>
+              <dt>{entry.statLabel}</dt>
+              <dd>{entry.statValue}</dd>
+            </div>
+          ) : null}
+          {facts.map((f, i) => (
+            <div key={f.dt} className="bd-t--soft" data-r style={later(i + 1)}>
+              <dt>{f.dt}</dt>
+              <dd>{f.dd}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section className="bd-sec" labelledBy="bd-challenge">
+        <div className="bd-story">
+          <div data-r>
+            <h2 id="bd-challenge" className="hv-h2">
+              The challenge
+            </h2>
+            <p className="hv-lead">{entry.challenge}</p>
+          </div>
+          <div className="bd-tile bd-t--soft" data-r style={later(1)}>
+            <h3 className="hv-h3">What was in the way</h3>
+            <Checks items={entry.challengePoints} className="bd-checks--plain" />
+          </div>
+        </div>
+      </Section>
+
+      <BoardSection id="bd-built" title="What we built" note={<p>{entry.approach}</p>}>
+        <div className="bd-row">
+          {entry.solutionPoints.map((sp, i) => (
+            <Tile
+              key={sp.title}
+              title={sp.title}
+              body={sp.body}
+              tone={BUILT[i % 4]}
+              i={i % 3}
+              className={n % 3 === 0 ? "bd-c4 bd-built" : n === 4 ? "bd-c3 bd-built" : "bd-c6 bd-built"}
+            />
+          ))}
+        </div>
+        <h3 className="sr-only">Built with</h3>
+        <ul className="bd-tags" data-r>
+          {entry.techStack.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </BoardSection>
+
+      <BoardSection id="bd-results" title="What it changed" tone="ink" note={<p>{entry.result}</p>}>
+        <ul className="bd-why">
+          {entry.benefits.map((b, i) => (
+            <li key={b.title} data-r style={later(i % 2)}>
+              <h3 className="hv-h3">{b.title}</h3>
+              <p>{b.body}</p>
+            </li>
+          ))}
+        </ul>
+      </BoardSection>
+
+      {related.length > 0 ? (
+        <BoardSection id="bd-more" title="More case studies">
+          <div className="bd-cases" data-count={related.length}>
+            {related.map((c, i) => (
+              <CaseTile key={c.id} entry={c} i={i} />
+            ))}
+          </div>
+        </BoardSection>
       ) : null}
 
-      <section className="sec-split">
-        <Reveal className="sec-split-head">
-          <SectionEyebrow>The challenge</SectionEyebrow>
-        </Reveal>
-        <Reveal className="sec-split-body" delay={0.1}>
-          <p className="sec-split-lead">{entry.challenge}</p>
-          <ul className="hero-checks" style={{ marginTop: 24 }}>
-            {entry.challengePoints.map((pt) => (
-              <li key={pt}>{pt}</li>
-            ))}
-          </ul>
-        </Reveal>
-        <CornerDots />
-      </section>
-
-      <section className="sec-split">
-        <Reveal className="sec-split-head">
-          <SectionEyebrow>What we built</SectionEyebrow>
-        </Reveal>
-        <div className="sec-split-body">
-          <Reveal as="p" className="sec-split-lead" delay={0.1}>
-            {entry.approach}
-          </Reveal>
-          <RevealGroup className="sec-list" style={{ marginTop: 32 }} stagger={0.08}>
-            {entry.solutionPoints.map((sp) => (
-              <RevealItem key={sp.title} className="sec-list-item">
-                <h3>{sp.title}</h3>
-                <p>{sp.body}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-          <Reveal style={{ marginTop: 32 }}>
-            <h3 className="sec-tags-title">Tech stack</h3>
-            <ul className="sec-tags">
-              {entry.techStack.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-        <CornerDots />
-      </section>
-
-      <section className="sec-split">
-        <Reveal className="sec-split-head">
-          <SectionEyebrow>Results</SectionEyebrow>
-          {entry.statValue ? (
-            <p className="cs-result-stat">
-              <strong>{entry.statValue}</strong>
-              <span>{entry.statLabel}</span>
-            </p>
-          ) : null}
-        </Reveal>
-        <div className="sec-split-body">
-          <Reveal as="p" className="sec-split-lead" delay={0.1}>
-            {entry.result}
-          </Reveal>
-          <RevealGroup className="sec-list" style={{ marginTop: 32 }} stagger={0.08}>
-            {entry.benefits.map((b) => (
-              <RevealItem key={b.title} className="sec-list-item">
-                <h3>{b.title}</h3>
-                <p>{b.body}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-        <CornerDots />
-      </section>
-
-      {related.length > 0 && (
-        <section style={{ position: "relative", padding: "var(--section-pt) var(--pad-x) var(--section-pb)", borderBottom: "1px solid var(--color-line)" }}>
-          <Reveal>
-            <SectionEyebrow>More case studies</SectionEyebrow>
-          </Reveal>
-          <Reveal delay={0.1} style={{ marginTop: 24 }}>
-            <RelatedCaseStudies cases={related} />
-          </Reveal>
-          <CornerDots />
-        </section>
-      )}
-
-      <section style={{ position: "relative", padding: "var(--sp-field) var(--pad-x)", textAlign: "center", borderBottom: "1px solid var(--color-line)" }}>
-        <RevealHeading className="cta-title"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 600,
-            fontSize: "var(--fs-h2)",
-            lineHeight: 1.1,
-            letterSpacing: "var(--tracking-tight)",
-            margin: 0,
-            textWrap: "balance",
-          }}
-        >
-          Want outcomes like this for your workflow?
-        </RevealHeading>
-        <Reveal as="p" delay={0.1} style={{ maxWidth: 440, margin: "14px auto 0", fontSize: "var(--fs-base)", lineHeight: 1.6, color: "var(--color-text)" }}>
-          {bookingPromise} You leave with a scoped plan either way.
-        </Reveal>
-        <Reveal delay={0.18} className="cal-frame" style={{ marginTop: 24 }}>
-          <CalBooking />
-        </Reveal>
-        <CornerDots />
-      </section>
+      <BoardClose title="Want outcomes like this for your workflow?" lead={`${bookingPromise} You leave with a scoped plan either way.`} />
     </>
   );
 }

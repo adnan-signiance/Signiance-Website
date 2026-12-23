@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import PageShell from "@/components/PageShell";
-import CornerDots from "@/components/CornerDots";
-import CtaArrow from "@/components/CtaArrow";
+import BoardPage from "@/components/board/BoardPage";
+import { BoardHero } from "@/components/board/kit";
+import { QuestionArt } from "@/components/iso/art";
 import { contactEmail } from "@/lib/data";
 import { reportError } from "@/lib/observability";
 
@@ -28,85 +28,29 @@ export default function Error({
   }, [error]);
 
   return (
-    <PageShell>
-      <section
-        style={{
-          position: "relative",
-          padding: "clamp(64px, 12vw, 120px) var(--pad-x)",
-          textAlign: "center",
-          borderBottom: "1px solid var(--color-line)",
-        }}
-      >
-        <p
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--fs-xs)",
-            letterSpacing: "var(--tracking-wide)",
-            textTransform: "uppercase",
-            color: "var(--color-muted)",
-            margin: 0,
-          }}
-        >
-          Something broke
-        </p>
-        <h1
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 600,
-            fontSize: "var(--fs-h1)",
-            lineHeight: 1.05,
-            letterSpacing: "var(--tracking-tight)",
-            margin: "14px 0 0",
-            textWrap: "balance",
-          }}
-        >
-          That page didn&apos;t load.
-        </h1>
-        <p
-          style={{
-            maxWidth: 460,
-            margin: "16px auto 0",
-            fontSize: "var(--fs-lead)",
-            lineHeight: 1.6,
-            color: "var(--color-text)",
-          }}
-        >
-          The error has been logged on our side. Try again, and if it keeps happening email{" "}
-          <a href={`mailto:${contactEmail}`} className="cookie-consent-link">
-            {contactEmail}
-          </a>{" "}
-          and we will look into it.
-        </p>
-        {error.digest && (
-          <p
-            style={{
-              margin: "14px 0 0",
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--fs-xs)",
-              color: "var(--color-muted)",
-            }}
-          >
-            Reference: {error.digest}
+    <BoardPage>
+      <BoardHero
+        title="That page didn't load"
+        art={QuestionArt}
+        tone="ink"
+        meta={error.digest ? `Reference ${error.digest}` : undefined}
+        lead={
+          <p>
+            The error has been logged on our side. Try again, and if it keeps happening email{" "}
+            <a href={`mailto:${contactEmail}`} className="hv-link hv-link--line">
+              {contactEmail}
+            </a>{" "}
+            and we will look into it.
           </p>
-        )}
-        <div
-          style={{
-            display: "flex",
-            gap: 12,
-            justifyContent: "center",
-            marginTop: "clamp(24px, 4vw, 32px)",
-            flexWrap: "wrap",
-          }}
-        >
-          <button type="button" onClick={reset} className="btn-hero-primary" style={{ cursor: "pointer" }}>
-            <CtaArrow>Try again</CtaArrow>
-          </button>
-          <Link href="/" className="btn-hero-outline">
-            <CtaArrow>Back to homepage</CtaArrow>
-          </Link>
-        </div>
-        <CornerDots />
-      </section>
-    </PageShell>
+        }
+      >
+        <button type="button" onClick={reset} className="btn-hero-primary hv-press" style={{ cursor: "pointer" }}>
+          Try again
+        </button>
+        <Link href="/" className="hv-link hv-link--line">
+          Back to homepage
+        </Link>
+      </BoardHero>
+    </BoardPage>
   );
 }

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
 import CaseStudiesHero from "@/components/CaseStudiesHero";
 import CaseStudiesGrid from "@/components/CaseStudiesGrid";
-import CaseStudiesTestimonials from "@/components/CaseStudiesTestimonials";
-import CaseStudiesCTA from "@/components/CaseStudiesCTA";
+import HomeVoices from "@/components/home/HomeVoices";
+import { BoardClose } from "@/components/board/kit";
+import { bookingPromise } from "@/lib/data";
 import JsonLd from "@/components/JsonLd";
 import { getCaseStudies, pickFeatured } from "@/lib/content/caseStudies";
 import { breadcrumbSchema, caseStudyListSchema, jsonLdGraph, organizationSchema } from "@/lib/schema";
@@ -25,7 +26,7 @@ export default async function CaseStudiesPage() {
   const entries = await getCaseStudies();
 
   return (
-    <PageShell>
+    <BoardPage>
       <JsonLd
         json={jsonLdGraph(
           organizationSchema(),
@@ -38,8 +39,8 @@ export default async function CaseStudiesPage() {
       />
       <CaseStudiesHero featured={pickFeatured(entries)} />
       <CaseStudiesGrid entries={entries} />
-      <CaseStudiesTestimonials />
-      <CaseStudiesCTA />
-    </PageShell>
+      <HomeVoices />
+      <BoardClose title="Want outcomes like this for your workflow?" lead={`${bookingPromise} You leave with a scoped plan either way.`} />
+    </BoardPage>
   );
 }

@@ -1,7 +1,9 @@
-import { CoinsArt } from "@/components/iso/art";
+import { CoinsArt, SavingArt, ScopeArt } from "@/components/iso/art";
+import Section from "@/components/home/Section";
+import { BoardClose, Tile } from "@/components/board/kit";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
 import LegalPage from "@/components/LegalPage";
 import { GUARANTEE_APPROVED } from "@/lib/data";
 
@@ -16,10 +18,11 @@ export const metadata: Metadata = {
 export default function GuaranteePage() {
   if (!GUARANTEE_APPROVED) notFound();
   return (
-    <PageShell>
+    <BoardPage>
       <LegalPage
         eyebrow="Guarantee"
-        art={<CoinsArt />}
+        art={CoinsArt}
+        tone="pine"
         title="How the guarantee works"
         updated="October 28, 2026"
         intro="We'll cut your AI inference bill by 30% in 30 days, measured against your current baseline. If we don't hit it, you don't pay. These are the terms behind that sentence."
@@ -76,7 +79,19 @@ export default function GuaranteePage() {
             ],
           },
         ]}
-      />
-    </PageShell>
+      >
+        <Section board labelledBy="bd-short-h">
+          <h2 id="bd-short-h" className="sr-only">
+            The guarantee in short
+          </h2>
+          <div className="bd-row">
+            <Tile title="We agree the baseline first" body="Cost per unit of work, from your own bills, signed off by both sides." tone="pale" art={ScopeArt} className="bd-c4" />
+            <Tile title="Then we take 30% off it" body="At the same or better quality, measured over the 30 days after the changes go live." tone="mid" art={SavingArt} i={1} className="bd-c4" />
+            <Tile title="Miss it and you don't pay" body="If the measured reduction is below 30%, the engagement costs you nothing." tone="volt" art={CoinsArt} i={2} className="bd-c4" />
+          </div>
+        </Section>
+      </LegalPage>
+      <BoardClose title="Find out if your spend qualifies" lead="Bring your last bill. We'll tell you plainly whether 30% is there to take." />
+    </BoardPage>
   );
 }

@@ -1,46 +1,24 @@
-import PageHero from "./PageHero";
 import { SliceArt } from "./iso/art";
+import { Action, BoardHero, Checks } from "./board/kit";
 
-const points = [
-  "Fixed-fee scoping, credited to the build",
-  "Senior-only pods, no bench time",
-  "You own the code and runbook",
-];
-
-/**
- * How we work: the method's name as the title, what the first week gives you beside the
- * introduction.
- */
+/** How we work: the method's name, and one slab taken out of the block, end to end. */
 export default function HowWeWorkHero() {
   return (
-    <PageHero
+    <BoardHero
       title="The Thin Slice Method"
-      art={<SliceArt />}
+      art={SliceArt}
+      tone="ink"
       lead={
         <>
           <p>
-            Ship one workflow before you commit to a roadmap. Every engagement starts the same way: one workflow,
-            measured against a number you pick, scoped in a week.
+            Ship one workflow before you commit to a roadmap: measured against a number you pick, scoped in a week, built
+            by the people who scoped it.
           </p>
-          <p>No pyramid staffing. The people who scope it also build it.</p>
+          <Checks items={["Fixed-fee scoping, credited to the build", "Senior-only pods, no bench time", "You own the code and runbook"]} />
         </>
       }
-      aside={
-        <div className="hero-sheet">
-          <h2>You leave week one with</h2>
-          <ul>
-            <li>A measured baseline</li>
-            <li>A build plan and estimate</li>
-            <li>A go or no-go, and the plan is yours either way</li>
-          </ul>
-        </div>
-      }
     >
-      <ul className="hero-checks">
-        {points.map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ul>
-    </PageHero>
+      <Action href="/contact#book">Book a scoping call</Action>
+    </BoardHero>
   );
 }
