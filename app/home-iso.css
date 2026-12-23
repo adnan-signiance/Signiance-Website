@@ -8,13 +8,18 @@
 }
 
 /* ------------------------------------------------------------------ hero: the line under the words */
+/* With the nav above it the hero is exactly the first screen, at every size, so the client strip only
+   comes in on the first scroll. svh is the screen with a phone's address bar showing, which is how the
+   page loads; a screen too short for the words lets the hero grow past it. */
 .hv .hv-hero {
   justify-content: space-between;
   gap: var(--hv-s-12);
   height: auto;
-  min-height: 0;
+  min-height: calc(100svh - var(--header-h, 64px));
   max-height: none;
   padding: var(--hv-s-16) 0 0;
+  border-bottom: 0;
+  border-image: none;
 }
 .hv-hero-copy {
   padding-inline: var(--hv-pad);
@@ -25,9 +30,11 @@
 .hv .hv-hero-actions {
   margin-top: var(--hv-s-8);
 }
+/* With no rails beside it the floor runs to both edges of the screen; PageShell clips what is left over. */
 .hv-hero-line {
   flex: none;
-  width: 100%;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
   position: relative;
   padding: var(--hv-s-6) var(--hv-pad) var(--hv-s-12);
   overflow: hidden;
@@ -50,6 +57,7 @@
 .hv-hero-copy {
   position: relative;
   z-index: 1;
+  margin-block: auto; /* on a tall screen the words sit in the middle of the room above the scene */
 }
 .hv .hv-hero-lead {
   max-width: 760px;
@@ -69,8 +77,7 @@
     gap: 0;
     height: calc(100svh - var(--header-h, 64px));
     min-height: 500px;
-    max-height: 740px;
-    padding-top: clamp(32px, 6.4svh, 72px);
+    padding-top: clamp(56px, 14svh, 184px);
   }
   .hv .hv-hero-h1 {
     font-size: min(var(--hv-display), 10svh);
@@ -87,11 +94,19 @@
     margin-top: clamp(14px, 3svh, 32px);
     padding-block: 0 clamp(12px, 2.6svh, 28px);
   }
+  /* The scene stands on the bottom of the screen; room it does not need stays between it and the words. */
   .hv-hero-pan {
     height: 100%;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hv-hero-copy {
+    margin-block: 0;
   }
   .hv-hero-pan .iso {
-    height: 100%;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
   }
 }
 
@@ -104,6 +119,14 @@
   height: 210px;
   padding: var(--hv-s-5) var(--hv-pad) 0;
   display: flex;
+}
+/* The service's name is the heading; what it does for you is the line under it. */
+.hv-cell-text .hv-cell-plain {
+  margin-top: var(--hv-s-2);
+  font-weight: 500;
+}
+.hv-cell-text .hv-cell-plain + p {
+  margin-top: var(--hv-s-2);
 }
 .hv-cell--1 {
   background: var(--accent);

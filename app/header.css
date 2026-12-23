@@ -47,11 +47,6 @@
   box-shadow: 0 6px 24px rgba(19, 20, 23, 0.06);
 }
 
-/* At the top of a page: the pattern's first line. */
-.site-header:not([data-scrolled="true"]) .site-bar {
-  border-bottom: 1px solid var(--color-line);
-}
-
 .site-bar-left {
   display: flex;
   align-items: center;

@@ -3,7 +3,7 @@ import Section from "./Section";
 import { OnCallArt, SERVICE_ART } from "../iso/art";
 import { services } from "@/lib/data";
 
-/** Each practice said as what it does for the reader; the page behind it carries the practice's own name. */
+/** What each practice does for the reader, said plainly under its name. */
 const PLAIN: Record<string, string> = {
   "agentic-ai-development": "Hand routine work to AI agents",
   "gen-ai-rag-solutions": "Get answers from your own files",
@@ -13,14 +13,15 @@ const PLAIN: Record<string, string> = {
 };
 const GROUND = ["", " iso--dark", "", " iso--volt", "", " iso--ink"];
 
-/** The five practices and the run plan: one plain title and one picture each. */
+/** The five practices and the run plan: a picture, the name, and what it does for you. */
 export default function HomeBuild() {
   const cells = [
-    ...services.map((s) => ({ key: s.id, href: `/services/${s.slug}`, title: PLAIN[s.slug] ?? s.title, body: s.body, Art: SERVICE_ART[s.slug] })),
+    ...services.map((s) => ({ key: s.id, href: `/services/${s.slug}`, title: s.title, plain: PLAIN[s.slug], body: s.body, Art: SERVICE_ART[s.slug] })),
     {
       key: "run",
       href: "/how-we-work",
-      title: "Keep it all running",
+      title: "Managed Operations",
+      plain: "Keep it all running",
       body: "Monitoring, eval regression, model upgrades, cost tuning and on-call, on a monthly plan. Or take the code and runbook and run it yourselves.",
       Art: OnCallArt,
     },
@@ -37,7 +38,7 @@ export default function HomeBuild() {
         </Link>
       </div>
       <div className="hv-cells">
-        {cells.map(({ key, href, title, body, Art }, i) => (
+        {cells.map(({ key, href, title, plain, body, Art }, i) => (
           <article key={key} className={`hv-cell hv-cell--${i}`} data-r style={{ "--d": `${(i % 3) * 80}ms` } as React.CSSProperties}>
             <div className="hv-cell-art">{Art ? <Art className={GROUND[i]?.trim()} /> : null}</div>
             <div className="hv-cell-text">
@@ -46,6 +47,7 @@ export default function HomeBuild() {
                   {title}
                 </Link>
               </h3>
+              {plain && <p className="hv-cell-plain">{plain}</p>}
               <p>{body}</p>
             </div>
           </article>

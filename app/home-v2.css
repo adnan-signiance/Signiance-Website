@@ -146,12 +146,19 @@
 .page-frame--home:has(.hv) .corner-dot {
   display: none;
 }
-/* The frame's horizontal lines (the header's, each section's, the footer's) run past the rails to the edges
+/* The home page opens without the frame: the nav and the hero stand free, and the rails start with the first
+   section after them. So here the rails belong to the sections instead of the page. */
+.page-frame--home:has(.hv-hero) {
+  border-inline-color: transparent;
+}
+.hv-hero ~ .hv-sec {
+  box-shadow: -1px 0 var(--color-line), 1px 0 var(--color-line); /* taste-skill-ignore: the site frame's rails, kept by request */
+}
+
+/* The frame's horizontal lines (each section's, the footer's) run past the rails to the edges
    of the screen, in the same shade. Drawn as a border-image with a horizontal outset so nothing moves: the
-   outset is paint, not layout, and PageShell's outer wrapper clips it at the screen edge. The header's line
-   only shows before the page scrolls, so its extension follows the same condition. */
-.page-frame--home:has(.hv) :is(.hv-sec, .footer-main),
-.page-frame--home:has(.hv) .site-header:not([data-scrolled="true"]) .site-bar {
+   outset is paint, not layout, and PageShell's outer wrapper clips it at the screen edge. */
+.page-frame--home:has(.hv) :is(.hv-sec:not(.hv-hero), .footer-main) {
   border-image: linear-gradient(var(--color-line), var(--color-line)) 0 0 1 0 / 0 0 1px 0 / 0 100vw;
 }
 
