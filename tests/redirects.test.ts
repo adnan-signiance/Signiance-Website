@@ -20,6 +20,8 @@ const routes = new Set([
   "/services",
   "/case-studies",
   "/how-we-work",
+  "/contact",
+  "/industries",
   "/privacy",
   "/terms",
   "/security",

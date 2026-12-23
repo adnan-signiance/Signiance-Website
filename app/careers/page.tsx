@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageShell from "@/components/PageShell";
-import PageHero from "@/components/PageHero";
-import { OnCallArt } from "@/components/iso/art";
-import CtaArrow from "@/components/CtaArrow";
+import BoardPage from "@/components/board/BoardPage";
+import { Action, BoardHero, BoardSection, Tile } from "@/components/board/kit";
+import { HandoverArt, MeetingArt, OnCallArt, ScopeArt } from "@/components/iso/art";
 import { contactEmail } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -17,35 +16,51 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
   return (
-    <PageShell>
-      <PageHero
+    <BoardPage>
+      <BoardHero
         title="Open roles, when we have them"
-        art={<OnCallArt />}
+        art={OnCallArt}
+        tone="volt"
         lead={
           <p>
-            We&apos;re not hiring publicly yet, but we&apos;re always open to hearing from senior cloud and AI
-            engineers. Check back soon, or see the outcomes the current team has already delivered.
+            We&apos;re not hiring publicly yet, but we&apos;re always open to hearing from senior cloud and AI engineers.
+            Write to {contactEmail} with what you&apos;ve shipped. We read every note.
           </p>
         }
-        aside={
-          <div className="hero-sheet">
-            <h2>Senior cloud or AI engineer?</h2>
-            <p>
-              Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a> with what you&apos;ve shipped. We read every
-              note.
-            </p>
-          </div>
-        }
       >
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <Link href="/case-studies" className="btn-hero-primary">
-            <CtaArrow>Browse Case Studies</CtaArrow>
-          </Link>
-          <Link href="/" className="btn-hero-outline">
-            <CtaArrow>Back to homepage</CtaArrow>
-          </Link>
+        <Action href={`mailto:${contactEmail}?subject=${encodeURIComponent("What I've shipped")}`}>Email us</Action>
+        <Link href="/case-studies" className="hv-link hv-link--line">
+          See what the team has delivered
+        </Link>
+      </BoardHero>
+
+      <BoardSection id="how" title="How the team works">
+        <div className="bd-row">
+          <Tile
+            title="Whoever scopes it, builds it"
+            body="No pyramid staffing. The people on the first call are the people who do the work."
+            tone="pine"
+            art={MeetingArt}
+            className="bd-c4"
+          />
+          <Tile
+            title="Every job starts with a number"
+            body="We write down what better looks like, using a figure the client's team already tracks."
+            tone="pale"
+            art={ScopeArt}
+            i={1}
+            className="bd-c4"
+          />
+          <Tile
+            title="We plan our own exit"
+            body="Success is the client's team running it without us. We stay available; we don't stay necessary."
+            tone="ink"
+            art={HandoverArt}
+            i={2}
+            className="bd-c4"
+          />
         </div>
-      </PageHero>
-    </PageShell>
+      </BoardSection>
+    </BoardPage>
   );
 }

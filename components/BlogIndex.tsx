@@ -1,11 +1,11 @@
 import Link from "next/link";
 import "../app/blog.css";
-import PageShell from "./PageShell";
-import CornerDots from "./CornerDots";
-import PageHero from "./PageHero";
+import BoardPage from "./board/BoardPage";
+import { Action, BoardClose, BoardHero } from "./board/kit";
+import Section from "./home/Section";
+import { bookingPromise } from "@/lib/data";
 import { AnswersArt } from "./iso/art";
 import BlogCard from "./BlogCard";
-import CaseStudiesCTA from "./CaseStudiesCTA";
 import JsonLd from "./JsonLd";
 import { breadcrumbSchema, jsonLdGraph, organizationSchema } from "@/lib/schema";
 import type { BlogPost } from "@/lib/content/posts";
@@ -17,7 +17,7 @@ const pagePath = (page: number) => (page === 1 ? "/blog" : `/blog/page/${page}`)
 /** One page of the post listing: /blog is page 1, /blog/page/N is the rest. */
 export default function BlogIndex({ posts, page, pages }: { posts: BlogPost[]; page: number; pages: number }) {
   return (
-    <PageShell>
+    <BoardPage>
       <JsonLd
         json={jsonLdGraph(
           organizationSchema(),
@@ -28,23 +28,24 @@ export default function BlogIndex({ posts, page, pages }: { posts: BlogPost[]; p
         )}
       />
 
-      <PageHero
-        compact
-        art={<AnswersArt />}
-        title="Field notes on shipping cloud infrastructure and production AI"
+      <BoardHero
+        title="Field notes from production"
+        art={AnswersArt}
+        tone="pine"
         meta={page === 1 ? undefined : `Page ${page}`}
         lead={<p>Writing from the engagements we run, not theory: AWS, DevOps and getting AI into production.</p>}
       >
-        <div className="blog-hero-links">
-          <Link href="/blog/feed.xml">RSS feed</Link>
-          <Link href="/case-studies">See the outcomes we have delivered</Link>
-        </div>
-      </PageHero>
+        <Action href="/readiness">Check your AI readiness</Action>
+        <Link href="/blog/feed.xml" className="hv-link hv-link--line">
+          RSS feed
+        </Link>
+      </BoardHero>
 
-      <section style={{ position: "relative", padding: "var(--section-pt) var(--pad-x) var(--section-pb)", borderBottom: "1px solid var(--color-line)" }}>
-        <div className="blog-grid" data-count={Math.min(posts.length, 3)}>
+      <Section board>
+        <h2 className="sr-only">Posts</h2>
+        <div className={page === 1 && posts.length > 4 ? "blog-grid blog-grid--lead" : "blog-grid"} data-count={Math.min(posts.length, 3)}>
           {posts.map((post, i) => (
-            <BlogCard key={post.id} post={post} priority={page === 1 && i < 3} />
+            <BlogCard key={post.id} post={post} priority={page === 1 && i < 3} heading="h3" />
           ))}
         </div>
 
@@ -69,10 +70,9 @@ export default function BlogIndex({ posts, page, pages }: { posts: BlogPost[]; p
             )}
           </nav>
         )}
-        <CornerDots />
-      </section>
+      </Section>
 
-      <CaseStudiesCTA />
-    </PageShell>
+      <BoardClose title="Want outcomes like this for your workflow?" lead={`${bookingPromise} You leave with a scoped plan either way.`} />
+    </BoardPage>
   );
 }

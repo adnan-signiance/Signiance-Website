@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { services, caseStudyEntries, subhead } from "@/lib/data";
+import { industries } from "@/lib/industries";
 
 const OUT = join(process.cwd(), ".next", "server", "app");
 
@@ -28,7 +29,10 @@ const routes = [
   { name: "terms", file: "terms.html" },
   { name: "security", file: "security.html" },
   { name: "guarantee", file: "guarantee.html" },
+  { name: "contact", file: "contact.html" },
+  { name: "industries", file: "industries.html" },
   { name: "404", file: "_not-found.html" },
+  ...industries.map((i) => ({ name: `industry/${i.slug}`, file: join("industries", `${i.slug}.html`) })),
   ...services.map((s) => ({ name: `service/${s.slug}`, file: join("services", `${s.slug}.html`) })),
   ...caseStudyEntries.map((c) => ({
     name: `case-study/${c.slug}`,

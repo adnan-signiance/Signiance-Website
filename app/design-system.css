@@ -120,19 +120,20 @@
 /* Buttons ------------------------------------------------------------------
    One button, two sizes, one corner. Everything that acts like a button takes
    its height, type and padding from here, whichever stylesheet drew it first.
-   - Default: 48px tall, 16px text, 24px side padding (page and hero actions).
-   - Compact: 40px tall, 14px text, 16px side padding (header, cards, cookie bar).
-   Corners are the system's small radius: close to a rectangle, never a pill. */
+   - Default: 44px tall, 15px text, 20px side padding (page and hero actions).
+   - Compact: 36px tall (44px on touch), 14px text, 14px side padding (header, cards, cookie bar).
+   Corners are fully round: every button is a pill. Cards and tiles keep the
+   system's small radius. */
 :root {
-  --btn-pad: 24px;
-  --btn-fs: 16px;
-  --btn-pad-sm: 16px;
+  --btn-pad: 20px;
+  --btn-fs: 15px;
+  --btn-pad-sm: 14px;
   --btn-fs-sm: 14px;
-  --btn-r: var(--ds-radius-md);
+  --btn-r: var(--ds-radius-full);
 }
 
 html body :is(.btn-primary, .btn-hero-primary, .btn-hero-outline, .hv-btn, .hv-hero-btn) {
-  min-height: var(--btn-h, 48px);
+  min-height: var(--btn-h, 44px);
   padding: 0 var(--btn-pad);
   justify-content: center;
   font-size: var(--btn-fs);
@@ -145,7 +146,7 @@ html body :is(.btn-primary, .btn-hero-primary, .btn-hero-outline, .hv-btn, .hv-h
 html body :is(.case-cell-cta, .cookie-consent-accept, .cookie-consent-decline),
 html body .page-frame .site-cta,
 html body .site-header .site-cta {
-  min-height: var(--btn-h-sm, 40px);
+  min-height: var(--btn-h-sm, 36px);
   padding: 0 var(--btn-pad-sm);
   display: inline-flex;
   align-items: center;
@@ -158,7 +159,7 @@ html body .site-header .site-cta {
 }
 
 /* Navigation ---------------------------------------------------------------
-   A 72px Bone bar in three parts: the logo on the left, the four links centred
+   A 64px Bone bar in three parts: the logo on the left, the four links centred
    on the page, the one action on the right. Links sit on a 36px target that
    takes a tone step under the pointer; the page you are on keeps that tone and
    a short Pine bar. Over a dark section the bar turns Pine and the action Volt.
@@ -167,7 +168,7 @@ html body .site-header .site-cta {
    Resources a short list with a line under each item. */
 html body .page-frame,
 html body .site-header {
-  --header-h: 72px;
+  --header-h: 64px;
 }
 html body .site-header {
   --hdr-fg: var(--ds-ink);
@@ -229,13 +230,13 @@ html body .site-header .site-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 34px;
+  padding: 0 12px;
   border-radius: var(--ds-radius-md);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
   color: var(--hdr-soft);
   transition: color 0.2s ease, background-color 0.2s ease;
 }
@@ -269,9 +270,9 @@ html body .site-header .site-link.is-current {
 html body .site-header .site-link.is-current::after {
   content: "";
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: -18px;
+  left: 12px;
+  right: 12px;
+  bottom: -15px;
   height: 2px;
   border-radius: 1px;
   background: var(--hdr-mark);
@@ -334,7 +335,7 @@ html body .site-header .site-mega-item {
   align-items: center;
   column-gap: 16px;
   row-gap: 4px;
-  padding: 14px 16px;
+  padding: 10px 14px;
   border-radius: var(--ds-radius-lg);
   color: var(--ds-ink);
   transition: background-color 0.2s ease;
@@ -346,7 +347,7 @@ html body .site-header .site-mega-item:focus-visible {
 html body .site-header .site-mega-name {
   grid-area: name;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -356,7 +357,7 @@ html body .site-header .site-mega-item[data-active="true"] .site-mega-name {
 }
 html body .site-header .site-mega-blurb {
   grid-area: blurb;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.4;
   color: var(--ds-ink-muted);
 }
@@ -375,7 +376,7 @@ html body .site-header .site-mega-card {
   justify-content: space-between;
   gap: 32px;
   margin: 16px 16px 16px 0;
-  padding: 28px;
+  padding: 24px;
   border-radius: var(--ds-radius-lg);
   background: var(--ds-brand);
   color: var(--ds-on-brand);
@@ -384,8 +385,8 @@ html body .site-header .site-mega-card {
 html body .site-header .site-mega-desc {
   max-width: 44ch;
   margin: 0;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--ds-on-brand);
 }
 html body .site-header .site-mega-result {
@@ -395,7 +396,7 @@ html body .site-header .site-mega-result {
 }
 html body .site-header .site-mega-figure {
   font-family: var(--font-display);
-  font-size: 56px;
+  font-size: 40px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -425,7 +426,7 @@ html body .site-header .site-mega-foot {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 32px;
+  padding: 14px 28px;
   background: var(--ds-bg);
   font-size: 14px;
 }
@@ -559,7 +560,7 @@ html body .site-footer {
 }
 html body .site-footer .footer-main,
 html body .page-frame--home:has(.hv) .site-footer .footer-main {
-  padding: 64px var(--pad-x) 48px;
+  padding: 48px var(--pad-x) 40px;
   border-bottom: 0;
   border-image-source: none;
   border-image-width: 0;
@@ -569,11 +570,11 @@ html body .site-footer .footer-brand {
   gap: 20px;
 }
 html body .site-footer .footer-logo img {
-  height: 32px;
+  height: 28px;
 }
 html body .site-footer .footer-tagline {
   max-width: 32ch;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--ft-soft);
 }
@@ -598,8 +599,8 @@ html body .site-footer .cookie-settings-button:hover {
   color: var(--ds-accent);
 }
 html body .site-footer .footer-bottom {
-  padding: 0 var(--pad-x) 40px;
-  font-size: 14px;
+  padding: 0 var(--pad-x) 32px;
+  font-size: 13px;
   color: var(--ft-soft);
 }
 html body .site-footer .footer-socials {
@@ -608,10 +609,10 @@ html body .site-footer .footer-socials {
 }
 html body .site-footer .social-icon-link,
 html body .page-frame--home:has(.hv) .site-footer .social-icon-link:not(:hover) {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border: 0;
-  border-radius: var(--ds-radius-md);
+  border-radius: var(--ds-radius-full);
   background: color-mix(in srgb, var(--ds-bg) 8%, var(--ds-ink));
   color: var(--ft-fg);
 }
@@ -622,4 +623,17 @@ html body .site-footer .social-icon-link:hover {
 html body .site-footer :focus-visible {
   outline: 2px solid var(--ds-accent);
   outline-offset: 2px;
+}
+/* On a phone the link columns stay side by side; the footer is not a screen of its own. */
+@media (max-width: 460px) {
+  html body .site-footer .footer-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+}
+/* The cookie bar sits outside the page frame, so it takes the touch size from here. */
+@media (pointer: coarse) {
+  :root {
+    --btn-h-sm: 44px;
+  }
 }

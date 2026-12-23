@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
 import ServicesHero from "@/components/ServicesHero";
 import ServicesList from "@/components/ServicesList";
-import ServicesCTA from "@/components/ServicesCTA";
+import { BoardClose } from "@/components/board/kit";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, jsonLdGraph, organizationSchema, serviceListSchema } from "@/lib/schema";
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <PageShell>
+    <BoardPage>
       <JsonLd
         json={jsonLdGraph(
           organizationSchema(),
@@ -36,7 +36,10 @@ export default function ServicesPage() {
       />
       <ServicesHero />
       <ServicesList />
-      <ServicesCTA />
-    </PageShell>
+      <BoardClose
+        title="Not sure which practice fits?"
+        lead="Tell us the workflow, or the pilot that's stuck. We'll tell you which practice gets it to production fastest, and if it's not worth building, we'll say so."
+      />
+    </BoardPage>
   );
 }

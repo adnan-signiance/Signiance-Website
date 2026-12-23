@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
 import AboutContent from "@/components/AboutContent";
 
 export const metadata: Metadata = {
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <PageShell>
+    <BoardPage>
       <AboutContent />
-    </PageShell>
+    </BoardPage>
   );
 }

@@ -373,6 +373,7 @@ export const footerColumns = [
     items: [
       { label: "About", href: "/about" },
       { label: "Services", href: "/services" },
+      { label: "Industries", href: "/industries" },
       { label: "How We Work", href: "/how-we-work" },
       { label: "Case Studies", href: "/case-studies" },
       { label: "AI readiness check", href: "/readiness" },
@@ -382,7 +383,8 @@ export const footerColumns = [
   {
     head: "Contact",
     items: [
-      { label: "Book a call", href: "/#contact" },
+      { label: "Contact us", href: "/contact" },
+      { label: "Book a call", href: "/contact#book" },
       { label: "Email us", href: `mailto:${contactEmail}` },
     ],
   },

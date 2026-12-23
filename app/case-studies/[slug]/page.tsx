@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
 import CaseStudyDetail from "@/components/CaseStudyDetail";
 import JsonLd from "@/components/JsonLd";
 import { getCaseStudies, getCaseStudy, pickRelated } from "@/lib/content/caseStudies";
@@ -54,7 +54,7 @@ export default async function CaseStudyPage({
   if (!entry) notFound();
 
   return (
-    <PageShell>
+    <BoardPage>
       <JsonLd
         json={jsonLdGraph(
           organizationSchema(),
@@ -67,6 +67,6 @@ export default async function CaseStudyPage({
         )}
       />
       <CaseStudyDetail entry={entry} related={pickRelated(all, entry)} />
-    </PageShell>
+    </BoardPage>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PageShell from "@/components/PageShell";
+import BoardPage from "@/components/board/BoardPage";
 import ServiceDetail from "@/components/ServiceDetail";
 import JsonLd from "@/components/JsonLd";
 import { services } from "@/lib/data";
@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({
   const relatedCases = pickForPractice(await getCaseStudies(), service.short);
 
   return (
-    <PageShell>
+    <BoardPage>
       <JsonLd
         json={jsonLdGraph(
           organizationSchema(),
@@ -68,6 +68,6 @@ export default async function ServiceDetailPage({
         )}
       />
       <ServiceDetail service={service} relatedCases={relatedCases} />
-    </PageShell>
+    </BoardPage>
   );
 }

@@ -1,20 +1,19 @@
 import Image from "next/image";
 import "../app/blog.css";
-import PageShell from "./PageShell";
-import CornerDots from "./CornerDots";
-import PageHero from "./PageHero";
+import BoardPage from "./board/BoardPage";
+import { BoardClose, BoardHero, BoardSection } from "./board/kit";
+import Section from "./home/Section";
+import { bookingPromise } from "@/lib/data";
 import BlogCard from "./BlogCard";
-import CaseStudiesCTA from "./CaseStudiesCTA";
 import ReadinessBand from "./ReadinessBand";
 import PortableText from "./PortableText";
 import JsonLd from "./JsonLd";
-import { RevealHeading } from "./Reveal";
 import { blogPostingSchema, breadcrumbSchema, jsonLdGraph, organizationSchema } from "@/lib/schema";
 import { formatPostDate, type BlogPost } from "@/lib/content/posts";
 
 export default function BlogPostView({ post, related }: { post: BlogPost; related: BlogPost[] }) {
   return (
-    <PageShell>
+    <BoardPage>
       <JsonLd
         json={jsonLdGraph(
           organizationSchema(),
@@ -28,15 +27,16 @@ export default function BlogPostView({ post, related }: { post: BlogPost; relate
       />
 
       <article>
-        <PageHero compact title={post.title} meta={post.categories[0] ?? "Blog"}>
+        <BoardHero long title={post.title} meta={post.categories[0] ?? "Blog"}>
           <div className="post-meta">
             {post.author && <strong>{post.author.name}</strong>}
             <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
             <span>{post.readingMinutes} min read</span>
           </div>
-        </PageHero>
+        </BoardHero>
 
-        <section className="post-body">
+        <Section>
+          <div className="post-body">
           {post.cover && (
             // Shown whole, at its own proportions: cover images here are banners with
             // the title set into them, and a crop would cut the lettering.
@@ -72,40 +72,22 @@ export default function BlogPostView({ post, related }: { post: BlogPost; relate
               </ul>
             )}
           </footer>
-          <CornerDots />
-        </section>
+          </div>
+        </Section>
       </article>
 
       {related.length > 0 && (
-        <section style={{ position: "relative", padding: "var(--section-pt) var(--pad-x) var(--section-pb)", borderBottom: "1px solid var(--color-line)" }}>
-          <div className="section-head">
-            <div className="section-head-main">
-              <RevealHeading
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 600,
-                  fontSize: "var(--fs-h2)",
-                  lineHeight: 1.04,
-                  letterSpacing: "var(--tracking-tight)",
-                  margin: "18px 0 0",
-                  textWrap: "balance",
-                }}
-              >
-                More field notes
-              </RevealHeading>
-            </div>
-          </div>
-          <div className="blog-grid" data-count={Math.min(related.length, 3)} style={{ marginTop: 24 }}>
+        <BoardSection id="more-notes" title="More field notes">
+          <div className="blog-grid" data-count={Math.min(related.length, 3)}>
             {related.map((p) => (
               <BlogCard key={p.id} post={p} heading="h3" />
             ))}
           </div>
-          <CornerDots />
-        </section>
+        </BoardSection>
       )}
 
       <ReadinessBand />
-      <CaseStudiesCTA />
-    </PageShell>
+      <BoardClose title="Want outcomes like this for your workflow?" lead={`${bookingPromise} You leave with a scoped plan either way.`} />
+    </BoardPage>
   );
 }

@@ -5,45 +5,33 @@
    navigation, the footer and all the routes share it. Rules specific to one page live in that
    page's stylesheet.
 
-   TYPE: five steps, far apart, each one fluid between a phone (390px) and a wide screen (1440px).
-     The old scale was a 1.25 ratio with nine steps that all sat near each other (13, 14.3, 16, 20, 25,
-     31.3, 39.1, 48.8, 61), so a page used a dozen sizes and the headline was only three times the
-     body. Strong sites carry the page on two or three sizes with nothing between them and set the
-     headline at least four times the body; this follows that.
-       role                              phone    wide
-       small    (captions, card text)     13/14    13/14   one bottom step, two weights of use
-       body                               16       16
-       lead     (supporting line)         18       20
-       title    (card and row titles)     20       24      was two steps, h4 25 and h3 31.3
-       h2       (section titles)          30       48
-       display  (h1, page titles)         36       64      fits the hero's half column on two lines
-       figure   (numerals)                40       72
-   Line height closes up as type grows (1.55 body, 1.02 display) and so does tracking (-0.03em at
-   display, -0.022em on section titles, none on text).
+   It is sized for the screens people have: a Windows laptop at 125% or 150% zoom shows about
+   1536x730 or 1280x600, so a section has to read inside 600-750px of height.
 
-   WEIGHT: titles and numerals 500, so large type has body; text 400; strong 600; buttons 500.
+   TYPE: a few steps, each fluid with the width, and the home headline also capped by the height.
+       role                              phone    laptop   wide
+       small    (captions, card text)     12/13    12/13    12/13
+       body                               15       15       16 from 1800px
+       lead     (supporting line)         16       17       18
+       title    (card and row titles)     18       19       20
+       h2       (section titles)          26       37       40
+       h1       (inner pages)             32       48       54
+       display  (home headline)           34       58       68
+   Line height closes up as type grows (1.55 body, 1.02 display) and so does tracking.
 
-   SPACE: one step scale (8, 12, 16, 24, 32, 48, 64, 96) and every padding is a step, sized from the
-   type it holds: a section's padding is about twice its title, a card's about one line of its text.
-     open section       96 above, 32 below  /  64 above, 24 below     (a section with no field of colour)
-     field section      80 above and below  /  56                      (a field of colour, or a bounded section)
-     statement band     64 above and below  /  48                      (one headline on a field)
-     hero               72 above, 32 below  /  48 above, 24 below
-     title to content   32  /  24
-     between cards      12  /  8
-     inside a card      20  /  16
-     between columns    64  /  24
-   Buttons are 36px tall (44px on a touch screen), pill shaped. Cards are 16px radius, panels in
-   them 12px.
+   WEIGHT: titles and numerals 500; text 400; strong 600; buttons 500.
 
-   WIDTH: the frame is 100% up to 1306px (81.625rem), with 20 / 28 / 32px between the rails and the
-   content at phone, tablet and 1280px up (the reference uses 20 / 40 / 64; that left a wide empty band
-   inside the border), so the content is the frame less two gutters (about 1240px on a wide screen). */
+   SPACE: one step scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80). Section space above and below:
+   48 phone, 64 tablet, 72 from 1280px. Section title to content 24 / 32. Inside a tile 16 / 20.
+
+   CONTROLS: buttons 44px with 15px text; compact ones 36px with 14px text, 44px under a finger. Header 64px.
+
+   WIDTH: the frame is up to 1200px (1320px from 1800px), so the rails show on every laptop. */
 
 /* THE FRAME. The outer border and content width. Set on the frame itself so the navigation, the page
    and the footer all take the same width and gutter. */
 .page-frame {
-  --frame-w: 81.625rem;
+  --frame-w: min(75rem, 100%);
   --pad-x: 20px;
   --bleed: calc(var(--pad-x) * -1);
   --header-h: 64px;
@@ -55,24 +43,24 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1800px) {
   .page-frame {
-    --pad-x: 32px;
+    --frame-w: 82.5rem;
   }
 }
 
 .page-frame {
   /* Type: five fluid steps, sized from 390px to 1440px and fixed outside that range. */
-  --t-caption: 13px;
-  --t-small: 14px;
-  --t-body: 16px;
-  --t-lead: clamp(18px, 17.26px + 0.19vw, 20px);
-  --t-title: clamp(20px, 18.51px + 0.38vw, 24px);
+  --t-caption: 12px;
+  --t-small: 13px;
+  --t-body: 15px;
+  --t-lead: clamp(16px, 15.4px + 0.15vw, 18px);
+  --t-title: clamp(18px, 17.3px + 0.17vw, 20px);
   --t-h4: var(--t-title);
   --t-h3: var(--t-title);
-  --t-h2: clamp(30px, 23.31px + 1.71vw, 48px);
-  --t-display: clamp(36px, 25.6px + 2.67vw, 64px);
-  --t-figure: clamp(40px, 28.11px + 3.05vw, 72px);
+  --t-h2: clamp(26px, 20px + 1.35vw, 40px);
+  --t-display: clamp(32px, 22px + 2vw, 54px);
+  --t-figure: clamp(34px, 24px + 2vw, 56px);
 
   --lh-display: 1.02;
   --lh-figure: 1;
@@ -84,11 +72,11 @@
   --lh-small: 1.5;
 
   /* Space, phone first. */
-  --sp-open-top: 64px;
+  --sp-open-top: 48px;
   --sp-open-bottom: 24px;
-  --sp-field: 56px;
-  --sp-band: 48px;
-  --sp-hero-top: 48px;
+  --sp-field: 48px;
+  --sp-band: 40px;
+  --sp-hero-top: 40px;
   --sp-hero-bottom: 24px;
   --sp-section: var(--sp-field);
   --section-pt: var(--sp-open-top);
@@ -98,8 +86,8 @@
   --sp-card: 16px;
   --sp-column: 24px;
   --sp-title: 16px;
-  --btn-h: 48px;
-  --btn-h-sm: 40px;
+  --btn-h: 44px;
+  --btn-h-sm: 36px;
   --radius-card: 6px;
   --radius-panel: 4px;
 
@@ -128,6 +116,7 @@
      the components follows it without a per-element override. */
   --fs-h1: var(--t-display);
   --fs-display: var(--t-display);
+  --fs-base: var(--t-body);
   --fs-xs: var(--t-caption);
   --fs-sm: var(--t-small);
   --fs-h2: var(--t-h2);
@@ -142,19 +131,38 @@
 @media (min-width: 640px) {
   .page-frame {
     /* Space. */
-    --sp-open-top: 96px;
+    --sp-open-top: 72px;
     --sp-open-bottom: 32px;
-    --sp-field: 80px;
-    --sp-band: 64px;
-    --sp-hero-top: 72px;
+    --sp-field: 64px;
+    --sp-band: 48px;
+    --sp-hero-top: 56px;
     --sp-hero-bottom: 32px;
-    --sp-block: 32px;
+    --sp-block: 24px;
     --sp-gap: 12px;
-    --sp-card: 20px;
-    --sp-column: 64px;
+    --sp-card: 18px;
+    --sp-column: 48px;
   }
 }
 
+
+/* Big monitors: text steps up once, so it is not small in the middle of a wide screen. */
+@media (min-width: 1800px) {
+  .page-frame {
+    --t-small: 14px;
+    --t-caption: 13px;
+    --t-body: 16px;
+  }
+}
+
+/* Under a finger: compact controls grow to a full target, and fields hold 16px so a phone does not zoom. */
+@media (pointer: coarse) {
+  .page-frame {
+    --btn-h-sm: 44px;
+  }
+  .page-frame .contact-field :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
 
 /* ------------------------------------------------------------------ weight, all pages */
 
@@ -230,12 +238,12 @@
 .page-frame .btn-hero-outline {
   justify-content: center;
   min-height: var(--btn-h);
-  padding: 0 24px;
-  font-size: 16px;
+  padding: 0 20px;
+  font-size: 15px;
   line-height: 1;
   font-weight: var(--w-control);
   letter-spacing: var(--tracking-text);
-  border-radius: var(--ds-radius-md, 4px);
+  border-radius: var(--btn-r, 999px);
 }
 
 @media (max-width: 640px) {
@@ -259,15 +267,15 @@
 }
 
 .page-frame .site-logo-clip {
-  width: calc(32px * 4.304);
+  width: calc(28px * 4.304);
 }
 
 .page-frame .site-logo.is-compact .site-logo-clip {
-  width: calc(32px * 0.79);
+  width: calc(28px * 0.79);
 }
 
 .page-frame .site-logo-img {
-  height: 32px;
+  height: 28px;
 }
 
 .page-frame .site-links {
