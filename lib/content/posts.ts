@@ -1,8 +1,9 @@
 import { CmsError, memoizeForBuild, sanityConfig, sanityFetch } from "@/lib/cms/sanity";
 
 /**
- * Blog posts. Sanity is the only source: there is no bundled fallback, so a site
- * built without a CMS simply has no posts and /blog stays the "coming soon" page.
+ * Blog posts. They come from WordPress when WORDPRESS_URL is set, and from Sanity
+ * otherwise. There is no bundled fallback, so a site built without a CMS simply has
+ * no posts and /blog stays the "coming soon" page.
  */
 
 // Portable Text, as Sanity stores it. Only the shapes the renderer understands
@@ -183,16 +184,28 @@ export function parsePosts(raw: RawPost[]): BlogPost[] {
   }
 
   if (problems.length > 0) {
-    throw new CmsError(`blog posts need fixing in Sanity before the site can build:\n  - ${problems.join("\n  - ")}`);
+    throw new CmsError(`blog posts need fixing in the CMS before the site can build:\n  - ${problems.join("\n  - ")}`);
   }
   return posts;
 }
 
-export const getPosts = memoizeForBuild(async (): Promise<BlogPost[]> => {
+const getSanityPosts = memoizeForBuild(async (): Promise<BlogPost[]> => {
   if (!sanityConfig()) return [];
   const raw = await sanityFetch<RawPost[] | null>(QUERY);
   return parsePosts(raw ?? []);
 });
+
+// parsePosts is cheap next to the conversion, but 300 pages ask for the same list.
+let parsed: { raw: RawPost[]; posts: BlogPost[] } | null = null;
+
+export async function getPosts(): Promise<BlogPost[]> {
+  if (!process.env.WORDPRESS_URL) return getSanityPosts();
+  // Loaded on demand: the HTML parser behind it is only needed on the server.
+  const { getWordPressPosts } = await import("@/lib/cms/wordpress");
+  const raw = await getWordPressPosts();
+  if (parsed?.raw !== raw) parsed = { raw, posts: parsePosts(raw) };
+  return parsed.posts;
+}
 
 export async function getPost(slug: string): Promise<BlogPost | undefined> {
   return (await getPosts()).find((p) => p.slug === slug);

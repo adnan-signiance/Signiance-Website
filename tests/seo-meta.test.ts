@@ -27,6 +27,10 @@ describe("metaDescription", () => {
     expect(out).not.toMatch(/[,;:–—-]…$/);
   });
 
+  it("keeps a description written for search whole", () => {
+    expect(metaDescription("word ".repeat(40), { written: true })).toBe("word ".repeat(40).trim());
+  });
+
   it("cuts an unbroken string at the limit rather than throwing it away", () => {
     const out = metaDescription("x".repeat(400));
     expect(out.length).toBe(DESCRIPTION_MAX);
@@ -43,6 +47,12 @@ describe("metaTitle", () => {
     expect(title.length).toBeLessThanOrEqual(TITLE_MAX);
     expect(title.length + " · Signiance".length).toBeGreaterThan(65);
     expect(metaTitle(title)).toEqual({ absolute: title });
+  });
+
+  it("keeps a title written for search whole, without the brand when they do not fit together", () => {
+    const title = "How to Build an Evaluation Layer That Catches AI Degradation in Real Time";
+    expect(metaTitle(title, { written: true })).toEqual({ absolute: title });
+    expect(metaTitle("Cloud security", { written: true })).toBe("Cloud security");
   });
 
   it("cuts a title that is too long, at a word", () => {

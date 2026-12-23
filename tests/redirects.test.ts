@@ -28,6 +28,7 @@ const routes = new Set([
   "/careers",
   "/guarantee",
   "/blog",
+  "/blog/feed.xml",
   ...services.map((s) => `/services/${s.slug}`),
 ]);
 
@@ -74,7 +75,7 @@ describe("blog post redirects", () => {
   it("apply only when the CMS is configured, because the posts live in it", () => {
     const without = legacyRedirects({ posts: false });
     const withPosts = legacyRedirects({ posts: true });
-    expect(without.some((r) => r.destination.startsWith("/blog/"))).toBe(false);
+    expect(without.some((r) => /^\/blog\/(?!feed\.xml$)/.test(r.destination))).toBe(false);
     const overridden = postRedirects.filter((r) => postAliases.some(([source]) => source === r.source)).length;
     expect(withPosts.length).toBe(without.length + postRedirects.length - overridden + postAliases.length);
   });

@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 const { legacyRedirects } = require("./redirects/legacy");
+const { imageHosts } = require("./lib/cms/wordpressHosts");
 
 // Only non-essential third party on the site. Kept in one place so the policy
 // below and the embed in components/CalBooking.tsx cannot drift apart. The
@@ -16,7 +17,15 @@ const FORM_ORIGINS = "https://script.google.com https://script.googleusercontent
 // Case-study and blog images are served from Sanity's CDN. Only listed when the CMS
 // is configured, so a build without it keeps the original "no remote images" policy.
 const SANITY_PROJECT = process.env.SANITY_PROJECT_ID;
-const CMS_IMAGE_ORIGIN = SANITY_PROJECT ? "https://cdn.sanity.io" : "";
+
+// Blog posts and their pictures come from WordPress when this is set.
+const WORDPRESS = process.env.WORDPRESS_URL;
+const WORDPRESS_IMAGE_HOSTS = WORDPRESS ? imageHosts(WORDPRESS) : [];
+
+const CMS_IMAGE_ORIGIN = [
+  ...(SANITY_PROJECT ? ["https://cdn.sanity.io"] : []),
+  ...WORDPRESS_IMAGE_HOSTS.map((host) => `https://${host}`),
+].join(" ");
 
 /**
  * Content Security Policy.
@@ -72,21 +81,31 @@ const securityHeaders = [
   },
 ];
 
+// Names this build, so its workers can share one download of the blog (lib/cms/buildSnapshot.ts).
+// They start with this process's environment and keep the value it set.
+process.env.BLOG_BUILD_ID ??= String(Date.now());
+
 const nextConfig = {
+  // The first page to need the blog waits for all of it, which a slow WordPress can stretch.
+  staticPageGenerationTimeout: 180,
+
   // `images.remotePatterns` previously allowed commons.wikimedia.org, which the
   // site never used. Every image is local unless the CMS is configured, and then
   // the only remote origin is that project's own path on Sanity's CDN.
   images: {
     formats: ["image/avif", "image/webp"],
-    // Scoped to this project's path, so the optimiser cannot be used to proxy
-    // anyone else's images from the same CDN.
-    ...(SANITY_PROJECT
-      ? {
-          remotePatterns: [
-            { protocol: "https", hostname: "cdn.sanity.io", pathname: `/images/${SANITY_PROJECT}/**` },
-          ],
-        }
-      : {}),
+    remotePatterns: [
+      // Scoped to this project's path, so the optimiser cannot be used to proxy
+      // anyone else's images from the same CDN.
+      ...(SANITY_PROJECT
+        ? [{ protocol: "https", hostname: "cdn.sanity.io", pathname: `/images/${SANITY_PROJECT}/**` }]
+        : []),
+      ...WORDPRESS_IMAGE_HOSTS.map((hostname) => ({
+        protocol: "https",
+        hostname,
+        pathname: hostname === "cdn.outrank.so" ? "/**" : "/wp-content/uploads/**",
+      })),
+    ],
   },
 
   async headers() {
@@ -96,7 +115,7 @@ const nextConfig = {
   // The old WordPress addresses, sent to their new homes (see redirects/legacy.js). The post
   // redirects point at /blog/<slug>, which exists only when the CMS is configured.
   async redirects() {
-    return legacyRedirects({ posts: Boolean(SANITY_PROJECT) });
+    return legacyRedirects({ posts: Boolean(SANITY_PROJECT || WORDPRESS) });
   },
 };
 

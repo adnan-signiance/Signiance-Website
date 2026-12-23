@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogIndex from "@/components/BlogIndex";
-import { getPosts, pageCount, pageOf } from "@/lib/content/posts";
+import { getPosts, pageCount } from "@/lib/content/posts";
 
-// Only the pages that exist are generated; anything else is a 404, not a render.
-export const dynamicParams = false;
+// Refreshed with the posts. A number past the last page is a 404.
+export const revalidate = 300;
 
 export async function generateStaticParams() {
   const pages = pageCount(await getPosts());
@@ -27,7 +27,7 @@ export default async function BlogPageN({ params }: { params: Promise<{ page: st
   const pages = pageCount(posts);
   const page = Number(raw);
 
-  if (!Number.isInteger(page) || page < 2 || page > pages) notFound();
+  if (!Number.isInteger(page) || String(page) !== raw || page < 2 || page > pages) notFound();
 
-  return <BlogIndex posts={pageOf(posts, page)} page={page} pages={pages} />;
+  return <BlogIndex posts={posts} page={page} />;
 }

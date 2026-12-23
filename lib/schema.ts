@@ -15,7 +15,7 @@ import { brand, contactEmail, services, faqs, siteDescription, socialLinks, type
  * visible copy.
  */
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.signiance.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://signiance.com";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;

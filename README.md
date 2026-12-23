@@ -69,6 +69,7 @@ filter chip.
 | `tests/links.test.ts` | Every internal link and `#anchor` resolves; sitemap covers every route |
 | `tests/components.test.tsx` | Component behaviour plus axe accessibility checks |
 | `tests/routes.test.ts` | Prerendered HTML for all routes — one `h1`, title, meta description, no duplicate titles |
+| `tests/cms-wordpress.test.ts` | Reading the blog from WordPress: mapping, links, pictures, failures |
 | `tests/content-*.test.ts`, `tests/cms-sanity.test.ts` | The CMS data layer: mapping, validation messages, fallback to bundled content, build-time failure modes |
 | `tests/portable-text.test.tsx`, `tests/blog-feed.test.ts` | Blog rendering (tables, lists, links, code, video), accessibility, RSS |
 | `tests/studio-*.test.ts` | The seed data matches `lib/data.ts`; the WordPress converter |
@@ -87,7 +88,8 @@ Set in `.env.local` (see `.env.example`):
 | `NEXT_PUBLIC_BOOKING_MINUTES` | Length of that event; the site quotes it in copy |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap and robots |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | Google Apps Script URL that emails enquiries to `hello@signiance.com`. Without it the forms show the email fallback |
-| `SANITY_PROJECT_ID` | Turns on the CMS for case studies and the blog. Without it the site uses the bundled case studies and has no blog posts |
+| `WORDPRESS_URL` | The WordPress site the blog is read from, e.g. `https://signiance.com`. Needed for the build and while the site runs. Without it posts come from Sanity |
+| `SANITY_PROJECT_ID` | Turns on Sanity for case studies (and the blog, without `WORDPRESS_URL`). With neither set the site uses the bundled case studies and has no blog posts |
 | `SANITY_DATASET` | Sanity dataset to read (default `production`) |
 | `SANITY_READ_TOKEN` | Only if the dataset is private; a public dataset needs no token |
 
@@ -96,6 +98,15 @@ and feeds every "N minutes with the people who'd do the work" line on the site,
 so the quoted length can never drift from the event the link points at.
 
 ## Content management
+
+**The blog is written in WordPress.** With `WORDPRESS_URL` set, `lib/cms/wordpress.ts` reads the
+published posts over WordPress's public REST API (no login, nothing is written back), with
+the search title and description typed into All in One SEO, and
+`lib/cms/wpToPortable.mjs` turns their HTML into this site's own layout. A new or edited post is live
+within about ten minutes, with no rebuild. If WordPress is down, the site keeps the posts it has.
+Running both on one server: [`docs/wordpress-same-server.md`](docs/wordpress-same-server.md).
+
+**Case studies are in Sanity**, as described below; so is the blog when `WORDPRESS_URL` is empty.
 
 Case studies and blog posts are edited in a Sanity Studio (`studio/`), by someone
 who does not need Git or a developer. The website reads them at **build time**, so

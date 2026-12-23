@@ -53,7 +53,7 @@ const title = "Signiance · AI-Native Engineering for Startups | Demo to Product
 const description = siteDescription;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.signiance.com"),
+  metadataBase: new URL("https://signiance.com"),
   title: {
     default: title,
     // Was "%s", an identity template that appended nothing — it only looked
