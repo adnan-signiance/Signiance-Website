@@ -39,7 +39,7 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link href="/" className="footer-logo">
-            <Image src="/media/logo-bone.svg" alt={brand} width={538} height={125} />
+            <Image src="/media/logo-bone.svg" alt={brand} width={538} height={125} className="logo-light" />
           </Link>
           <p className="footer-tagline">An AI-native engineering company. From AI potential to production impact.</p>
           <div className="footer-socials">
