@@ -77,7 +77,7 @@
     gap: 0;
     height: calc(100svh - var(--header-h, 64px));
     min-height: 500px;
-    padding-top: clamp(56px, 14svh, 184px);
+    padding-top: clamp(64px, 18svh, 224px);
   }
   .hv .hv-hero-h1 {
     font-size: min(var(--hv-display), 10svh);

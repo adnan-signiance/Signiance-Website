@@ -1,0 +1,495 @@
+/* THE OTHER PALETTES a visitor can pick in the switcher (components/PaletteSwitch.tsx, listed in lib/palette.ts).
+   Blue, the default, is in palette-signiance.css and green in design-system.css; every palette here was
+   supplied by the client. Loaded last, over the same tokens.
+
+   Each one takes its colours from the supplied list. Text needs 4.5:1, so where a list has nothing dark (or
+   light) enough for a role, its nearest colour is taken darker or lighter. The --ds- and --blue- names are the
+   site's roles, not colours. The --p- names are used only by the shared rules here:
+   mid = the middle dark tile; point = the part of a picture that stands out; dark = the pictures on a
+   coloured tile, and lit = the part that stands out there. */
+
+/* ------------------------------------------------------------------ what every palette here shares */
+:root[data-palette]:not([data-palette="green"]) .page-frame .hv {
+  --mid: var(--p-mid);
+}
+:root[data-palette]:not([data-palette="green"]) .iso:not(.iso--volt) {
+  --hi-top: var(--p-point-top);
+  --hi-left: var(--p-point-left);
+  --hi-right: var(--p-point-right);
+}
+:root[data-palette]:not([data-palette="green"]) .iso.iso--dark {
+  --top: var(--p-dark-top);
+  --left: var(--p-dark-left);
+  --right: var(--p-dark-right);
+  --hi-top: var(--p-lit-top);
+  --hi-left: var(--p-lit-left);
+  --hi-right: var(--p-lit-right);
+}
+/* One logo file, coloured here: the picture is moved out of its box and its shape cut from the colour. */
+:root[data-palette]:not([data-palette="green"]) .logo-blue {
+  background: var(--p-logo);
+  object-position: -999px 0;
+  mask: url("/media/logo_2_blue.svg") center / 100% 100% no-repeat;
+}
+/* Small notes on the contact panel, full strength. */
+:root[data-palette]:not([data-palette="green"]) .hv :is(.hv-credits, .hv-way:not(.hv-way--go) .hv-way-n) {
+  color: var(--ds-on-brand);
+}
+
+/* ------------------------------------------------------------------ the palettes */
+/* Orange. Branding Orange, black and grays. #cc4400 is #e85002 darkened so small white text on it can be read; the exact
+   orange is on the headline, the logo and the pictures. */
+:root[data-palette="orange"] {
+  --ds-bg: #f9f9f9;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #efefef;
+  --ds-line: #ebebeb;
+  --ds-line-ui: #c8c8c8;
+  --ds-ink: #000000;
+  --ds-ink-muted: #5c5c5c;
+  --ds-brand: #cc4400;
+  --ds-on-brand: #f9f9f9;
+  --ds-brand-soft: #e6e6e6;
+  --ds-brand-dark: #f16001;
+  --ds-accent: #d9c3ab;
+  --ds-on-accent: #000000;
+  --ds-ember: #f16001;
+  --ds-danger: #c10801;
+  --ds-night: #000000;
+  --blue-50: #f0f0f0;
+  --blue-100: #e6e6e6;
+  --blue-200: #d0d0d0;
+  --blue-300: #a7a7a7;
+  --blue-400: #646464;
+  --blue-500: #cc4400;
+  --blue-600: #a83600;
+  --blue-700: #333333;
+  --blue-800: #1c1c1c;
+  --blue-900: #000000;
+  --color-warm: #f0f0f0;
+  --color-spot: rgba(232, 80, 2, 0.07);
+  --p-mid: #646464;
+  --p-logo: #e85002;
+  --p-point-top: #f16001;
+  --p-point-left: #e85002;
+  --p-point-right: #cc4400;
+  --p-dark-top: #e85002;
+  --p-dark-left: #cc4400;
+  --p-dark-right: #a83600;
+  --p-lit-top: #f0e4d6;
+  --p-lit-left: #d9c3ab;
+  --p-lit-right: #bfa588;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23dedede'/%3E%3C/svg%3E");
+}
+
+/* Cherry Blossom Bloom. Cherry rose on white, with the pinks as tiles and bordeaux as the dark field. */
+:root[data-palette="cherry"] {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #fff0f3;
+  --ds-line: #f9e6ea;
+  --ds-line-ui: #f0bcc7;
+  --ds-ink: #2b0610;
+  --ds-ink-muted: #74424f;
+  --ds-brand: #a4133c;
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #ffdde3;
+  --ds-brand-dark: #ff8fa3;
+  --ds-accent: #ffb3c1;
+  --ds-on-accent: #2b0610;
+  --ds-ember: #ff4d6d;
+  --ds-danger: #c1121f;
+  --ds-night: #2b0610;
+  --blue-50: #fff0f3;
+  --blue-100: #ffccd5;
+  --blue-200: #ffb3c1;
+  --blue-300: #ff8fa3;
+  --blue-400: #ff758f;
+  --blue-500: #a4133c;
+  --blue-600: #800f2f;
+  --blue-700: #590d22;
+  --blue-800: #420a19;
+  --blue-900: #2b0610;
+  --color-warm: #fff0f3;
+  --color-spot: rgba(255, 77, 109, 0.07);
+  --p-mid: #c9184a;
+  --p-logo: #a4133c;
+  --p-point-top: #ff758f;
+  --p-point-left: #ff4d6d;
+  --p-point-right: #c9184a;
+  --p-dark-top: #c9184a;
+  --p-dark-left: #a4133c;
+  --p-dark-right: #800f2f;
+  --p-lit-top: #ffccd5;
+  --p-lit-left: #ffb3c1;
+  --p-lit-right: #ff8fa3;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23ffccd5'/%3E%3C/svg%3E");
+}
+
+/* Light Steel. Every step is one of the palette's own grays: gunmetal acts, pale slate highlights. */
+:root[data-palette="steel"] {
+  --ds-bg: #f8f9fa;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #e9ecef;
+  --ds-line: #e6e9ec;
+  --ds-line-ui: #ced4da;
+  --ds-ink: #212529;
+  --ds-ink-muted: #495057;
+  --ds-brand: #343a40;
+  --ds-on-brand: #f8f9fa;
+  --ds-brand-soft: #e9ecef;
+  --ds-brand-dark: #adb5bd;
+  --ds-accent: #ced4da;
+  --ds-on-accent: #212529;
+  --ds-ember: #6c757d;
+  --ds-danger: #b02a37;
+  --ds-night: #212529;
+  --blue-50: #eceff1;
+  --blue-100: #dee2e6;
+  --blue-200: #ced4da;
+  --blue-300: #adb5bd;
+  --blue-400: #6c757d;
+  --blue-500: #343a40;
+  --blue-600: #212529;
+  --blue-700: #495057;
+  --blue-800: #2b3035;
+  --blue-900: #212529;
+  --color-warm: #eceff1;
+  --color-spot: rgba(73, 80, 87, 0.07);
+  --p-mid: #646c74;
+  --p-logo: #343a40;
+  --p-point-top: #6c757d;
+  --p-point-left: #495057;
+  --p-point-right: #343a40;
+  --p-dark-top: #6c757d;
+  --p-dark-left: #495057;
+  --p-dark-right: #343a40;
+  --p-lit-top: #f8f9fa;
+  --p-lit-left: #dee2e6;
+  --p-lit-right: #adb5bd;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23dee2e6'/%3E%3C/svg%3E");
+}
+
+/* Spring Green Harmony. Jungle teal acts; the limes and yellows are tiles and highlights under dark text. */
+:root[data-palette="spring"] {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #f4f8e4;
+  --ds-line: #e9efd6;
+  --ds-line-ui: #cbd6a4;
+  --ds-ink: #06291f;
+  --ds-ink-muted: #47614f;
+  --ds-brand: #007f5f;
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #e9f3c8;
+  --ds-brand-dark: #80b918;
+  --ds-accent: #dddf00;
+  --ds-on-accent: #06291f;
+  --ds-ember: #55a630;
+  --ds-danger: #b42318;
+  --ds-night: #06291f;
+  --blue-50: #f3f8e1;
+  --blue-100: #e8f3c4;
+  --blue-200: #bfd200;
+  --blue-300: #aacc00;
+  --blue-400: #55a630;
+  --blue-500: #007f5f;
+  --blue-600: #00664c;
+  --blue-700: #004d3a;
+  --blue-800: #003a2b;
+  --blue-900: #06291f;
+  --color-warm: #f3f8e1;
+  --color-spot: rgba(128, 185, 24, 0.07);
+  --p-mid: #257f3e;
+  --p-logo: #007f5f;
+  --p-point-top: #bfd200;
+  --p-point-left: #80b918;
+  --p-point-right: #55a630;
+  --p-dark-top: #2b9348;
+  --p-dark-left: #007f5f;
+  --p-dark-right: #00593f;
+  --p-lit-top: #ffff3f;
+  --p-lit-left: #dddf00;
+  --p-lit-right: #aacc00;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23dbe8b0'/%3E%3C/svg%3E");
+}
+
+/* Fiery Red Sunset. Oxblood acts, amber flame highlights, and ink black is the dark field. */
+:root[data-palette="fiery"] {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #fdf1e6;
+  --ds-line: #f5e8dd;
+  --ds-line-ui: #e9c9ae;
+  --ds-ink: #03071e;
+  --ds-ink-muted: #5e4a4c;
+  --ds-brand: #9d0208;
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #fde3c8;
+  --ds-brand-dark: #f48c06;
+  --ds-accent: #ffba08;
+  --ds-on-accent: #03071e;
+  --ds-ember: #e85d04;
+  --ds-danger: #d00000;
+  --ds-night: #03071e;
+  --blue-50: #fdf1e6;
+  --blue-100: #fdddb8;
+  --blue-200: #faa307;
+  --blue-300: #f48c06;
+  --blue-400: #e85d04;
+  --blue-500: #9d0208;
+  --blue-600: #6a040f;
+  --blue-700: #370617;
+  --blue-800: #1d0719;
+  --blue-900: #03071e;
+  --color-warm: #fdf1e6;
+  --color-spot: rgba(244, 140, 6, 0.07);
+  --p-mid: #d00000;
+  --p-logo: #9d0208;
+  --p-point-top: #faa307;
+  --p-point-left: #f48c06;
+  --p-point-right: #e85d04;
+  --p-dark-top: #dc2f02;
+  --p-dark-left: #d00000;
+  --p-dark-right: #6a040f;
+  --p-lit-top: #ffba08;
+  --p-lit-left: #faa307;
+  --p-lit-right: #f48c06;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23f8dcc0'/%3E%3C/svg%3E");
+}
+
+/* Vibrant Sunset. Royal violet acts against the oranges, which are the tiles, the highlight and the point of each picture. */
+:root[data-palette="vibrant"] {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #fff3e2;
+  --ds-line: #f5eadf;
+  --ds-line-ui: #e3cdb8;
+  --ds-ink: #240046;
+  --ds-ink-muted: #5d4a70;
+  --ds-brand: #7b2cbf;
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #ffe4c2;
+  --ds-brand-dark: #ff9e00;
+  --ds-accent: #ff9e00;
+  --ds-on-accent: #240046;
+  --ds-ember: #ff6d00;
+  --ds-danger: #c1121f;
+  --ds-night: #240046;
+  --blue-50: #fff3e2;
+  --blue-100: #ffdcae;
+  --blue-200: #ff9e00;
+  --blue-300: #ff8500;
+  --blue-400: #9d4edd;
+  --blue-500: #7b2cbf;
+  --blue-600: #5a189a;
+  --blue-700: #3c096c;
+  --blue-800: #2f0659;
+  --blue-900: #240046;
+  --color-warm: #fff3e2;
+  --color-spot: rgba(255, 121, 0, 0.07);
+  --p-mid: #5a189a;
+  --p-logo: #7b2cbf;
+  --p-point-top: #ff9100;
+  --p-point-left: #ff7900;
+  --p-point-right: #ff6d00;
+  --p-dark-top: #9d4edd;
+  --p-dark-left: #7b2cbf;
+  --p-dark-right: #5a189a;
+  --p-lit-top: #ff9e00;
+  --p-lit-left: #ff8500;
+  --p-lit-right: #ff6d00;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23f7dcbf'/%3E%3C/svg%3E");
+}
+
+/* Warm Earth Tones. Clay soil acts, almond silk highlights; the dark field and text are the same brown taken darker. */
+:root[data-palette="earth"] {
+  --ds-bg: #fdfaf8;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #f7ede7;
+  --ds-line: #f1e6df;
+  --ds-line-ui: #dcc0b2;
+  --ds-ink: #2b1810;
+  --ds-ink-muted: #6e4f42;
+  --ds-brand: #774936;
+  --ds-on-brand: #fdfaf8;
+  --ds-brand-soft: #f3e0d6;
+  --ds-brand-dark: #d69f7e;
+  --ds-accent: #edc4b3;
+  --ds-on-accent: #2b1810;
+  --ds-ember: #c38e70;
+  --ds-danger: #a82a1e;
+  --ds-night: #2b1810;
+  --blue-50: #f8eee8;
+  --blue-100: #f0d9cd;
+  --blue-200: #e6b8a2;
+  --blue-300: #cd9777;
+  --blue-400: #b07d62;
+  --blue-500: #774936;
+  --blue-600: #5f3929;
+  --blue-700: #4a2b1f;
+  --blue-800: #38201a;
+  --blue-900: #2b1810;
+  --color-warm: #f8eee8;
+  --color-spot: rgba(205, 151, 119, 0.07);
+  --p-mid: #8a5a44;
+  --p-logo: #774936;
+  --p-point-top: #deab90;
+  --p-point-left: #cd9777;
+  --p-point-right: #b07d62;
+  --p-dark-top: #9d6b53;
+  --p-dark-left: #8a5a44;
+  --p-dark-right: #774936;
+  --p-lit-top: #f7ddd1;
+  --p-lit-left: #edc4b3;
+  --p-lit-right: #deab90;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23eddccf'/%3E%3C/svg%3E");
+}
+
+/* Classic Red Palette. Mahogany red acts on white, onyx is the dark field, and the grays are the quiet tiles. */
+:root[data-palette="red"] {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #f5f3f4;
+  --ds-line: #eceaeb;
+  --ds-line-ui: #d3d3d3;
+  --ds-ink: #0b090a;
+  --ds-ink-muted: #5a5354;
+  --ds-brand: #ba181b;
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #f0dcdc;
+  --ds-brand-dark: #e5383b;
+  --ds-accent: #d3d3d3;
+  --ds-on-accent: #0b090a;
+  --ds-ember: #e5383b;
+  --ds-danger: #a4161a;
+  --ds-night: #0b090a;
+  --blue-50: #f5f3f4;
+  --blue-100: #e4e0e1;
+  --blue-200: #d3d3d3;
+  --blue-300: #b1a7a6;
+  --blue-400: #e5383b;
+  --blue-500: #ba181b;
+  --blue-600: #a4161a;
+  --blue-700: #3a3335;
+  --blue-800: #161a1d;
+  --blue-900: #0b090a;
+  --color-warm: #f5f3f4;
+  --color-spot: rgba(186, 24, 27, 0.07);
+  --p-mid: #660708;
+  --p-logo: #ba181b;
+  --p-point-top: #e5383b;
+  --p-point-left: #ba181b;
+  --p-point-right: #a4161a;
+  --p-dark-top: #e5383b;
+  --p-dark-left: #ba181b;
+  --p-dark-right: #660708;
+  --p-lit-top: #ffffff;
+  --p-lit-left: #f5f3f4;
+  --p-lit-right: #d3d3d3;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23e2dedf'/%3E%3C/svg%3E");
+}
+
+/* Sunset Gradient. All ten colours are light, so they are tiles and pictures under dark text. The action and the text are the same
+   orange taken darker, because white on any of the ten cannot be read. */
+:root[data-palette="sunset"] {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #fff7db;
+  --ds-line: #f6edd2;
+  --ds-line-ui: #ead28c;
+  --ds-ink: #2b1400;
+  --ds-ink-muted: #6b4e2e;
+  --ds-brand: #a84400;
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #fff0b3;
+  --ds-brand-dark: #ff9500;
+  --ds-accent: #ffc300;
+  --ds-on-accent: #2b1400;
+  --ds-ember: #ff7b00;
+  --ds-danger: #b42318;
+  --ds-night: #2b1400;
+  --blue-50: #fff7d6;
+  --blue-100: #ffe97a;
+  --blue-200: #ffdd00;
+  --blue-300: #ffaa00;
+  --blue-400: #ff8800;
+  --blue-500: #a84400;
+  --blue-600: #8a3800;
+  --blue-700: #5e2600;
+  --blue-800: #3f1a00;
+  --blue-900: #2b1400;
+  --color-warm: #fff7d6;
+  --color-spot: rgba(255, 149, 0, 0.07);
+  --p-mid: #c04f00;
+  --p-logo: #a84400;
+  --p-point-top: #ffb700;
+  --p-point-left: #ff9500;
+  --p-point-right: #ff7b00;
+  --p-dark-top: #ff7b00;
+  --p-dark-left: #d65f00;
+  --p-dark-right: #a84400;
+  --p-lit-top: #ffea00;
+  --p-lit-left: #ffd000;
+  --p-lit-right: #ffb700;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23f7e3a0'/%3E%3C/svg%3E");
+}
+
+/* Vivid Nightfall. Indigo velvet acts, mauve highlights, and dark amethyst is the field the light purples sit on. */
+:root[data-palette="nightfall"] {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #f8f0fe;
+  --ds-line: #efe5f7;
+  --ds-line-ui: #d9c2ec;
+  --ds-ink: #10002b;
+  --ds-ink-muted: #584a6b;
+  --ds-brand: #5a189a;
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #efdcfd;
+  --ds-brand-dark: #c77dff;
+  --ds-accent: #e0aaff;
+  --ds-on-accent: #10002b;
+  --ds-ember: #9d4edd;
+  --ds-danger: #c1121f;
+  --ds-night: #10002b;
+  --blue-50: #f8f0fe;
+  --blue-100: #eed9fd;
+  --blue-200: #e0aaff;
+  --blue-300: #c77dff;
+  --blue-400: #9d4edd;
+  --blue-500: #5a189a;
+  --blue-600: #3c096c;
+  --blue-700: #240046;
+  --blue-800: #1a0038;
+  --blue-900: #10002b;
+  --color-warm: #f8f0fe;
+  --color-spot: rgba(157, 78, 221, 0.07);
+  --p-mid: #7b2cbf;
+  --p-logo: #5a189a;
+  --p-point-top: #c77dff;
+  --p-point-left: #9d4edd;
+  --p-point-right: #7b2cbf;
+  --p-dark-top: #9d4edd;
+  --p-dark-left: #7b2cbf;
+  --p-dark-right: #3c096c;
+  --p-lit-top: #f3deff;
+  --p-lit-left: #e0aaff;
+  --p-lit-right: #c77dff;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23ead3fa'/%3E%3C/svg%3E");
+}
+
+/* Orange only: the exact brand orange in the headline, and its own shades where the shared ones fall short. */
+:root[data-palette="orange"] .hv .hv-hero-h1 .hv-line:last-child {
+  color: var(--p-logo);
+}
+:root[data-palette="orange"] .hw-doc-tiles strong {
+  color: var(--blue-600);
+}
+:root[data-palette="orange"] .iso--volt {
+  --left: #f3ebe2;
+  --right: #c4aa8c;
+  --hi-top: var(--p-point-top);
+  --hi-left: var(--p-point-left);
+  --hi-right: var(--p-point-right);
+}

@@ -179,6 +179,7 @@ html body .site-header {
   --hdr-step: var(--ds-surface-sunken);
   --hdr-mark: var(--ds-brand);
   --hdr-bg: var(--ds-bg);
+  --hdr-line: color-mix(in srgb, var(--ds-line-ui) 70%, var(--ds-bg));
 }
 html body .site-header[data-tone="navy"] {
   --hdr-fg: var(--ds-on-brand);
@@ -187,14 +188,22 @@ html body .site-header[data-tone="navy"] {
   --hdr-step: color-mix(in srgb, var(--ds-on-brand) 12%, var(--ds-brand));
   --hdr-mark: var(--ds-accent);
   --hdr-bg: var(--ds-brand);
+  --hdr-line: color-mix(in srgb, var(--ds-on-brand) 30%, var(--ds-brand));
 }
 html body .site-header .site-bar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   height: var(--header-h);
-  border-bottom: 0; /* the nav stands outside the frame: no line under it, no rails beside it */
+  border-bottom: 0; /* at the top of the page the nav stands outside the frame: no line under it, no rails beside it */
   box-shadow: none;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: background-color 0.3s ease, outline-color 0.3s ease;
+}
+/* Once the page moves under it, a light line runs all the way round. An outline takes no room, so nothing shifts. */
+html body .site-header[data-scrolled="true"] .site-bar {
+  outline-color: var(--hdr-line);
 }
 /* One pixel wider each way, so the bar's ground covers the page's rails where they pass it. */
 html body .site-header {

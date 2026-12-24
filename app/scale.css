@@ -270,10 +270,6 @@
   width: calc(28px * 4.304);
 }
 
-.page-frame .site-logo.is-compact .site-logo-clip {
-  width: calc(28px * 0.79);
-}
-
 .page-frame .site-logo-img {
   height: 28px;
 }

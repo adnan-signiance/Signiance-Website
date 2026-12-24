@@ -33,15 +33,55 @@
   --hi-left: var(--ds-brand);
   --hi-right: var(--blue-700);
 }
-.iso :is(polygon, path, ellipse, polyline) {
+/* Every line. */
+.iso :is(path, polyline) {
   stroke: var(--l);
-  stroke-width: 1.5px;
+  stroke-width: calc(1.5px * var(--u, 1));
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
+/* Keeping lines one width at every size is slow while things move, so once IsoPointer has measured a drawing
+   (--u, its units to a screen pixel) the widths are worked out here instead. They look the same. */
+.iso[data-u] :is(path, polyline) {
+  vector-effect: none;
+}
 .iso polyline {
   fill: none;
+}
+/* A solid's one outline: drawn at twice its width, then its faces cover the inner half, so whatever its shape
+   only the outside of it is lined. */
+.iso .iso-o {
+  fill: var(--l);
+  stroke-width: calc(3px * var(--u, 1));
+}
+.iso :is(.iso-a, .iso-b, .iso-c) {
+  stroke: none;
+}
+.iso .iso-mark {
+  stroke: var(--l);
+  stroke-width: calc(1.25px * var(--u, 1));
+}
+/* The one line inside a solid. */
+.iso .iso-crease {
+  fill: none;
+  stroke: color-mix(in srgb, var(--l) 42%, transparent);
+  stroke-width: calc(1px * var(--u, 1));
+}
+/* On a phone most drawings are thumbnail size: finer lines, and none inside a solid. */
+@media (max-width: 639px) {
+  .iso :is(path, polyline) {
+    stroke-width: calc(1px * var(--u, 1));
+  }
+  .iso .iso-o {
+    stroke-width: calc(2px * var(--u, 1));
+  }
+  .iso .iso-mark {
+    stroke-width: calc(0.9px * var(--u, 1));
+  }
+  .iso .iso-crease {
+    display: none;
+  }
 }
 .iso-a {
   fill: var(--top);
@@ -66,14 +106,14 @@
 }
 .iso .iso-ghost,
 .iso .iso-dash {
-  stroke-dasharray: 4 5;
+  stroke-dasharray: calc(4px * var(--u, 1)) calc(5px * var(--u, 1));
 }
 .iso .iso-dots {
-  stroke-dasharray: 1 6;
-  stroke-width: 2.5px;
+  stroke-dasharray: calc(1px * var(--u, 1)) calc(6px * var(--u, 1));
+  stroke-width: calc(2.5px * var(--u, 1));
 }
 .iso .iso-thin {
-  stroke-width: 1px;
+  stroke-width: calc(1px * var(--u, 1));
 }
 .iso .iso-glass {
   fill: color-mix(in srgb, var(--ds-surface) 14%, transparent);
@@ -140,12 +180,12 @@
 }
 @keyframes iso-run {
   to {
-    stroke-dashoffset: -18;
+    stroke-dashoffset: calc(-18px * var(--u, 1));
   }
 }
 @keyframes iso-beat {
   from {
-    stroke-dashoffset: 160;
+    stroke-dashoffset: calc(160px * var(--u, 1));
   }
 }
 @keyframes iso-land {
@@ -156,6 +196,48 @@
 }
 .iso-lift {
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* A drawing that is off screen stands still. */
+.iso[data-away] * {
+  animation-play-state: paused !important;
+}
+/* Kept to the part they are set on, so a change does not restyle everything inside it. */
+@property --k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --w {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 0ms;
+}
+/* What the pointer picks up. IsoPointer sets how far each part goes (--k) and how long it waits (--w), so the
+   movement spreads out from the part that was touched. */
+.iso-m {
+  transform: translate(calc(var(--mx, 0px) * var(--k, 0)), calc(var(--my, -14px) * var(--k, 0)));
+  transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1) var(--w, 0ms);
+}
+/* The outline of the part that was picked takes the brightest colour its ground has. */
+.iso {
+  --on: var(--ds-brand);
+}
+:is(.iso--dark, .iso--ink) {
+  --on: var(--ds-surface);
+}
+.iso--volt {
+  --on: var(--ds-surface);
+}
+.iso-m[data-on] :is(.iso-o, .iso-mark, polyline, .iso-ghost) {
+  stroke: var(--on);
+}
+.iso-m[data-on] .iso-o {
+  fill: var(--on);
+}
+@media (prefers-reduced-motion: reduce) {
+  .iso-m {
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .iso-part {
@@ -177,7 +259,7 @@
     animation: iso-run 1.2s linear infinite;
   }
   .iso .iso-pulse {
-    stroke-dasharray: 160;
+    stroke-dasharray: calc(160px * var(--u, 1));
     animation: iso-beat 3.6s ease-out infinite;
   }
   .iso-stop {
@@ -190,5 +272,9 @@
   }
   :is(.hv-cell, .iso-plate, .cs-card):hover .iso-lift--out {
     transform: translate(-12px, 7px);
+  }
+  /* The lit part answers for the whole tile until the pointer picks something itself. */
+  .iso.iso[data-live] .iso-lift.iso-lift {
+    transform: none;
   }
 }
