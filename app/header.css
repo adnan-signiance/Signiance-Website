@@ -63,16 +63,9 @@
   color: inherit;
 }
 
-/* The mark is the first 18% of the file, so folding the clip to that width leaves the mark alone. */
 .site-logo-clip {
   display: block;
   width: calc(40px * 4.304);
-  overflow: hidden;
-  transition: width 0.4s cubic-bezier(0.22, 0.9, 0.24, 1);
-}
-
-.site-logo.is-compact .site-logo-clip {
-  width: calc(40px * 0.79);
 }
 
 .site-logo-img {
@@ -554,7 +547,6 @@ body[data-sheet-open="true"] .cookie-consent {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-logo-clip,
   .site-panel,
   .site-sheet,
   .site-sheet-row,

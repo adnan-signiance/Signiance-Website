@@ -5,7 +5,7 @@
 
    design-system.css holds the green palette and maps both onto the site's roles. This file gives those same
    tokens their blue values unless the visitor picks green in the switcher (components/PaletteSwitch.tsx),
-   which sets data-palette="green" on <html>. */
+   which sets data-palette on <html>. The others (palettes.css) are laid over these. */
 
 :root:not([data-palette="green"]) {
   --ds-bg: #ffffff;
@@ -55,58 +55,83 @@
   filter: brightness(0) invert(1);
 }
 
-/* ------------------------------------------------------------------ the switcher */
+/* ------------------------------------------------------------------ the switcher
+   A button naming the palette in use; it opens the list of all of them, one above the other. */
 .palette-switch {
   position: fixed;
   right: 16px;
   bottom: 16px;
   z-index: 60;
-  display: flex;
-  gap: 2px;
-  margin: 0;
-  padding: 3px;
-  border: 1px solid var(--ds-line-ui);
-  border-radius: var(--btn-r);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
 }
-.palette-switch label {
-  position: relative;
+.palette-now,
+.palette-list label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 14px 0 10px;
-  border-radius: var(--btn-r);
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-ink);
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 180ms ease;
 }
-.palette-switch input {
+.palette-now {
+  min-height: 44px;
+  font-family: inherit;
+  border: 1px solid var(--ds-line-ui);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.palette-list {
+  position: fixed;
+  inset: auto 16px 68px auto;
+  max-height: calc(100dvh - 84px);
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ds-line-ui);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.palette-list label {
+  position: relative;
+}
+.palette-list label + label {
+  margin-top: 2px;
+}
+.palette-list input {
   position: absolute;
   inset: 0;
   margin: 0;
   opacity: 0;
   cursor: pointer;
 }
-.palette-switch label:has(:checked) {
+.palette-now:hover,
+.palette-list label:hover {
+  background: var(--blue-50);
+}
+.palette-list label:has(:checked) {
   background: var(--blue-100);
 }
-.palette-switch label:has(:focus-visible) {
+.palette-now:focus-visible,
+.palette-list label:has(:focus-visible) {
   outline: 2px solid var(--ds-brand);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
-.palette-switch i {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+/* Four of the palette's own colours, side by side. */
+.palette-chips {
+  display: flex;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--ds-radius-md);
 }
-.palette-blue {
-  background: #193daa;
-}
-.palette-green {
-  background: #134e3a;
+.palette-chips i {
+  width: 12px;
+  height: 20px;
 }
 /* The cookie notice uses the same corner, so it stands above the switcher. */
 .cookie-consent {
@@ -120,12 +145,16 @@ body[data-sheet-open="true"] .palette-switch {
     right: 12px;
     bottom: 12px;
   }
-  .palette-switch label {
-    height: 44px;
+  .palette-list {
+    inset: auto 12px 64px auto;
+  }
+  .palette-list label {
+    min-height: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .palette-switch label {
+  .palette-now,
+  .palette-list label {
     transition: none;
   }
 }

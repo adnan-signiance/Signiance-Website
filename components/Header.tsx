@@ -42,10 +42,10 @@ const Chevron = ({ open }: { open: boolean }) => (
   <Icon as={NavArrowDown} size={12} className={`site-chevron${open ? " is-open" : ""}`} />
 );
 
-/** The wordmark. When the page has scrolled it folds down to the mark alone. */
-function Logo({ compact }: { compact: boolean }) {
+/** The mark and the wordmark, shown whole at every scroll position. */
+function Logo() {
   return (
-    <Link href="/" className={`site-logo${compact ? " is-compact" : ""}`} aria-label={brand}>
+    <Link href="/" className="site-logo" aria-label={brand}>
       <span className="site-logo-clip">
         {/* One for each palette; palette-signiance.css shows the right one. The size is the source file's
             own, and the stylesheet sets the rendered size. */}
@@ -300,7 +300,7 @@ export default function Header() {
     >
       <div className="site-bar">
         <div className="site-bar-left">
-          <Logo compact={scrolled} />
+          <Logo />
 
           <nav className="site-links" aria-label="Primary">
             <span

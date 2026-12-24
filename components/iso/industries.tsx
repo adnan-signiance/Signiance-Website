@@ -14,27 +14,34 @@ export function SamplesArt({ className }: Art) {
   const s = new Scene();
   s.box(0, 0, 0, 180, 52, 12);
   [24, 57, 90, 123, 156].forEach((x, i) => {
-    if (i === 3) s.group("iso-lift", (g) => g.cyl(x, 26, 44, 11, 74, HI));
-    else s.cyl(x, 26, 12, 11, 74);
+    if (i === 3) s.part((p) => p.group("iso-lift", (g) => g.cyl(x, 26, 44, 11, 74, HI)));
+    else s.part((g) => g.cyl(x, 26, 12, 11, 74), [0, 0, 20]);
   });
   s.box(0, 44, 34, 180, 8, 18);
-  s.box(24, 84, 0, 132, 96, 6);
-  [100, 116, 148, 164].forEach((y) => s.line([[40, y, 6], [y === 164 ? 104 : 140, y, 6]]));
-  s.face([[40, 126, 6], [140, 126, 6], [140, 138, 6], [40, 138, 6]], "iso-a iso-hi");
+  s.part((g) => {
+    g.box(24, 84, 0, 132, 96, 6);
+    [100, 116, 148, 164].forEach((y) => g.line([[40, y, 6], [y === 164 ? 104 : 140, y, 6]]));
+    g.face([[40, 126, 6], [140, 126, 6], [140, 138, 6], [40, 138, 6]], "iso-a iso-hi");
+  }, [0, 0, 10]);
   return s.svg(className);
 }
 
 /** Financial services: the application, the stamp above it, and the money that waits on the answer. */
 export function LoanArt({ className }: Art) {
   const s = new Scene();
-  for (let i = 0; i < 5; i++) s.box((i % 2) * 5, ((i * 2) % 3) * 3, i * 7, 116, 156, 5);
+  for (let i = 0; i < 4; i++) s.part((g) => g.box((i % 2) * 5, ((i * 2) % 3) * 3, i * 7, 116, 156, 5), [0, 18, 0]);
+  s.box(0, 6, 28, 116, 156, 5);
   const z = 33;
   [24, 40, 56, 72].forEach((y) => s.line([[18, y, z], [y === 72 ? 66 : 100, y, z]]));
   s.face([[58, 96, z], [100, 96, z], [100, 138, z], [58, 138, z]], "iso-a");
   s.line([[79, 117, z], [79, 117, z + 34]], "iso-dash");
-  s.group("iso-press", (g) => g.box(60, 98, z + 34, 38, 38, 14, HI).cyl(79, 117, z + 48, 8, 26).cyl(79, 117, z + 74, 14, 10));
+  // The stamp comes down on the page when it is pointed at.
+  s.part(
+    (p) => p.group("iso-press", (g) => g.box(60, 98, z + 34, 38, 38, 14, HI).cyl(79, 117, z + 48, 8, 26).cyl(79, 117, z + 74, 14, 10)),
+    [0, 0, -26]
+  );
   [[158, 34, 9], [158, 84, 6], [158, 134, 3]].forEach(([x, y, n]) => {
-    for (let k = 0; k < n; k++) s.cyl(x, y, k * 10, 20, 8);
+    for (let k = 0; k < n; k++) s.part((g) => g.cyl(x, y, k * 10, 20, 8), [14, 0, 0]);
   });
   return s.svg(className);
 }
@@ -47,13 +54,11 @@ export function ScalesArt({ className }: Art) {
     g.cyl(x, 0, z, 36, 7);
   };
   pan(s, -96, 84);
-  for (let i = 0; i < 4; i++) s.box(-114, -20, 91 + i * 6, 36, 42, 4);
+  for (let i = 0; i < 4; i++) s.part((g) => g.box(-114, -20, 91 + i * 6, 36, 42, 4), [0, 12, 0]);
   s.cyl(0, 0, 0, 46, 12).cyl(0, 0, 12, 28, 10).box(-6, -6, 22, 12, 12, 150);
   s.box(-104, -6, 172, 208, 12, 9).cyl(0, 0, 181, 9, 12);
-  s.group("iso-lift", (g) => {
-    pan(g, 96, 62);
-    g.box(80, -16, 69, 32, 32, 26, HI);
-  });
+  pan(s, 96, 62);
+  s.part((p) => p.group("iso-lift", (g) => g.box(80, -16, 69, 32, 32, 26, HI)));
   return s.svg(className);
 }
 
@@ -64,17 +69,19 @@ export function RouteArt({ className }: Art) {
   [44, 88, 132, 176].forEach((y) => s.line([[0, y, 0], [260, y, 0]], "iso-thin"));
   [52, 104, 156, 208].forEach((x) => s.line([[x, 0, 0], [x, 220, 0]], "iso-thin"));
   s.line([[26, 110, 0], [104, 110, 0], [104, 44, 0], [208, 44, 0]], "iso-dash");
-  s.box(196, 32, 0, 24, 24, 20);
-  s.box(64, 8, 0, 28, 28, 34).box(24, 168, 0, 30, 28, 24);
+  s.part((g) => g.box(196, 32, 0, 24, 24, 20)).part((g) => g.box(64, 8, 0, 28, 28, 34)).part((g) => g.box(24, 168, 0, 30, 28, 24));
   s.line([[104, 110, 0], [182, 110, 0], [182, 154, 0], [228, 154, 0]]);
-  s.box(40, 92, 9, 66, 36, 42).box(106, 92, 9, 22, 36, 28);
-  s.face([[128, 97, 22], [128, 123, 22], [128, 123, 34], [128, 97, 34]], "iso-a");
-  [58, 112].forEach((x) => {
-    wheel(s, x, 129, 9, 9, "iso-c");
-    wheel(s, x, 129, 9, 3.5, "iso-a");
-  });
+  // The van sets off along its road.
+  s.part((g) => {
+    g.box(40, 92, 9, 66, 36, 42).box(106, 92, 9, 22, 36, 28);
+    g.face([[128, 97, 22], [128, 123, 22], [128, 123, 34], [128, 97, 34]], "iso-a");
+    [58, 112].forEach((x) => {
+      wheel(g, x, 129, 9, 9, "iso-c");
+      wheel(g, x, 129, 9, 3.5, "iso-a");
+    });
+  }, [26, 0, 0]);
   s.cyl(228, 154, 0, 16, 4);
-  s.group("iso-lift", (g) => g.box(225, 151, 4, 6, 6, 36).cyl(228, 154, 40, 17, 24, HI));
+  s.part((p) => p.group("iso-lift", (g) => g.box(225, 151, 4, 6, 6, 36).cyl(228, 154, 40, 17, 24, HI)));
   return s.svg(className);
 }
 
@@ -82,7 +89,7 @@ export function RouteArt({ className }: Art) {
 export function ShopArt({ className }: Art) {
   const s = new Scene();
   s.box(-14, -14, -8, 214, 190, 8);
-  s.box(0, 0, 0, 170, 100, 118).box(8, 8, 118, 154, 84, 12);
+  s.box(0, 0, 0, 170, 100, 118).part((g) => g.box(8, 8, 118, 154, 84, 12), [0, 0, 16]);
   s.face([[14, 100, 0], [52, 100, 0], [52, 100, 72], [14, 100, 72]], "iso-c");
   s.face([[66, 100, 20], [156, 100, 20], [156, 100, 72], [66, 100, 72]], "iso-a");
   s.line([[111, 100, 20], [111, 100, 72]]).line([[44, 100, 34], [44, 100, 44]]);
@@ -90,10 +97,12 @@ export function ShopArt({ className }: Art) {
   for (let k = 0; k < 8; k++) {
     const x = k * 21.25;
     const cls = k % 2 ? "" : " iso-hi";
-    s.face([[x, 100, 104], [x + 21.25, 100, 104], [x + 21.25, 136, 82], [x, 136, 82]], `iso-a${cls}`);
-    s.face([[x, 136, 82], [x + 21.25, 136, 82], [x + 21.25, 136, 72], [x, 136, 72]], `iso-b${cls}`);
+    s.face([[x, 100, 104], [x + 21.25, 100, 104], [x + 21.25, 136, 82], [x, 136, 82]], `iso-a${cls}`, 0);
+    s.face([[x, 136, 82], [x + 21.25, 136, 82], [x + 21.25, 136, 72], [x, 136, 72]], `iso-b${cls}`, 0);
   }
-  s.group("iso-lift", (g) => g.box(116, 130, 0, 34, 30, 26, HI).line([[133, 130, 26], [133, 160, 26], [133, 160, 0]]));
+  s.part((p) =>
+    p.group("iso-lift", (g) => g.box(116, 130, 0, 34, 30, 26, HI).line([[133, 130, 26], [133, 160, 26], [133, 160, 0]]))
+  );
   return s.svg(className);
 }
 
@@ -113,14 +122,16 @@ const cog = (s: Scene, x: number, y: number, z: number, r: number, teeth: number
 export function CogsArt({ className }: Art) {
   const s = new Scene();
   [0, 62, 124].forEach((x) => {
-    s.box(x, -76, 0, 54, 50, 132);
-    [24, 48, 72, 96].forEach((z) => s.line([[x + 9, -26, z], [x + 45, -26, z]]));
+    s.part((g) => {
+      g.box(x, -76, 0, 54, 50, 132);
+      [24, 48, 72, 96].forEach((z) => g.line([[x + 9, -26, z], [x + 45, -26, z]]));
+    });
   });
   s.box(-14, 0, 0, 220, 180, 12);
   [30, 60, 90, 120, 150].forEach((y) => s.line([[-14, y, 12], [206, y, 12]], "iso-thin"));
   [30, 74, 118, 162].forEach((x) => s.line([[x, 0, 12], [x, 180, 12]], "iso-thin"));
-  cog(s, 54, 62, 12, 50, 10, 22, 0);
-  s.group("iso-lift", (g) => cog(g, 134, 116, 12, 50, 10, 22, 0.42, true));
+  s.part((g) => cog(g, 54, 62, 12, 50, 10, 22, 0));
+  s.part((p) => p.group("iso-lift", (g) => cog(g, 134, 116, 12, 50, 10, 22, 0.42, true)));
   return s.svg(className);
 }
 
@@ -128,19 +139,27 @@ export function CogsArt({ className }: Art) {
 export function ScreensArt({ className }: Art) {
   const s = new Scene();
   s.box(-10, -10, -10, 210, 176, 10);
-  const screen = (x: number, y: number, h: number) => {
+  const screen = (s: Scene, x: number, y: number, h: number) => {
     s.box(x, y, 0, 150, 8, h);
     const f = y + 8;
     s.line([[x, f, h - 16], [x + 150, f, h - 16]]);
     [8, 16, 24].forEach((d) => s.line([[x + d, f, h - 9], [x + d + 3, f, h - 9]]));
     return f;
   };
-  const a = screen(36, 6, 150);
-  s.line([[52, a, 118], [150, a, 118]]);
-  screen(20, 62, 120);
-  const f = screen(4, 118, 96);
+  s.part((g) => {
+    const a = screen(g, 36, 6, 150);
+    g.line([[52, a, 118], [150, a, 118]]);
+  });
+  s.part((g) => screen(g, 20, 62, 120));
+  const f = screen(s, 4, 118, 96);
   [62, 50].forEach((z) => s.line([[18, f, z], [z === 50 ? 66 : 88, f, z]]));
-  s.group("iso-lift", (g) => g.box(62, f, 14, 78, 12, 26, HI).line([[72, f + 12, 31], [128, f + 12, 31]]).line([[72, f + 12, 22], [108, f + 12, 22]]));
+  s.part(
+    (p) =>
+      p.group("iso-lift", (g) =>
+        g.box(62, f, 14, 78, 12, 26, HI).line([[72, f + 12, 31], [128, f + 12, 31]]).line([[72, f + 12, 22], [108, f + 12, 22]])
+      ),
+    [0, 18, 0]
+  );
   return s.svg(className);
 }
 
@@ -151,10 +170,11 @@ export function PostboxArt({ className }: Art) {
   s.box(46, 22, 0, 18, 18, 84);
   s.box(0, 0, 84, 110, 62, 62).box(-5, -5, 146, 120, 72, 9);
   s.face([[110, 10, 96], [110, 52, 96], [110, 52, 136], [110, 10, 136]], "iso-a").line([[110, 18, 122], [110, 44, 122]]);
-  s.group("iso-press", (g) => g.box(22, 62, 104, 7, 4, 56).box(22, 62, 142, 34, 4, 20, HI));
-  s.group("iso-lift", (g) => {
+  s.part((p) => p.group("iso-press", (g) => g.box(22, 62, 104, 7, 4, 56).box(22, 62, 142, 34, 4, 20, HI)));
+  // The letter goes to the slot.
+  s.part((p) => p.group("iso-lift", (g) => {
     g.box(140, 6, 104, 62, 48, 5);
     g.line([[140, 6, 109], [171, 32, 109], [202, 6, 109]]);
-  });
+  }), [-20, 0, 0]);
   return s.svg(className);
 }
