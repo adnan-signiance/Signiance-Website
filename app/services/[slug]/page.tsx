@@ -26,8 +26,8 @@ export async function generateMetadata({
     title: service.title,
     description: service.long,
     // Canonical and page-level OpenGraph: without these every service page
-    // shared the site-wide social card, so five different practices produced
-    // five identical link previews.
+    // shared the site-wide social card, so different practices produced
+    // identical link previews.
     alternates: { canonical: url },
     openGraph: {
       title: `${service.title} · Signiance`,

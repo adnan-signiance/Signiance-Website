@@ -127,6 +127,38 @@ export function CloudArt({ className }: Art) {
   return s.svg(className);
 }
 
+/** Security: an open safe with the model inside it, and the note that tried to trick it, stopped at the door. */
+export function SafeArt({ className }: Art) {
+  const s = new Scene();
+  const ring = (r: number): P3[] => Array.from({ length: 24 }, (_, i) => [10, 152 + r * Math.cos((i * Math.PI) / 12), 76 + r * Math.sin((i * Math.PI) / 12)]);
+  s.box(-14, -14, -10, 158, 240, 10);
+  s.box(0, 0, 0, 130, 100, 152);
+  // The keypad on its side.
+  s.face([[130, 34, 84], [130, 66, 84], [130, 66, 122], [130, 34, 122]], "iso-b");
+  [94, 103, 112].forEach((z) => s.line([[130, 42, z], [130, 60, z]], "iso-dots"));
+  // The room inside: its wall, back and floor, cut off where the frame hides them.
+  s.face([[14, 100, 14], [14, 60, 14], [14, 60, 96], [14, 100, 136]], "iso-c", 0);
+  s.face([[14, 60, 14], [76, 60, 14], [116, 100, 14], [116, 100, 136], [76, 60, 96], [14, 60, 96]], "iso-b", 0);
+  s.face([[14, 100, 136], [14, 60, 96], [76, 60, 96], [116, 100, 136]], "iso-b", 0);
+  s.face([[14, 60, 14], [76, 60, 14], [116, 100, 14], [14, 100, 14]], "iso-a", 0);
+  s.part((g) => {
+    g.box(30, 62, 14, 46, 38, 10);
+    g.group("iso-blink", (b) => b.box(36, 65, 24, 34, 32, 34, HI));
+  }, [0, 16, 0]);
+  // The door, swung open: three bolts on its edge and the wheel on its inside.
+  s.part((g) => {
+    g.box(0, 102, 8, 10, 100, 136);
+    g.face([[10, 112, 20], [10, 192, 20], [10, 192, 132], [10, 112, 132]], "iso-c");
+    g.face(ring(27), "iso-b").face(ring(9), "iso-a");
+    [0, 1, 2].forEach((i) => {
+      const [c, d] = [Math.cos((i * 2 * Math.PI) / 3 + Math.PI / 2), Math.sin((i * 2 * Math.PI) / 3 + Math.PI / 2)];
+      g.line([[10, 152 + 9 * c, 76 + 9 * d], [10, 152 + 27 * c, 76 + 27 * d]]);
+    });
+  }, [-12, 0, 0]);
+  s.part((g) => g.box(70, 140, 0, 56, 70, 5, GHOST).line([[82, 156, 5], [112, 156, 5]], "iso-dash").line([[82, 172, 5], [112, 172, 5]], "iso-dash").line([[82, 188, 5], [100, 188, 5]], "iso-dash"), [0, 14, 0]);
+  return s.svg(className);
+}
+
 /** On call: a desk that is watched, and the lamp that lights when something breaks. */
 export function OnCallArt({ className }: Art) {
   const s = new Scene();
@@ -151,12 +183,14 @@ export const SERVICE_ART: Partial<Record<string, (p: Art) => React.ReactElement>
   "ai-poc-mvp-development": TestArt,
   "copilots-conversational-ai": AssistantArt,
   "cloud-architecture-devops": CloudArt,
+  "ai-security": SafeArt,
 };
 
 /** The ground each practice's drawing stands on, the same wherever it appears: soft Pine unless named here. */
 export const SERVICE_GROUND: Record<string, "dark" | "volt"> = {
   "gen-ai-rag-solutions": "dark",
   "copilots-conversational-ai": "volt",
+  "ai-security": "dark",
 };
 /** A practice's drawing on its ground, filling the box it is given. */
 export function ServicePlate({ slug, className = "", dark = false }: { slug: string; className?: string; dark?: boolean }) {

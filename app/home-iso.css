@@ -66,10 +66,6 @@
 .hv-hero-line {
   pointer-events: none;
 }
-/* The caret sits on the middle of its words. */
-.hv-hero-arr {
-  display: inline-flex;
-}
 /* On a computer the whole hero fits one screen: the words keep their size, the scene takes the height that
    is left. */
 @media (min-width: 1024px) {
@@ -112,32 +108,77 @@
 
 /* ------------------------------------------------------------------ what we build: a picture, then plain words */
 .hv .hv-cell {
+  position: relative;
   height: auto;
-  min-height: 360px;
+  min-height: 276px;
 }
 .hv-cell-art {
-  height: 210px;
+  flex: none;
+  height: 176px;
   padding: var(--hv-s-5) var(--hv-pad) 0;
   display: flex;
 }
-/* The service's name is the heading; what it does for you is the line under it. */
-.hv-cell-text .hv-cell-plain {
-  margin-top: var(--hv-s-2);
-  font-weight: 500;
+.hv .hv-cell-text p {
+  margin-top: var(--hv-s-1);
 }
-.hv-cell-text .hv-cell-plain + p {
-  margin-top: var(--hv-s-2);
+/* The whole tile opens the page, so the keyboard ring goes round the tile and not the words. */
+.hv-cell-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--hv-r);
 }
-.hv-cell--1 {
+.hv .hv-cell-link:focus-visible {
+  outline: none;
+}
+.hv-cell-link:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hv-cell:hover .hv-cell-link {
+    text-decoration-color: currentColor;
+  }
+}
+.hv-cell--pale {
+  background: var(--blue-100);
+}
+.hv-cell--brand {
   background: var(--accent);
   color: var(--color-white);
 }
-.hv-cell--3 {
+.hv-cell--volt {
   background: var(--ds-accent);
+  color: var(--ds-on-accent);
 }
-.hv-cell--5 {
+.hv-cell--ink {
   background: var(--ink);
   color: var(--color-white);
+}
+.hv-cell--mid {
+  background: var(--mid);
+  color: var(--color-white);
+}
+/* The bento: six tiles in two rows, a wide one at each end with its picture beside the words. On a tablet the
+   same order gives a wide one, two pairs, and a wide one. */
+@media (min-width: 640px) {
+  .hv .hv-cell--wide {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  .hv-cell--wide .hv-cell-art {
+    order: 1;
+    align-self: center;
+    height: 236px;
+    padding: 0 var(--hv-pad) 0 0;
+  }
+}
+@media (min-width: 1024px) {
+  .hv .hv-cells {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* ------------------------------------------------------------------ how: the stages open like a bar, without squashing the art */

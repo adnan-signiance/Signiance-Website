@@ -9,8 +9,8 @@ import {
 } from "@/lib/data";
 
 describe("services data", () => {
-  it("has five practices, matching the 'five practices' copy claim", () => {
-    expect(services).toHaveLength(5);
+  it("has six practices, matching the 'six practices' copy claim", () => {
+    expect(services).toHaveLength(6);
   });
 
   it("has unique ids and slugs", () => {

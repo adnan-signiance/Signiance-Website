@@ -142,7 +142,7 @@
 .hero-sheet p {
   margin: 8px 0 0;
   font-size: var(--fs-base);
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--ff-text-lead, 1));
   color: var(--color-ink-soft);
 }
 
@@ -241,7 +241,7 @@
 .svc-best p {
   margin: 6px 0 0;
   font-size: var(--fs-base);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--ff-text-lead, 1));
   color: var(--color-ink-soft);
 }
 

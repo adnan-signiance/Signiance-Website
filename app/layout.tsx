@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 import "./a11y.css";
 import "./metrics-band.css";
@@ -16,41 +16,18 @@ import "./contact-form.css";
 import "./iso.css";
 import "./palette-signiance.css";
 import "./palettes.css";
+import "./fonts.css";
+import "./switcher.css";
 import PageTransition from "@/components/PageTransition";
 import MotionProvider from "@/components/MotionProvider";
 import CookieConsent from "@/components/CookieConsent";
 import Analytics from "@/components/Analytics";
 import IsoPointer from "@/components/IsoPointer";
 import PaletteSwitch from "@/components/PaletteSwitch";
+import FontSwitch from "@/components/FontSwitch";
 import { paletteScript } from "@/lib/palette";
+import { fontsScript } from "@/lib/fonts";
 import { siteDescription } from "@/lib/data";
-
-/**
- * Fonts are self-hosted through next/font rather than fetched from
- * fonts.googleapis.com. The previous <link> was a render-blocking request to a
- * third-party origin on every page; this inlines the @font-face declarations,
- * removes the extra DNS + TLS round trip, and preloads the files from our own
- * domain. It also means no font request leaves the visitor's browser to Google.
- *
- * Each exposes a CSS variable, which is what components reference — the actual
- * family name next/font generates is hashed and not stable.
- */
-// The variable file, not four static weights: it carries 200-800 (titles are set in 300) and the
-// optical-size axis. Optical sizing is on inside the page frame (scale.css), where large type gets
-// the display cut with its own letter spacing, and off outside it (globals.css).
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 // Home page title and description, kept in lib/data.ts (the description is shared with the
 // site's structured data).
@@ -94,9 +71,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${geist.variable}`} suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
+        <script dangerouslySetInnerHTML={{ __html: paletteScript + ";" + fontsScript }} />
         {/* Scroll reveals render hidden on the server and are shown by script. With
             JavaScript off nothing would ever show them, so this undoes the hidden
             state for everything marked data-reveal. */}
@@ -117,6 +94,7 @@ export default function RootLayout({
           {children}
           <IsoPointer />
           <PaletteSwitch />
+          <FontSwitch />
           <CookieConsent />
           <Analytics />
         </MotionProvider>

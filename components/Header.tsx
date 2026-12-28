@@ -16,6 +16,8 @@ const RESOURCES = [
   { label: "Case Studies", href: "/case-studies", blurb: "AI in production, with the numbers" },
   { label: "AI readiness check", href: "/readiness", blurb: "Score one workflow in five minutes" },
   { label: "Blogs", href: "/blog", blurb: "Notes from shipping AI for real users" },
+  { label: "AWS Quick", href: "/aws-quick", blurb: "The AI assistant for work, set up for you" },
+  { label: "Free Kiro credits", href: "/aws-kiro-credits-program", blurb: "Three months of AWS Kiro for startups" },
   { label: "Careers", href: "/careers", blurb: "Build production AI with us" },
 ];
 
@@ -26,6 +28,7 @@ const SERVICE_BLURB: Record<string, string> = {
   s4: "A working version on your real data in weeks",
   s5: "Assistants inside the tools your team already uses",
   s1: "The cloud and pipelines that keep AI running",
+  s6: "We try to break your AI, then close the gaps",
 };
 
 /** The result each practice is shown with: its first case study that has a headline figure. */
@@ -63,6 +66,8 @@ export default function Header() {
     pathname.startsWith("/case-studies") ||
     pathname.startsWith("/blog") ||
     pathname.startsWith("/readiness") ||
+    pathname.startsWith("/aws-quick") ||
+    pathname.startsWith("/aws-kiro-credits-program") ||
     pathname.startsWith("/careers");
   const isIndustriesPage = pathname.startsWith("/industries");
   const isHowWeWorkPage = pathname.startsWith("/how-we-work");
@@ -392,7 +397,7 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Services: the five practices as large type, and beside them what the one you are on is
+      {/* Services: the practices as large type, and beside them what the one you are on is
           for and a real result from it. */}
       <div
         id="nav-panel-services"
@@ -425,6 +430,14 @@ export default function Header() {
             </ul>
             <div className="site-mega-card" key={current.id}>
               <p className="site-mega-desc">{current.long}</p>
+              {/* A practice with no published result yet shows what you get from it instead. */}
+              {!result && (
+                <ul className="site-mega-gets">
+                  {current.deliverables.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              )}
               {result && (
                 <Link href={result.href} className="site-mega-result">
                   <span className="site-mega-figure">{result.value}</span>

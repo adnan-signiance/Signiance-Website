@@ -1,6 +1,6 @@
 import type { BlogPost } from "./content/posts";
 import { socialImage } from "./content/images";
-import { brand, contactEmail, services, faqs, siteDescription, socialLinks, type Service, type CaseStudyEntry } from "./data";
+import { brand, contactEmail, services, faqs, siteDescription, socialLinks, type Service, type CaseStudyEntry, type FAQ } from "./data";
 
 /**
  * JSON-LD builders.
@@ -121,10 +121,11 @@ export function blogPostingSchema(post: BlogPost) {
   };
 }
 
-export function faqSchema() {
+/** A page's questions and answers; the home page's unless it brings its own. */
+export function faqSchema(list: FAQ[] = faqs) {
   return {
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
+    mainEntity: list.map((f) => ({
       "@type": "Question",
       name: f.question,
       acceptedAnswer: { "@type": "Answer", text: f.answer },

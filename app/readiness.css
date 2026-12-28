@@ -19,7 +19,7 @@
   justify-content: space-between;
   gap: 12px;
   font-size: var(--t-small);
-  line-height: 1.3;
+  line-height: calc(1.3 * var(--ff-text-lead, 1));
 }
 
 .rq-step {
@@ -93,7 +93,7 @@
   font-family: var(--font-sans);
   font-size: var(--t-body);
   font-weight: 400;
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
   text-align: left;
   cursor: pointer;
   transition:
@@ -128,7 +128,7 @@
 .rq-note {
   margin: 0;
   font-size: var(--t-caption);
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
   color: var(--color-muted);
   text-align: right;
 }
@@ -175,10 +175,10 @@
 }
 
 .rq-score-num {
-  font-size: clamp(48px, 5vw, 64px);
+  font-size: calc(clamp(48px, 5vw, 64px) * var(--ff-title, 1));
   font-weight: var(--w-display);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
+  line-height: calc(0.9 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.03em * var(--ff-track, 1));
   font-variant-numeric: tabular-nums;
 }
 
@@ -192,7 +192,7 @@
   font-family: var(--font-display);
   font-weight: var(--w-title);
   font-size: var(--t-h3);
-  line-height: 1.15;
+  line-height: calc(1.15 * var(--ff-lead, 1));
   letter-spacing: var(--tracking-snug);
   color: var(--color-ink);
 }
@@ -200,7 +200,7 @@
 .rq-band-text {
   margin: 0;
   font-size: var(--t-small);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--color-text);
 }
 
@@ -236,7 +236,7 @@
   color: var(--color-accent-deep);
   font-size: var(--t-caption);
   font-weight: 600;
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
 }
 
 .rq-bar {
@@ -292,7 +292,7 @@
 .rq-fixes p {
   margin: 4px 0 0;
   font-size: var(--t-small);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--color-text);
 }
 
@@ -306,7 +306,7 @@
   margin: 0;
   max-width: 56ch;
   font-size: var(--t-small);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--color-text);
 }
 
@@ -325,7 +325,7 @@
 .rq-foot-note {
   margin: 0;
   font-size: var(--t-caption);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--color-muted);
 }
 
@@ -532,7 +532,7 @@
 
 .rc-proof-stat {
   font-size: var(--t-small);
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
   color: var(--color-text);
 }
 
@@ -601,7 +601,7 @@
      to three lines at the larger size, so it steps down to the lead size and stays within two or three. */
   .rq-question {
     font-size: var(--t-lead);
-    line-height: 1.3;
+    line-height: calc(1.3 * var(--ff-text-lead, 1));
   }
 
   .rq-score-row {

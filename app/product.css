@@ -1,0 +1,67 @@
+/* What the pages about one AWS product share (Kiro credits, AWS Quick). Tiles, grounds and heads come from
+   board.css, and the interface pieces (.hv-ui) from home-v2.css. Each page then loads its own file. */
+
+/* ------------------------------------------------------------------ the first screen: a larger drawing, and the small print */
+.hv .pr-hero .bd-field > .bd-art {
+  height: min(420px, 100%);
+  padding: var(--hv-s-6);
+}
+.pr-terms {
+  flex-basis: 100%;
+  font-size: var(--hv-small);
+}
+
+/* ------------------------------------------------------------------ a piece of the tool inside a tile */
+.pr-wide .bd-tile-text {
+  flex: 1;
+  grid-template-rows: auto auto 1fr;
+}
+.hv .pr-ui p {
+  max-width: none;
+}
+.hv .pr-ui {
+  align-self: end;
+  margin-top: var(--hv-s-5);
+  padding: var(--hv-s-5);
+  border-radius: var(--hv-r);
+}
+.hv .bd-t--soft .pr-ui {
+  background: var(--paper);
+}
+.pr-list {
+  gap: var(--hv-s-2);
+}
+
+/* ------------------------------------------------------------------ the partner badge and its line */
+.pr-partner {
+  display: flex;
+  align-items: center;
+  gap: var(--hv-s-4);
+}
+.pr-partner img {
+  flex: none;
+  padding: var(--hv-s-2);
+  border-radius: var(--hv-r);
+  background: var(--paper);
+}
+
+/* ------------------------------------------------------------------ questions, and the legal line */
+.hv .pr-qa {
+  justify-content: flex-start;
+}
+.hv .pr-qa p {
+  max-width: 62ch;
+}
+.hv-sec.pr-legal {
+  padding-block: var(--hv-s-6);
+}
+.pr-legal p {
+  max-width: 110ch;
+  padding: 0 var(--hv-pad);
+  font-size: var(--hv-small);
+}
+@media (max-width: 1023px) {
+  .hv .bd-row > .pr-wide {
+    grid-column: 1 / -1;
+  }
+}

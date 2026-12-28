@@ -50,7 +50,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-h3);
-  line-height: 1.12;
+  line-height: calc(1.12 * var(--ff-lead, 1));
   letter-spacing: var(--tracking-snug);
   text-wrap: balance;
   transition: color 0.3s ease;
@@ -65,7 +65,7 @@
   margin-top: 10px;
   max-width: 52ch;
   font-size: var(--fs-base);
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--ff-text-lead, 1));
   color: var(--color-text);
 }
 
@@ -79,7 +79,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--fs-figure-sm);
-  line-height: 1;
+  line-height: calc(1 * var(--ff-lead, 1));
   letter-spacing: var(--tracking-snug);
   font-variant-numeric: tabular-nums;
   color: var(--color-ink);
@@ -96,7 +96,7 @@
   max-width: 16ch;
   margin: 6px 0 0 auto;
   font-size: var(--fs-sm);
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
   color: var(--color-text);
 }
 
@@ -136,7 +136,7 @@
 .case-index-caption {
   margin-top: 12px;
   font-size: var(--fs-sm);
-  line-height: 1.45;
+  line-height: calc(1.45 * var(--ff-text-lead, 1));
   color: var(--color-text);
 }
 

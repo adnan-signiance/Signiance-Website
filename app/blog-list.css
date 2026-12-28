@@ -172,7 +172,7 @@
   display: -webkit-box;
   max-width: 68ch;
   overflow: hidden;
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--ff-text-lead, 1));
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }

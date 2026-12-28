@@ -1,0 +1,272 @@
+/* The Kiro credits page (app/aws-kiro-credits-program). What it shares with the
+   other product pages is in product.css; this holds only what the page adds. */
+
+/* ------------------------------------------------------------------ one feature, in four stages */
+.kr {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--hv-g);
+}
+.kr-stages {
+  display: grid;
+  gap: var(--hv-g);
+}
+.kr-stages li {
+  display: grid;
+}
+.kr-stage {
+  display: grid;
+  align-content: center;
+  gap: var(--hv-s-1);
+  min-height: 96px;
+  padding: var(--hv-s-4) var(--hv-pad);
+  border: 0;
+  border-radius: var(--hv-r);
+  background: var(--tile);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 240ms ease, color 240ms ease, transform 140ms var(--ease-out);
+}
+.kr-stage:active {
+  transform: scale(0.985);
+}
+.kr-stage-t {
+  font-family: var(--f-d);
+  font-size: var(--hv-title);
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.15 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.015em * var(--ff-track, 1));
+}
+.kr-stage[aria-pressed="true"] {
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .kr-stage[aria-pressed="false"]:hover {
+    background: var(--tile-2);
+  }
+}
+.kr-field {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: var(--hv-s-10);
+  border-radius: var(--hv-r);
+}
+.hv .kr-screen {
+  width: 100%;
+  max-width: 520px;
+  padding: var(--hv-s-5);
+  gap: var(--hv-s-5);
+  border-radius: var(--hv-r);
+  font-size: var(--hv-body);
+}
+.kr-goal {
+  display: grid;
+  gap: 2px;
+}
+.kr-goal .hv-ui-title {
+  font-size: var(--hv-lead);
+}
+/* The four views share one place, so the panel never changes size. */
+.kr-views {
+  display: grid;
+}
+.kr-view {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--hv-s-4);
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 0s 140ms;
+}
+.kr-view[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 320ms var(--ease-out) 120ms, transform 420ms var(--ease-out) 120ms, visibility 0s 120ms;
+}
+.kr-say {
+  padding: var(--hv-s-4);
+  border-radius: 4px;
+  background: var(--tile);
+}
+.kr-end {
+  justify-self: end;
+}
+.kr-ready {
+  font-family: var(--f-d);
+  font-size: var(--hv-title);
+  font-weight: var(--ff-w-title, 500);
+}
+.kr-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--tile-2);
+}
+.kr-bar span {
+  display: block;
+  width: 77.8%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease-out) 300ms;
+}
+.kr-view[data-on] .kr-bar span {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-view,
+  .kr-view[data-on],
+  .kr-bar span {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ our part */
+.kc-help > .bd-tile {
+  justify-content: flex-start;
+  padding-bottom: var(--hv-s-8);
+}
+
+/* ------------------------------------------------------------------ the claim */
+.hv-sec.kc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--hv-g);
+  scroll-margin-top: 64px;
+}
+.kc-words {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--hv-g);
+}
+.kc-top {
+  display: grid;
+  gap: var(--hv-lead-gap);
+  max-width: 44ch;
+  padding: 0 var(--hv-pad) var(--hv-s-6);
+}
+.kc-who,
+.kc-next {
+  scroll-margin-top: 80px;
+}
+.kc-next ol {
+  display: grid;
+  gap: var(--hv-s-5);
+}
+.kc-next li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.kc-next strong {
+  font-weight: 600;
+}
+/* It fills the height the open form adds beside these words. */
+.kc-next > .bd-art {
+  height: 220px;
+}
+.kc-form {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: var(--hv-s-8) var(--hv-pad);
+  border-radius: var(--hv-r);
+}
+/* The other company's form is a white card on its own grey page. The card fills the frame up to 480px wide, so
+   the frame stops there and the strips of grey round it (17px above and below, a hairline at each side) are
+   left outside this window. A message about a missed field makes the card taller; the frame then scrolls. */
+.kc-frame {
+  width: 100%;
+  max-width: 478px;
+  height: 976px;
+  overflow: hidden;
+  border-radius: var(--hv-r);
+  background: var(--paper);
+}
+.kc-frame iframe {
+  display: block;
+  width: calc(100% + 2px);
+  height: 1010px;
+  margin: -17px -1px 0;
+  border: 0;
+}
+.kc-ask {
+  display: grid;
+  justify-items: center;
+  gap: var(--hv-s-5);
+  max-width: 40ch;
+  text-align: center;
+}
+.kc-ask .bd-art {
+  width: 100%;
+  height: 240px;
+  margin-bottom: var(--hv-s-4);
+}
+
+/* ------------------------------------------------------------------ smaller screens */
+@media (max-width: 1023px) {
+  .kr,
+  .hv-sec.kc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kr-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The form comes straight after its heading; who qualifies and what follows come under it. */
+  .kc-words {
+    display: contents;
+  }
+  .kc-form {
+    order: 1;
+  }
+  .kc-next > .bd-art {
+    display: none;
+  }
+  .kc-who,
+  .kc-next {
+    order: 2;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .kc-who .bd-checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hv-s-3) var(--hv-s-6);
+  }
+  .kc-next ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Its second line wraps here, so the card is a line taller. */
+@media (max-width: 490px) {
+  .kc-frame {
+    height: 997px;
+  }
+  .kc-frame iframe {
+    height: 1031px;
+  }
+}
+@media (max-width: 639px) {
+  .kr-stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kr-stage {
+    min-height: 0;
+  }
+  .kr-field {
+    padding: var(--hv-s-4);
+  }
+  .hv .kr-screen {
+    padding: var(--hv-s-4);
+  }
+  .kc-form {
+    padding: var(--hv-s-4) var(--hv-s-2);
+  }
+}

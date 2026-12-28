@@ -1,14 +1,7 @@
 import Section from "./Section";
 import { READINESS_HREF, subhead } from "@/lib/data";
-import Icon from "../Icon";
+import CtaArrow from "../CtaArrow";
 import { LineArt } from "../iso/art";
-import { NavArrowRight } from "iconoir-react";
-
-const arrow = (
-  <span className="hv-hero-arr" aria-hidden="true">
-    <Icon as={NavArrowRight} size={18} />
-  </span>
-);
 
 /**
  * The first screen: the headline, one sentence and the two actions, centred on the page's ground,
@@ -30,11 +23,11 @@ export default function HomeHero() {
           {subhead}
         </p>
         <div className="hv-hero-actions hv-load" style={{ "--d": "480ms" } as React.CSSProperties}>
-          <a href="#contact" className="hv-hero-btn">
-            Book a scoping call {arrow}
+          <a href="#contact" className="btn-hero-primary hv-press">
+            <CtaArrow>Book a scoping call</CtaArrow>
           </a>
-          <a href={READINESS_HREF} className="hv-hero-link">
-            Check your AI production readiness {arrow}
+          <a href={READINESS_HREF} className="btn-hero-outline btn-hero-soft hv-press">
+            <CtaArrow>Check your AI production readiness</CtaArrow>
           </a>
         </div>
       </div>

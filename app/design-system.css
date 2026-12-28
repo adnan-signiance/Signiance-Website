@@ -113,11 +113,6 @@
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
   outline-color: var(--ds-brand);
 }
-.hv-hero-btn:focus-visible {
-  outline: 2px solid var(--ds-brand);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 6px var(--ds-accent);
-}
 
 /* Buttons ------------------------------------------------------------------
    One button, two sizes, one corner. Everything that acts like a button takes
@@ -128,13 +123,13 @@
    system's small radius. */
 :root {
   --btn-pad: 20px;
-  --btn-fs: 15px;
+  --btn-fs: calc(15px * var(--ff-text, 1));
   --btn-pad-sm: 14px;
-  --btn-fs-sm: 14px;
+  --btn-fs-sm: calc(14px * var(--ff-text, 1));
   --btn-r: var(--ds-radius-full);
 }
 
-html body :is(.btn-primary, .btn-hero-primary, .btn-hero-outline, .hv-btn, .hv-hero-btn) {
+html body :is(.btn-primary, .btn-hero-primary, .btn-hero-outline, .hv-btn) {
   min-height: var(--btn-h, 44px);
   padding: 0 var(--btn-pad);
   justify-content: center;
@@ -245,7 +240,7 @@ html body .site-header .site-link {
   min-height: 34px;
   padding: 0 12px;
   border-radius: var(--ds-radius-md);
-  font-size: 14px;
+  font-size: calc(14px * var(--ff-text, 1));
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
@@ -359,18 +354,18 @@ html body .site-header .site-mega-item:focus-visible {
 html body .site-header .site-mega-name {
   grid-area: name;
   font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: calc(16px * var(--ff-title, 1));
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.2 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.015em * var(--ff-track, 1));
 }
 html body .site-header .site-mega-item[data-active="true"] .site-mega-name {
   color: var(--ds-brand);
 }
 html body .site-header .site-mega-blurb {
   grid-area: blurb;
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: calc(13px * var(--ff-text, 1));
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
   color: var(--ds-ink-muted);
 }
 html body .site-header .site-mega-item .site-panel-arrow {
@@ -397,8 +392,8 @@ html body .site-header .site-mega-card {
 html body .site-header .site-mega-desc {
   max-width: 44ch;
   margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: calc(15px * var(--ff-text, 1));
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--ds-on-brand);
 }
 html body .site-header .site-mega-result {
@@ -408,14 +403,14 @@ html body .site-header .site-mega-result {
 }
 html body .site-header .site-mega-figure {
   font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: calc(40px * var(--ff-title, 1));
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(1 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.03em * var(--ff-track, 1));
   color: var(--ds-accent);
 }
 html body .site-header .site-mega-figure-label {
-  font-size: 14px;
+  font-size: calc(14px * var(--ff-text, 1));
   color: color-mix(in srgb, var(--ds-on-brand) 78%, var(--ds-brand));
 }
 html body .site-header .site-mega-case {
@@ -423,7 +418,7 @@ html body .site-header .site-mega-case {
   align-items: center;
   gap: 6px;
   margin-top: 12px;
-  font-size: 14px;
+  font-size: calc(14px * var(--ff-text, 1));
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--ds-on-brand) 40%, var(--ds-brand));
@@ -431,6 +426,19 @@ html body .site-header .site-mega-case {
 }
 html body .site-header .site-mega-result:hover .site-mega-case {
   text-decoration-color: var(--ds-accent);
+}
+html body .site-header .site-mega-gets {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: calc(24px * var(--ff-title, 1));
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.2 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.02em * var(--ff-track, 1));
+  color: var(--ds-on-brand);
 }
 html body .site-header .site-mega-foot {
   grid-area: foot;
@@ -440,7 +448,7 @@ html body .site-header .site-mega-foot {
   gap: 16px;
   padding: 14px 28px;
   background: var(--ds-bg);
-  font-size: 14px;
+  font-size: calc(14px * var(--ff-text, 1));
 }
 html body .site-header :is(.site-mega-all, .site-mega-note) {
   display: inline-flex;
@@ -485,13 +493,13 @@ html body .site-header .site-panel-small-text {
   gap: 2px;
 }
 html body .site-header .site-panel-small-label {
-  font-size: 15px;
+  font-size: calc(15px * var(--ff-text, 1));
   font-weight: 500;
-  line-height: 1.3;
+  line-height: calc(1.3 * var(--ff-text-lead, 1));
 }
 html body .site-header .site-panel-small-blurb {
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: calc(13px * var(--ff-text, 1));
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
   color: var(--ds-ink-muted);
 }
 html body .site-header .site-panel-small-item:hover,
@@ -586,8 +594,8 @@ html body .site-footer .footer-logo img {
 }
 html body .site-footer .footer-tagline {
   max-width: 32ch;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: calc(14px * var(--ff-text, 1));
+  line-height: calc(1.55 * var(--ff-text-lead, 1));
   color: var(--ft-soft);
 }
 html body .site-footer .footer-col {
@@ -596,13 +604,13 @@ html body .site-footer .footer-col {
 html body .page-frame .site-footer .footer-col-head,
 html body .site-footer .footer-col-head {
   margin-bottom: 6px;
-  font-size: 14px;
+  font-size: calc(14px * var(--ff-text, 1));
   font-weight: 500 !important;
   color: var(--ft-fg);
 }
 html body .site-footer .footer-link,
 html body .site-footer .cookie-settings-button {
-  font-size: 14px;
+  font-size: calc(14px * var(--ff-text, 1));
   color: var(--ft-soft);
   transition: color 0.2s ease;
 }
@@ -612,7 +620,7 @@ html body .site-footer .cookie-settings-button:hover {
 }
 html body .site-footer .footer-bottom {
   padding: 0 var(--pad-x) 32px;
-  font-size: 13px;
+  font-size: calc(13px * var(--ff-text, 1));
   color: var(--ft-soft);
 }
 html body .site-footer .footer-socials {

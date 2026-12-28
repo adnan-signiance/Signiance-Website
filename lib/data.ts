@@ -72,6 +72,8 @@ export type Service = {
   deliverables: string[];
   whatIsIt: string;
   capabilities: { title: string; body: string }[];
+  /** What can go wrong and what stops it: shown as its own section where a practice has one. */
+  risks?: { title: string; attack: string; fix: string }[];
   whoItsFor: string[];
   techStack: TechStackItem[];
   techStackDetail: TechStackItem[];
@@ -252,6 +254,42 @@ export const services: Service[] = [
     image: "/media/svc-cloud.webp",
     bg: "var(--color-white)",
   },
+  {
+    id: "s6",
+    slug: "ai-security",
+    no: "06",
+    short: "AI Security",
+    navLabel: "AI Security",
+    title: "AI Security",
+    body: "We attack your AI the way an outsider would, then close the gaps: prompt injection, leaked data, and agents with more access than they need.",
+    long: "We attack your AI the way an outsider would, then close the gaps we find: prompt injection, leaked data, and agents with more access than they need. You get the fixes, not just a report.",
+    bestFor: "Choose this if your AI reads customer data or acts in your systems, and nobody has tried to break it yet.",
+    deliverables: ["Attack testing", "Guardrails & access limits", "Checks on every release"],
+    whatIsIt:
+      "AI can be talked into things ordinary software can't. We find out what yours can be talked into, fix it with your team, and keep testing as it changes.",
+    capabilities: [
+      { title: "Attack testing", body: "We map what your AI can see and do, then try to misuse it. You get each problem we proved, how serious it is, and how to fix it." },
+      { title: "Guardrails & access limits", body: "Checks on what goes in and what comes out, and the least access each tool needs. Risky actions wait for a person." },
+      { title: "Checks on every release", body: "The attacks become tests in your pipeline, with a record of what the AI did that your customers' security teams can read." },
+    ],
+    risks: [
+      { title: "Prompt injection", attack: "A hidden line in an email or web page tells your AI to ignore its rules.", fix: "We check what goes in, and limit the damage if a trick gets through." },
+      { title: "Leaked data", attack: "Someone asks the right question and sees another customer's records.", fix: "Answers draw only on what that person is allowed to see." },
+      { title: "Too much access", attack: "An agent that should only read orders can also refund them.", fix: "Each tool gets the least access it needs, with approval for risky steps." },
+      { title: "Unsafe answers", attack: "Your app runs or shows whatever the model wrote, harmful code included.", fix: "Every answer is checked before your app uses it." },
+      { title: "Poisoned sources", attack: "Someone slips in a false document and your AI starts quoting it.", fix: "We control who can add sources, and answers show where they came from." },
+      { title: "Runaway cost", attack: "A script sends thousands of long questions, and you pay for them.", fix: "Limits per user, a spending cap, and an alert before the bill grows." },
+    ],
+    whoItsFor: [
+      "Teams about to put an AI feature in front of customers.",
+      "Companies whose agents can change records, send messages or move money.",
+      "Founders whose next big customer has sent a security questionnaire about AI.",
+    ],
+    techStack: [OPENAI, ANTHROPIC, AWS, PYTHON, GITHUB],
+    techStackDetail: [OPENAI, ANTHROPIC, LANGCHAIN, AWS, PYTHON, AUTH0, GITHUB_ACTIONS, GRAFANA],
+    image: "/media/svc-agentic.webp",
+    bg: "var(--color-white)",
+  },
 ];
 
 export type EngagementModel = {
@@ -377,6 +415,8 @@ export const footerColumns = [
       { label: "How We Work", href: "/how-we-work" },
       { label: "Case Studies", href: "/case-studies" },
       { label: "AI readiness check", href: "/readiness" },
+      { label: "AWS Quick", href: "/aws-quick" },
+      { label: "Free Kiro credits", href: "/aws-kiro-credits-program" },
       { label: "Blog", href: "/blog" },
     ],
   },

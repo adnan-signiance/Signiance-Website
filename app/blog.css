@@ -97,7 +97,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-h3);
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--ff-lead, 1));
   letter-spacing: var(--tracking-snug);
   color: var(--color-ink);
   text-wrap: balance;
@@ -128,7 +128,7 @@
 .blog-card-excerpt {
   margin: 0;
   font-size: var(--fs-base);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--ff-text-lead, 1));
   color: var(--color-text);
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -268,7 +268,7 @@
   max-width: 720px;
   margin: 0 auto;
   font-size: var(--fs-base);
-  line-height: 1.75;
+  line-height: calc(1.75 * var(--ff-text-lead, 1));
   color: var(--color-ink-soft);
   overflow-wrap: break-word;
 }
@@ -284,7 +284,7 @@
   font-weight: 600;
   color: var(--color-ink);
   letter-spacing: var(--tracking-snug);
-  line-height: 1.18;
+  line-height: calc(1.18 * var(--ff-lead, 1));
   /* Clears the fixed header when a heading is the target of an anchor link. */
   scroll-margin-top: 96px;
 }
@@ -360,7 +360,7 @@
   background: var(--color-navy);
   color: var(--color-accent-faint);
   font-size: var(--fs-sm);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--ff-text-lead, 1));
 }
 
 .prose pre:focus-visible {
@@ -388,7 +388,7 @@
 .prose figcaption {
   margin-top: 8px;
   font-size: var(--fs-xs);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--color-muted);
 }
 
@@ -421,7 +421,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-sm);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
 }
 
 .prose th,

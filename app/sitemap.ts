@@ -28,6 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/case-studies`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/how-we-work`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/readiness`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/aws-quick`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/aws-kiro-credits-program`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/industries`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     ...industries.map((i) => ({
