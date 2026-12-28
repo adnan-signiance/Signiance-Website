@@ -1,0 +1,215 @@
+/* The Startups and SMBs pages (app/solutions). Tiles and heads come from board.css, the shared product pieces
+   from product.css and the calculator (.qc) from quick.css. This holds only what these two pages add. */
+
+/* ------------------------------------------------------------------ startups: the stage picker. It needs no script:
+   the chosen radio shows its own panel. */
+.sl-stage {
+  display: grid;
+  gap: var(--hv-g);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sl-panel {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  overflow: hidden;
+  border-radius: var(--hv-r);
+}
+.sl-panel > .bd-art {
+  height: 100%;
+  min-height: 300px;
+  max-height: 400px;
+  padding: var(--hv-s-6);
+}
+.sl-panel-text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--hv-s-4);
+  padding: var(--hv-s-6) var(--hv-pad);
+}
+.sl-panel-text > p {
+  max-width: 56ch;
+}
+.sl-stage:has(#stage-idea:checked) .sl-panel:not([data-stage="idea"]),
+.sl-stage:has(#stage-live:checked) .sl-panel:not([data-stage="live"]),
+.sl-stage:has(#stage-growing:checked) .sl-panel:not([data-stage="growing"]) {
+  display: none;
+}
+.sl-stage .qc-plan {
+  min-height: 56px;
+  align-content: center;
+  background: var(--tile);
+}
+.sl-stage .qc-plan:has(input:checked) {
+  background: var(--ds-accent);
+}
+
+/* ------------------------------------------------------------------ startups: the credits */
+.sl-credit {
+  justify-content: flex-start;
+}
+.sl-credit .bd-tile-text {
+  flex: 1;
+  grid-template-rows: auto auto auto 1fr;
+  gap: var(--hv-s-4);
+}
+.sl-credit strong {
+  display: block;
+  font-family: var(--f-d);
+  font-size: calc(clamp(34px, 24px + 1.6vw, 48px) * var(--ff-h2, 1));
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(1.05 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.02em * var(--ff-track, 1));
+}
+.sl-credit .btn-hero-primary {
+  align-self: end;
+  justify-self: start;
+}
+.sl-note {
+  max-width: 90ch;
+  margin: var(--hv-s-5) var(--hv-pad) 0;
+}
+
+/* ------------------------------------------------------------------ startups: what a big customer asks */
+.sl-asks {
+  display: grid;
+  gap: var(--hv-g);
+  padding: 0 var(--hv-g);
+}
+.sl-asks > div {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: var(--hv-s-5);
+  padding: var(--hv-s-5);
+  border-radius: var(--hv-r);
+  background: var(--deep-tile);
+}
+.sl-asks dd {
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ smbs: the hours */
+.sl-jobs {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+}
+.sl-jobs legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+.sl-job {
+  display: grid;
+  grid-template-columns: 16.5em minmax(0, 1fr) 3em;
+  align-items: center;
+  gap: var(--hv-s-4);
+  clear: both;
+}
+.sl-job input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.sl-job output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.sl-first {
+  display: grid;
+  gap: var(--hv-s-3);
+}
+
+/* ------------------------------------------------------------------ smbs: ready-made or made, and what stays with you */
+.sl-way {
+  justify-content: flex-start;
+}
+.sl-way .bd-tile-text {
+  flex: 1;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
+  gap: var(--hv-s-4);
+}
+.sl-charge {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--hv-g);
+}
+.sl-charge > .bd-tile {
+  justify-content: center;
+}
+.sl-charge > .bd-art {
+  min-height: 280px;
+  border-radius: var(--hv-r);
+  padding: var(--hv-s-6);
+}
+.sl-next {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hv-g);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sl-next > li {
+  display: grid;
+  align-content: start;
+  gap: var(--hv-s-3);
+  padding: var(--hv-s-5) var(--hv-pad);
+  border-radius: var(--hv-r);
+}
+
+@media (max-width: 1023px) {
+  .sl-next {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .sl-panel,
+  .sl-charge,
+  .sl-asks > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sl-asks > div {
+    gap: var(--hv-s-2);
+  }
+  .sl-panel > .bd-art,
+  .sl-charge > .bd-art {
+    height: 240px;
+    min-height: 0;
+  }
+  .sl-stage .qc-plans,
+  .sl-next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sl-job {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--hv-s-4);
+  }
+  .sl-job input {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+/* A full-width example sits beside its words. */
+@media (min-width: 1024px) {
+  .hv .sl-late .bd-tile-text {
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--hv-s-6);
+  }
+  .hv .sl-late .pr-ui {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    margin-top: 0;
+  }
+}

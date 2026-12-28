@@ -7,6 +7,34 @@ import {
   testimonials,
   faqs,
 } from "@/lib/data";
+import { industries } from "@/lib/industries";
+import { teamTypes } from "@/lib/solutions";
+import { JOBS, SMB_CASES, STAGES, STARTUP_CASES, TROUBLES, yearly } from "@/lib/teamPages";
+import { SOLUTIONS } from "@/lib/solutionsNav";
+
+describe("Solutions menu", () => {
+  const hrefs = (id: string) => SOLUTIONS.find((g) => g.id === id)!.items.map((i) => i.href).sort();
+
+  it("lists every industry page and every type of company, and nothing else", () => {
+    expect(hrefs("industry")).toEqual(industries.map((i) => `/industries/${i.slug}`).sort());
+    expect(hrefs("type")).toEqual(teamTypes.map((t) => `/solutions/${t.slug}`).sort());
+  });
+
+  it("sends each starting point to a real service", () => {
+    const slugs = services.map((s) => s.slug);
+    for (const b of [...STAGES, ...TROUBLES]) expect(slugs, b.title).toContain(b.practice);
+  });
+
+  it("shows only case studies that exist", () => {
+    const slugs = caseStudyEntries.map((c) => c.slug);
+    for (const slug of [...STARTUP_CASES, ...SMB_CASES]) expect(slugs).toContain(slug);
+  });
+
+  it("adds up a year of repeat work", () => {
+    expect(yearly(JOBS.reduce((n, j) => n + j.hours, 0))).toEqual({ hours: 988, weeks: 25 });
+    expect(yearly(0)).toEqual({ hours: 0, weeks: 0 });
+  });
+});
 
 describe("services data", () => {
   it("has six practices, matching the 'six practices' copy claim", () => {

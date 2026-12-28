@@ -40,11 +40,13 @@ const pages = [
   // Legal.
   ["/privacy-policy", "/privacy"],
 
-  // Landing pages for startups, and pages that only existed as drafts, go to the home page.
-  ["/for-startups", "/"],
-  ["/solutions-for-startups", "/"],
-  ["/solutions-for-startup-signiance", "/"],
-  ["/ai-solutions-for-startups-enterprises", "/"],
+  // Landing pages for startups.
+  ["/for-startups", "/solutions/startups"],
+  ["/solutions-for-startups", "/solutions/startups"],
+  ["/solutions-for-startup-signiance", "/solutions/startups"],
+  ["/ai-solutions-for-startups-enterprises", "/solutions/startups"],
+
+  // Pages that only existed as drafts.
   ["/demo-home-page", "/"],
   ["/form", "/"],
   ["/brijeshs-tour-to-usa", "/about"],

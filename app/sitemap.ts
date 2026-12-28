@@ -3,6 +3,7 @@ import { GUARANTEE_APPROVED, services } from "@/lib/data";
 import { getCaseStudies } from "@/lib/content/caseStudies";
 import { getPosts, pageCount } from "@/lib/content/posts";
 import { industries } from "@/lib/industries";
+import { teamTypes } from "@/lib/solutions";
 import { SITE_URL } from "@/lib/schema";
 
 // New posts join on their own.
@@ -34,6 +35,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/industries`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     ...industries.map((i) => ({
       url: `${SITE_URL}/industries/${i.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...teamTypes.map((t) => ({
+      url: `${SITE_URL}/solutions/${t.slug}`,
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,

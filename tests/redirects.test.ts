@@ -1,3 +1,4 @@
+import { teamTypes } from "@/lib/solutions";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 import { services } from "@/lib/data";
@@ -30,6 +31,7 @@ const routes = new Set([
   "/blog",
   "/blog/feed.xml",
   ...services.map((s) => `/services/${s.slug}`),
+  ...teamTypes.map((t) => `/solutions/${t.slug}`),
 ]);
 
 describe("legacy page redirects", () => {
