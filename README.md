@@ -87,7 +87,7 @@ Set in `.env.local` (see `.env.example`):
 | `NEXT_PUBLIC_BOOKING_URL` | Calendly event URL the booking widget and fallback link point at |
 | `NEXT_PUBLIC_BOOKING_MINUTES` | Length of that event; the site quotes it in copy |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap and robots |
-| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Google Apps Script URL that emails enquiries to `hello@signiance.com`. Without it the forms show the email fallback |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Google Apps Script URL that emails enquiries to `connect@signiance.com`. Without it the forms show the email fallback |
 | `WORDPRESS_URL` | The WordPress site the blog is read from, e.g. `https://signiance.com`. Needed for the build and while the site runs. Without it posts come from Sanity |
 | `SANITY_PROJECT_ID` | Turns on Sanity for case studies (and the blog, without `WORDPRESS_URL`). With neither set the site uses the bundled case studies and has no blog posts |
 | `SANITY_DATASET` | Sanity dataset to read (default `production`) |
@@ -147,7 +147,7 @@ There are three, deliberately, so no single dependency can block an enquiry:
    cookie consent and lazy-loaded by the browser.
 2. **First-party form** — `components/ContactForm.tsx` posting through
    `lib/contactDelivery.ts` to a Google
-   Apps Script web app, which emails `hello@signiance.com`. Works with cookies
+   Apps Script web app, which emails `connect@signiance.com`. Works with cookies
    declined and embeds blocked. Validation lives in `lib/contactSchema.ts` so it
    is unit tested directly, and runs in the browser and again in the script.
    Spam handling is a honeypot plus a minimum completion time in the browser, and

@@ -80,7 +80,7 @@ export default function TermsPage() {
           {
             heading: "11. Contact us",
             body: [
-              "Questions about these terms: hello@signiance.com.",
+              "Questions about these terms: connect@signiance.com.",
             ],
           },
         ]}

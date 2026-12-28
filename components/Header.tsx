@@ -7,6 +7,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { brand, caseStudyEntries, services } from "@/lib/data";
 import "../app/header.css";
+import { hasCasePhoto } from "@/lib/caseMedia";
+import { RESOURCES } from "@/lib/resourcesNav";
 import { SOLUTIONS } from "@/lib/solutionsNav";
 import Icon from "./Icon";
 import { TestArt } from "./iso/art";
@@ -14,12 +16,8 @@ import { NavArrowDown, NavArrowRight } from "iconoir-react";
 
 type MenuName = "services" | "solutions" | "resources";
 
-const RESOURCES = [
-  { label: "Case Studies", href: "/case-studies", blurb: "AI in production, with the numbers" },
-  { label: "AI readiness check", href: "/readiness", blurb: "Score one workflow in five minutes" },
-  { label: "Blogs", href: "/blog", blurb: "Notes from shipping AI for real users" },
-  { label: "Careers", href: "/careers", blurb: "Build production AI with us" },
-];
+/** The two case studies shown in the Resources menu. */
+const RECENT = caseStudyEntries.filter((c) => hasCasePhoto(c.image)).slice(0, 2);
 
 /** One line under each practice in the Services menu, so the list reads without the side card. */
 const SERVICE_BLURB: Record<string, string> = {
@@ -63,10 +61,7 @@ export default function Header() {
   const pathname = usePathname();
   const isServicesPage = pathname.startsWith("/services");
   const isResourcesPage =
-    pathname.startsWith("/case-studies") ||
-    pathname.startsWith("/blog") ||
-    pathname.startsWith("/readiness") ||
-    pathname.startsWith("/careers");
+    pathname.startsWith("/careers") || RESOURCES.some((g) => g.items.some((r) => pathname.startsWith(r.href)));
   const isSolutionsPage =
     pathname.startsWith("/industries") ||
     pathname.startsWith("/solutions") ||
@@ -82,7 +77,6 @@ export default function Header() {
   // panel has faded, so a closed menu leaves no hidden text on the page.
   const [rendered, setRendered] = useState<MenuName | null>(null);
   const [activeService, setActiveService] = useState(0);
-  const [resourcesLeft, setResourcesLeft] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
@@ -108,7 +102,8 @@ export default function Header() {
       const bar = headerRef.current;
       const h = bar ? bar.offsetHeight : 70;
 
-      setScrolled(y > 16);
+      // With the campaign bar above it, the nav only counts as floating once it reaches the top.
+      setScrolled(y > 16 && (!bar || bar.getBoundingClientRect().top < 1));
 
       let next: "light" | "navy" = "light";
       document.querySelectorAll<HTMLElement>("[data-nav-tone]").forEach((el) => {
@@ -176,11 +171,6 @@ export default function Header() {
 
   const openMenu = (name: MenuName) => {
     clearTimeout(closeTimer.current);
-    if (name === "resources") {
-      const bar = headerRef.current;
-      const trigger = resourcesTriggerRef.current;
-      if (bar && trigger) setResourcesLeft(trigger.getBoundingClientRect().left - bar.getBoundingClientRect().left - 14);
-    }
     setRendered(name);
     setActiveMenu(name);
   };
@@ -544,26 +534,48 @@ export default function Header() {
         ref={(el) => {
           panelRefs.current.resources = el;
         }}
-        className={`site-panel site-panel--small${activeMenu === "resources" ? " is-open" : ""}`}
-        style={{ "--panel-left": `${resourcesLeft}px` } as React.CSSProperties}
+        className={`site-panel site-panel--services${activeMenu === "resources" ? " is-open" : ""}`}
         onMouseEnter={keepOpen}
         onMouseLeave={scheduleClose}
         onKeyDown={(e) => onPanelKeyDown(e, "resources")}
       >
         {rendered === "resources" && (
-        <ul className="site-panel-small-list">
-          {RESOURCES.map((r) => (
-            <li key={r.href}>
-              <Link href={r.href} className="site-panel-small-item">
-                <span className="site-panel-small-text">
-                  <span className="site-panel-small-label">{r.label}</span>
-                  <span className="site-panel-small-blurb">{r.blurb}</span>
-                </span>
-                <ArrowIcon />
-              </Link>
-            </li>
-          ))}
-        </ul>
+          <div className="site-sol site-sol--res">
+            <div className="site-res-work">
+              <p className="site-sol-head">Recent work</p>
+              {RECENT.map((c) => (
+                <Link key={c.slug} href={`/case-studies/${c.slug}`} className="site-res-case">
+                  <Image src={c.image} alt="" width={132} height={88} />
+                  <span>
+                    <span className="site-panel-small-blurb">{c.industry}</span>
+                    <span className="site-panel-small-label">{c.title}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+            {RESOURCES.map((g) => (
+              <div key={g.id} className="site-sol-group">
+                <p id={`nav-resources-${g.id}`} className="site-sol-head">
+                  {g.head}
+                </p>
+                <ul aria-labelledby={`nav-resources-${g.id}`}>
+                  {g.items.map((r) => (
+                    <li key={r.href}>
+                      <Link
+                        href={r.href}
+                        prefetch={r.soon ? false : undefined}
+                        className="site-sol-item"
+                        aria-current={pathname === r.href ? "page" : undefined}
+                      >
+                        <span className="site-panel-small-label">{r.label}</span>
+                        <span className="site-panel-small-blurb">{r.blurb}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         )}
       </div>
 
@@ -682,10 +694,17 @@ export default function Header() {
           </div>
           <div id="site-sheet-resources" className={`site-sheet-subs${mobileResourcesOpen ? " is-open" : ""}`}>
             <div className="site-sheet-subs-inner">
-              {RESOURCES.map((r) => (
-                <Link key={r.href} href={r.href} className="site-sheet-sub">
-                  {r.label}
-                </Link>
+              {RESOURCES.map((g) => (
+                <div key={g.id} role="group" aria-labelledby={`sheet-resources-${g.id}`} className="site-sheet-group">
+                  <p id={`sheet-resources-${g.id}`} className="site-sheet-group-head">
+                    {g.head}
+                  </p>
+                  {g.items.map((r) => (
+                    <Link key={r.href} href={r.href} prefetch={r.soon ? false : undefined} className="site-sheet-sub">
+                      {r.label}
+                    </Link>
+                  ))}
+                </div>
               ))}
             </div>
           </div>

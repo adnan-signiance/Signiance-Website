@@ -12,7 +12,7 @@
 
 var CONFIG = {
   // Where enquiries land.
-  TO: "hello@signiance.com",
+  TO: "connect@signiance.com",
   // Shown as the sender name; the address itself is the account that deploys this.
   FROM_NAME: "Signiance website",
   SUBJECT_PREFIX: "[Website] ",

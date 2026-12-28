@@ -181,10 +181,13 @@ describe("Mobile menu sheet (WCAG 2.4.3)", () => {
     const resourcesGroup = document.getElementById(resourcesId!);
     expect(resourcesGroup).toBeTruthy();
     expect(Array.from(resourcesGroup!.querySelectorAll("a")).map((a) => a.getAttribute("href"))).toEqual([
+      "/blog",
+      "/webinars",
+      "/playbooks",
       "/case-studies",
       "/readiness",
-      "/blog",
-      "/careers",
+      "/use-cases",
+      "/newsroom",
     ]);
   });
 
@@ -268,6 +271,16 @@ describe("Footer navigation", () => {
     const nav = screen.getByRole("navigation", { name: /footer/i });
     for (const col of footerColumns) {
       expect(within(nav).getByRole("heading", { level: 2, name: col.head })).toBeInTheDocument();
+    }
+  });
+
+  it("opens each assistant in a new tab with a question about Signiance", () => {
+    render(<Footer />);
+    const links = within(screen.getByRole("list", { name: "Ask an LLM about Signiance" })).getAllByRole("link");
+    expect(links.map((a) => a.textContent)).toEqual(["ChatGPT", "Claude", "Perplexity", "Google AI", "Grok"]);
+    for (const a of links) {
+      expect(new URL(a.getAttribute("href")!).searchParams.get("q")).toContain("Signiance (signiance.com)");
+      expect(a).toHaveAttribute("target", "_blank");
     }
   });
 

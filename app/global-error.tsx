@@ -40,8 +40,8 @@ export default function GlobalError({
           </h1>
           <p style={{ margin: "16px 0 0", fontSize: "var(--fs-base)", lineHeight: 1.6, color: "#43464A" }}>
             The site failed to load. This has been logged. Please try again, or email{" "}
-            <a href="mailto:hello@signiance.com" style={{ color: "#193DAA" }}>
-              hello@signiance.com
+            <a href="mailto:connect@signiance.com" style={{ color: "#193DAA" }}>
+              connect@signiance.com
             </a>
             .
           </p>

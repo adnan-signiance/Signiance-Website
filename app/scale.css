@@ -301,8 +301,3 @@
   font-size: var(--t-small);
   font-weight: var(--w-control);
 }
-
-.page-frame .site-panel-small-item {
-  padding: 10px 16px;
-  font-size: var(--t-small);
-}

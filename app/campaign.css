@@ -1,0 +1,66 @@
+/* The campaign bar above the nav (components/CampaignBar.tsx). The home hero takes --cbar-h off its height,
+   so the bar, the nav and the hero together are exactly the first screen. */
+body:has(.cbar) {
+  --cbar-h: 48px;
+}
+.cbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: var(--cbar-h);
+  margin-inline: -14px; /* PageShell's gutter: the colour runs to both edges */
+  padding-inline: 14px;
+  background: var(--blue-100);
+  color: var(--ds-ink);
+  font-size: calc(14px * var(--ff-text, 1));
+  line-height: 1.3;
+}
+.cbar p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+}
+.cbar-offer {
+  font-weight: 600;
+}
+.cbar-go {
+  position: relative;
+  flex: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+}
+/* The whole height of the bar takes a tap. */
+.cbar-go::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.cbar-go:hover {
+  background: var(--ds-brand);
+  color: var(--ds-on-brand);
+}
+.cbar-go:active {
+  transform: scale(0.97);
+}
+@media (max-width: 639px) {
+  .cbar {
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline: 20px;
+  }
+  .cbar-note {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbar-go {
+    transition: none;
+  }
+}

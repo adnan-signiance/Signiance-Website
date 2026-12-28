@@ -544,7 +544,7 @@ html body .site-header .site-sol-item {
   transition: background-color 0.2s ease;
 }
 html body .site-header .site-sol-item:is(:hover, :focus-visible, [aria-current="page"]) {
-  background: var(--ds-bg);
+  background: var(--color-tint);
 }
 html body .site-header .site-sol-item:is(:hover, :focus-visible, [aria-current="page"]) .site-panel-small-label,
 html body .site-header .site-sol-all {
@@ -556,25 +556,46 @@ html body .site-header .site-sol-all {
   gap: 6px;
 }
 
-/* Resources: a short list, each item with its line underneath. */
-html body .site-header .site-panel--small {
-  width: 320px;
-  padding: 8px;
+/* Resources: two pieces of work, then three groups of links. */
+html body .site-header .site-sol--res {
+  grid-template-columns: minmax(0, 8fr) repeat(3, minmax(0, 4fr));
 }
-html body .page-frame .site-panel-small-item,
-html body .site-header .site-panel-small-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 14px;
+html body .site-header .site-res-work {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 8px;
   border-radius: var(--ds-radius-lg);
+  background: var(--color-tint);
+}
+html body .site-header .site-res-case {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
   color: var(--ds-ink);
 }
-html body .site-header .site-panel-small-text {
+html body .site-header .site-res-case > span {
   display: grid;
-  gap: 2px;
+  gap: 4px;
 }
+html body .site-header .site-res-case img {
+  width: 132px;
+  height: 88px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+html body .site-header .site-res-case .site-panel-small-label {
+  transition: color 0.2s ease;
+}
+html body .site-header .site-res-case:is(:hover, :focus-visible) .site-panel-small-label {
+  color: var(--ds-brand);
+}
+
+/* The text of a menu item. */
 html body .site-header .site-panel-small-label {
   font-size: calc(15px * var(--ff-text, 1));
   font-weight: 500;
@@ -584,18 +605,6 @@ html body .site-header .site-panel-small-blurb {
   font-size: calc(13px * var(--ff-text, 1));
   line-height: calc(1.4 * var(--ff-text-lead, 1));
   color: var(--ds-ink-muted);
-}
-html body .site-header .site-panel-small-item:hover,
-html body .site-header .site-panel-small-item:focus-visible {
-  background: var(--ds-bg);
-  color: var(--ds-ink);
-}
-html body .site-header .site-panel-small-item:hover .site-panel-small-label,
-html body .site-header .site-panel-small-item:focus-visible .site-panel-small-label {
-  color: var(--ds-brand);
-}
-html body .site-header .site-panel-small-item .site-panel-arrow {
-  color: var(--ds-brand);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -729,6 +738,37 @@ html body .page-frame--home:has(.hv) .site-footer .social-icon-link:not(:hover) 
   border-radius: var(--ds-radius-full);
   background: color-mix(in srgb, var(--ds-bg) 8%, var(--ds-ink));
   color: var(--ft-fg);
+}
+/* The assistants, as named buttons on the same tone step as the social ones. */
+html body .site-footer .footer-ask {
+  margin-top: 12px;
+}
+html body .site-footer .footer-ask .footer-col-head {
+  margin: 0 0 12px;
+}
+html body .site-footer .footer-ask ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .site-footer .footer-ask-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--ds-radius-full);
+  background: color-mix(in srgb, var(--ds-bg) 8%, var(--ds-ink));
+  color: var(--ft-fg);
+  font-size: calc(14px * var(--ff-text, 1));
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+html body .site-footer .footer-ask-link:hover {
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
 }
 html body .site-footer .social-icon-link:hover {
   background: var(--ds-accent);

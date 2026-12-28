@@ -4,6 +4,7 @@ import CookieSettingsButton from "./CookieSettingsButton";
 import Icon from "./Icon";
 import { Facebook, Instagram, Linkedin, X, Youtube } from "iconoir-react";
 import { brand, footerColumns, socialLinks } from "@/lib/data";
+import { ASK_AI } from "@/lib/askAi";
 
 const socials = [
   {
@@ -55,6 +56,20 @@ export default function Footer() {
                 <Icon as={s.icon} size={18} />
               </a>
             ))}
+          </div>
+          <div className="footer-ask">
+            <h2 className="footer-col-head" id="footer-ask">
+              Ask an LLM about Signiance
+            </h2>
+            <ul aria-labelledby="footer-ask">
+              {ASK_AI.map((a) => (
+                <li key={a.label}>
+                  <a href={a.href} target="_blank" rel="noopener noreferrer" className="footer-ask-link">
+                    {a.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

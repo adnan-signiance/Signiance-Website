@@ -174,8 +174,8 @@ describe("ContactForm", () => {
     await fillValid(user);
     await user.click(screen.getByRole("button", { name: /send it over/i }));
 
-    const mailto = await screen.findByRole("link", { name: /hello@signiance\.com/i });
-    expect(mailto).toHaveAttribute("href", "mailto:hello@signiance.com");
+    const mailto = await screen.findByRole("link", { name: /connect@signiance\.com/i });
+    expect(mailto).toHaveAttribute("href", "mailto:connect@signiance.com");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -187,7 +187,7 @@ describe("ContactForm", () => {
     await fillValid(user);
     await user.click(screen.getByRole("button", { name: /send it over/i }));
 
-    expect(await screen.findByRole("link", { name: /hello@signiance\.com/i })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /connect@signiance\.com/i })).toBeInTheDocument();
   });
 
   it("offers the email address when the network fails", async () => {
@@ -198,7 +198,7 @@ describe("ContactForm", () => {
     await fillValid(user);
     await user.click(screen.getByRole("button", { name: /send it over/i }));
 
-    expect(await screen.findByRole("link", { name: /hello@signiance\.com/i })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /connect@signiance\.com/i })).toBeInTheDocument();
   });
 
   it("explains a rate-limit response without blaming the visitor", async () => {

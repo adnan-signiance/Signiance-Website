@@ -108,7 +108,7 @@ export default function PrivacyPage() {
           {
             heading: "11. Contact us",
             body: [
-              "Questions about this policy or your data: hello@signiance.com.",
+              "Questions about this policy or your data: connect@signiance.com.",
             ],
           },
         ]}

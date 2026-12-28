@@ -15,7 +15,7 @@
   justify-content: space-between;
   gap: var(--hv-s-12);
   height: auto;
-  min-height: calc(100svh - var(--header-h, 64px));
+  min-height: calc(100svh - var(--header-h, 64px) - var(--cbar-h, 0px));
   max-height: none;
   padding: var(--hv-s-16) 0 0;
   border-bottom: 0;
@@ -71,7 +71,7 @@
 @media (min-width: 1024px) {
   .hv .hv-hero {
     gap: 0;
-    height: calc(100svh - var(--header-h, 64px));
+    height: calc(100svh - var(--header-h, 64px) - var(--cbar-h, 0px));
     min-height: 500px;
     padding-top: clamp(64px, 18svh, 224px);
   }
