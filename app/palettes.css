@@ -37,6 +37,51 @@
 }
 
 /* ------------------------------------------------------------------ the palettes */
+/* Signiance Official. The company's own palette card, each colour in the job it has on signiance.com: blue fields, orange buttons,
+   light #f5f6f9 sections, gray text (#454545, #333333) and a dark navy. */
+:root[data-palette="official"] {
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-sunken: #f5f6f9;
+  --ds-line: #eaecf2;
+  --ds-line-ui: #c9cddb;
+  --ds-ink: #061340;
+  --ds-ink-muted: #454545;
+  --ds-brand: #182aee;
+  --ds-on-brand: #ffffff;
+  --ds-brand-soft: #e1e5fc;
+  --ds-brand-dark: #7fb4f5;
+  --ds-accent: #f27c1e;
+  --ds-on-accent: #ffffff;
+  --ds-ember: #f27c1e;
+  --ds-danger: #c22f0c;
+  --ds-night: #000000;
+  --blue-50: #f5f6f9;
+  --blue-100: #e1e5fc;
+  --blue-200: #b9c3fa;
+  --blue-300: #8fa0f7;
+  --blue-400: #0b70e1;
+  --blue-500: #182aee;
+  --blue-600: #1220b5;
+  --blue-700: #0c1a82;
+  --blue-800: #091a58;
+  --blue-900: #061340;
+  --color-warm: #f5f6f9;
+  --color-spot: rgba(221, 76, 35, 0.07);
+  --p-mid: #0b70e1;
+  --p-logo: #193daa;
+  --p-point-top: #f27c1e;
+  --p-point-left: #dd4c23;
+  --p-point-right: #b83a16;
+  --p-dark-top: #0b70e1;
+  --p-dark-left: #0a5cbd;
+  --p-dark-right: #061340;
+  --p-lit-top: #f9a45f;
+  --p-lit-left: #f27c1e;
+  --p-lit-right: #dd4c23;
+  --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23dfe3f3'/%3E%3C/svg%3E");
+}
+
 /* Orange. Branding Orange, black and grays. #cc4400 is #e85002 darkened so small white text on it can be read; the exact
    orange is on the headline, the logo and the pictures. */
 :root[data-palette="orange"] {
@@ -477,6 +522,29 @@
   --p-lit-left: #e0aaff;
   --p-lit-right: #c77dff;
   --iso-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='40' viewBox='0 0 69.28 40'%3E%3Cpath d='M0 20 34.64 0 69.28 20 34.64 40Z' fill='none' stroke='%23ead3fa'/%3E%3C/svg%3E");
+}
+
+/* Official only: the buttons are orange, as on signiance.com, with white words: the client's choice, though
+   white on it is 2.7:1. Hover is the card's deeper orange, and on an orange tile the button is white. Running text is the card's #333333. */
+:root[data-palette="official"],
+:root[data-palette="official"] .page-frame--home {
+  --color-text: #333333;
+}
+html[data-palette="official"] body :is(.btn-primary, .btn-hero-primary, .cookie-consent-accept, .site-cta) {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: var(--ds-on-accent);
+}
+html[data-palette="official"] body :is(.btn-primary, .btn-hero-primary, .cookie-consent-accept, .site-cta):hover {
+  background: var(--p-point-left);
+  border-color: var(--p-point-left);
+  color: var(--ds-on-accent);
+}
+html[data-palette="official"] body .bd-t--volt :is(.btn-primary, .btn-hero-primary),
+html[data-palette="official"] body .bd-t--volt :is(.btn-primary, .btn-hero-primary):hover {
+  background: var(--ds-surface);
+  border-color: var(--ds-surface);
+  color: var(--ds-ink);
 }
 
 /* Orange only: the exact brand orange in the headline, and its own shades where the shared ones fall short. */

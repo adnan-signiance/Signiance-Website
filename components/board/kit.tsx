@@ -31,6 +31,7 @@ export const PRACTICE_TONE: Record<string, Tone> = {
   "ai-poc-mvp-development": "ink",
   "copilots-conversational-ai": "volt",
   "cloud-architecture-devops": "mid",
+  "ai-security": "ink",
 };
 export const practiceOf = (category: string) => services.find((s) => s.short === category)?.slug ?? "";
 

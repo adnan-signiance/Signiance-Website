@@ -39,7 +39,7 @@
 .cookie-consent-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-base);
+  font-size: calc(var(--fs-base) * var(--ff-title, 1));
   font-weight: 600;
   letter-spacing: var(--tracking-snug);
   color: var(--color-ink);
@@ -48,7 +48,7 @@
 .cookie-consent-body {
   margin: 5px 0 0;
   font-size: var(--fs-sm);
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--ff-text-lead, 1));
   color: var(--color-text);
   max-width: 62ch;
 }
@@ -186,7 +186,7 @@
 .cookie-settings-button {
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--color-muted);
   background: none;
   border: none;

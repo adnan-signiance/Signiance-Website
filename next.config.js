@@ -3,11 +3,14 @@
 const { legacyRedirects } = require("./redirects/legacy");
 const { imageHosts } = require("./lib/cms/wordpressHosts");
 
-// Only non-essential third party on the site. Kept in one place so the policy
+// The booking page. Kept in one place so the policy
 // below and the embed in components/CalBooking.tsx cannot drift apart. The
 // Calendly page is a plain iframe, so only frame-src needs to allow it; its own
 // scripts and requests run inside the frame under Calendly's policy, not ours.
 const BOOKING_ORIGIN = "https://calendly.com";
+
+// The claim form on the Kiro credits page (lib/kiro.ts), a plain iframe like the booking page.
+const CLAIM_FORM_ORIGIN = "https://form.prospectconnect.ai";
 
 // The enquiry forms post to a Google Apps Script web app (lib/contactDelivery.ts).
 // It answers with a redirect from script.google.com to script.googleusercontent.com,
@@ -50,7 +53,7 @@ const csp = [
   `img-src 'self' data: blob: ${CMS_IMAGE_ORIGIN}`.trim(),
   "font-src 'self' data:",
   `connect-src 'self' ${FORM_ORIGINS}`,
-  `frame-src ${BOOKING_ORIGIN}`,
+  `frame-src ${BOOKING_ORIGIN} ${CLAIM_FORM_ORIGIN}`,
   "media-src 'self'",
   "worker-src 'self' blob:",
   "upgrade-insecure-requests",
@@ -86,6 +89,9 @@ const securityHeaders = [
 process.env.BLOG_BUILD_ID ??= String(Date.now());
 
 const nextConfig = {
+  // The development badge sits bottom left by default, on top of the font switcher. Errors still show.
+  devIndicators: false,
+
   // The first page to need the blog waits for all of it, which a slow WordPress can stretch.
   staticPageGenerationTimeout: 180,
 

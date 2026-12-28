@@ -91,7 +91,7 @@
 
   /* ------------------------------------------------------------------ TOKENS-END */
 
-  /* --font-display and --font-sans are injected by next/font in app/layout.tsx.
+  /* --font-display and --font-sans are set in app/fonts.css, from the files app/fonts.ts loads.
      Mono is a system stack, so it is declared here alongside them to give every
      font reference in the codebase a single token to point at. */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -382,6 +382,18 @@ a {
 
 .btn-hero-outline:hover {
   border-color: var(--color-ink);
+}
+
+/* The second action beside a solid one: the outline button filled with the palette's light shade. */
+.btn-hero-soft {
+  border-color: transparent;
+  background: var(--blue-100);
+  transition: background-color 0.2s ease;
+}
+
+.btn-hero-soft:hover {
+  border-color: transparent;
+  background: var(--blue-200);
 }
 
 /* Both hero-style buttons share the exact same arrow-in/arrow-out hover

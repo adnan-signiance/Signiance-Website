@@ -302,7 +302,7 @@ export default function TastePage() {
             What we build
           </h2>
           <div className="tx-cells">
-            {services.map((s, i) => {
+            {services.slice(0, 5).map((s, i) => {
               const Frag = FRAGMENTS[s.slug];
               const flip = (i < 3 ? i % 2 === 1 : i % 2 === 0) ? " tx-cell--flip" : "";
               return (

@@ -1,0 +1,152 @@
+/* THE TWO SWITCHERS (components/Switcher.tsx): colours bottom right, fonts bottom left. Each is a button naming
+   the choice in use; it opens the list of all of them, one above the other. */
+.switcher {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+}
+.switcher-now,
+.switcher-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.switcher-now {
+  min-height: 44px;
+  font-family: inherit;
+  border: 1px solid var(--ds-line-ui);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.switcher-list {
+  position: fixed;
+  inset: auto 16px 68px auto;
+  max-height: calc(100dvh - 84px);
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ds-line-ui);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.switcher-list label {
+  position: relative;
+}
+.switcher-list label + label {
+  margin-top: 2px;
+}
+.switcher-list input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.switcher-now:hover,
+.switcher-list label:hover {
+  background: var(--blue-50);
+}
+.switcher-list label:has(:checked) {
+  background: var(--blue-100);
+}
+.switcher-now:focus-visible,
+.switcher-list label:has(:focus-visible) {
+  outline: 2px solid var(--ds-brand);
+  outline-offset: -2px;
+}
+.switcher--left {
+  right: auto;
+  left: 16px;
+}
+.switcher--left .switcher-list {
+  inset: auto auto 68px 16px;
+}
+/* A font pair writes each of its names in that font. */
+.font-pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-sans);
+}
+.font-pair b {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  font-synthesis: none;
+}
+.font-aa {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+/* Four of the palette's own colours, side by side. */
+.palette-chips {
+  display: flex;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--ds-radius-md);
+}
+.palette-chips i {
+  width: 12px;
+  height: 20px;
+}
+/* The cookie notice uses the same corner, so it stands above the switcher. */
+.cookie-consent {
+  bottom: 72px;
+}
+body[data-sheet-open="true"] .switcher {
+  display: none;
+}
+@media (max-width: 639px) {
+  .switcher {
+    right: 12px;
+    bottom: 12px;
+  }
+  .switcher-list {
+    inset: auto 12px 64px auto;
+  }
+  .switcher--left {
+    right: auto;
+    left: 12px;
+  }
+  .switcher--left .switcher-list {
+    inset: auto auto 64px 12px;
+  }
+  /* Two buttons share the foot of a phone, so there each shows its sample without the name. */
+  .switcher-now {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0 8px;
+  }
+  .switcher-now > .switcher-name {
+    display: none;
+  }
+  .switcher-now > .font-aa {
+    display: block;
+  }
+  .switcher-list label {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switcher-now,
+  .switcher-list label {
+    transition: none;
+  }
+}
+@media print {
+  .switcher {
+    display: none;
+  }
+}

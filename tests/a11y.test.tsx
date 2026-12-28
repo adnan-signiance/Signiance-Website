@@ -174,6 +174,8 @@ describe("Mobile menu sheet (WCAG 2.4.3)", () => {
       "/case-studies",
       "/readiness",
       "/blog",
+      "/aws-quick",
+      "/aws-kiro-credits-program",
       "/careers",
     ]);
   });

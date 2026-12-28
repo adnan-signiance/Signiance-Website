@@ -1,0 +1,352 @@
+/* The AWS Quick page (app/aws-quick). What it shares with the other product pages is in product.css; this holds
+   only what the page adds. */
+
+/* ------------------------------------------------------------------ how it fits together */
+.qf {
+  display: grid;
+  grid-template-columns: 3fr 6fr 3fr;
+  gap: var(--hv-g);
+}
+.qf > .bd-tile {
+  justify-content: flex-start;
+}
+.qf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hv-s-4);
+}
+.qf-list {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  align-items: center;
+  gap: var(--hv-s-2);
+}
+.qf-parts {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  gap: var(--hv-s-2);
+}
+.qf-parts > div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  align-items: center;
+  gap: var(--hv-s-4);
+  min-height: 52px;
+  padding: var(--hv-s-3) var(--hv-s-4);
+  border-radius: 4px;
+  background: var(--deep-tile);
+}
+.qf-parts dt {
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ what it does: some tiles hold a piece of the tool */
+
+/* Beside a taller tile the drawing takes the room that's left. */
+.hv .qd-tall > .bd-art {
+  flex: 1 1 auto;
+}
+.qd-tall .bd-tile-text {
+  flex: none;
+}
+.qd-checks {
+  align-self: end;
+  margin-top: var(--hv-s-4);
+}
+.qd-feed li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.qd-feed li > span:first-child {
+  display: grid;
+}
+.qd-ask {
+  padding: var(--hv-s-3) var(--hv-s-4);
+  border-radius: 4px;
+  background: var(--tile);
+}
+.qd-from {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hv-s-2);
+}
+.qd-from li {
+  padding: 4px var(--hv-s-3);
+  border-radius: 4px;
+  background: var(--tile-2);
+}
+.qd-bars {
+  display: grid;
+  gap: var(--hv-s-2);
+}
+.qd-bars li {
+  display: grid;
+  grid-template-columns: 3.6em minmax(0, 1fr) 3em;
+  align-items: center;
+  gap: var(--hv-s-3);
+}
+.qd-bars li > :last-child {
+  text-align: right;
+}
+.qd-bar {
+  height: 14px;
+  width: calc(var(--v) * 1%);
+  border-radius: 3px;
+  background: var(--pale);
+}
+.qd-bars li:first-child .qd-bar {
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------------ re:Invent */
+.qn .bd-risk {
+  grid-template-columns: 3fr 6fr 4fr;
+}
+.qn-when {
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ the cost */
+.qc {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--hv-g);
+}
+.qc > * {
+  min-width: 0;
+  padding: var(--hv-s-6) var(--hv-pad);
+  border-radius: var(--hv-r);
+}
+.qc-ask {
+  display: grid;
+  align-content: space-between;
+  gap: var(--hv-s-6);
+}
+.qc-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.qc-group legend,
+.qc-people > label {
+  padding: 0;
+  font-weight: 600;
+}
+.qc-group legend {
+  margin-bottom: var(--hv-s-3);
+}
+.qc-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hv-g);
+}
+.qc-plan {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: var(--hv-s-3) var(--hv-s-4);
+  border-radius: var(--hv-r);
+  background: var(--paper);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out);
+}
+.qc-plan:active {
+  transform: scale(0.98);
+}
+.qc-plan input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.qc-plan-n {
+  font-family: var(--f-d);
+  font-size: var(--hv-title);
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.15 * var(--ff-lead, 1));
+}
+.qc-plan:has(input:checked) {
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+}
+.qc-plan:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qc-plan:not(:has(input:checked)):hover {
+    background: var(--tile-2);
+  }
+}
+.qc-people {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 6.5em;
+  align-items: center;
+  gap: var(--hv-s-4);
+}
+.qc-people input[type="range"] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.qc-people input[type="number"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--hv-s-3);
+  border: 1px solid var(--color-border-ui);
+  border-radius: var(--hv-r);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.qc-answer {
+  display: grid;
+  align-content: space-between;
+  gap: var(--hv-s-6);
+}
+.qc-total {
+  font-size: var(--hv-lead);
+}
+.qc-total strong {
+  display: block;
+  font-family: var(--f-d);
+  font-size: calc(clamp(44px, 28px + 3vw, 72px) * var(--ff-h2, 1));
+  font-weight: var(--ff-w-display, 500);
+  font-variant-numeric: tabular-nums;
+  line-height: calc(1 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.02em * var(--ff-track, 1));
+}
+.qc-answer dl {
+  display: grid;
+  gap: var(--hv-s-2);
+}
+.qc-answer dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hv-s-4);
+}
+.qc-answer dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.qt {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hv-g);
+  margin-top: var(--hv-g);
+}
+.qt > div {
+  padding: var(--hv-s-5) var(--hv-pad);
+  border-radius: var(--hv-r);
+}
+.qt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.qt caption {
+  margin-bottom: var(--hv-s-3);
+  text-align: left;
+}
+.qt :is(th, td) {
+  padding: var(--hv-s-2) var(--hv-s-3) var(--hv-s-2) 0;
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: 400;
+}
+.qt thead th {
+  font-size: var(--hv-small);
+}
+.qt tbody th {
+  font-weight: 600;
+}
+.qt-note {
+  margin: var(--hv-s-5) var(--hv-pad) 0;
+  max-width: 90ch;
+}
+
+/* ------------------------------------------------------------------ where its agents run */
+.qr {
+  display: grid;
+  grid-template-columns: 5fr repeat(3, 2.4fr);
+  gap: var(--hv-s-8);
+  padding: 0 var(--hv-pad);
+}
+.qr-words {
+  display: grid;
+  align-content: start;
+  gap: var(--hv-s-4);
+  max-width: 44ch;
+}
+.qr ul {
+  display: grid;
+  gap: var(--hv-s-1);
+  margin-top: var(--hv-s-3);
+}
+
+/* ------------------------------------------------------------------ smaller screens */
+@media (max-width: 1023px) {
+  .qf,
+  .qc,
+  .qt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qf-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: var(--hv-s-2) var(--hv-s-6);
+  }
+  .qn .bd-risk {
+    grid-template-columns: 5fr 4fr;
+  }
+  .hv .bd-row > .qd-half {
+    grid-column: span 6;
+  }
+  .qr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .qr-words {
+    grid-column: 1 / -1;
+    max-width: 60ch;
+  }
+}
+@media (max-width: 639px) {
+  .qf-list,
+  .qn .bd-risk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qf-parts > div {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 0;
+  }
+  .hv .bd-row > .qd-half {
+    grid-column: 1 / -1;
+  }
+  .qc-plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qc-plan {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+  .qc-people {
+    grid-template-columns: 1fr 6.5em;
+  }
+  .qc-people input[type="range"] {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .qr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hv-s-6);
+  }
+}

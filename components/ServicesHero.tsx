@@ -11,8 +11,8 @@ export default function ServicesHero() {
       lead={
         <>
           <p>
-            Five practices, one goal: agents, RAG, MVPs, copilots and the cloud underneath them. Scoped in a week, built
-            by the people you meet on the first call.
+            Six practices, one goal: agents, RAG, MVPs, copilots, the cloud underneath them and the security around them.
+            Scoped in a week, built by the people you meet on the first call.
           </p>
           <Checks items={["Fixed-fee scoping, credited to the build", "Production-ready, not demo-ready"]} />
         </>

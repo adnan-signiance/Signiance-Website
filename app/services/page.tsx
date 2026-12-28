@@ -8,7 +8,7 @@ import { breadcrumbSchema, jsonLdGraph, organizationSchema, serviceListSchema } 
 
 // Long enough that search engines do not pad the snippet with arbitrary page text.
 const servicesDescription =
-  "Five practices that take AI from idea to production for startups. One senior team, scoped in a week, shipped in weeks, with evals, monitoring and cost controls built in.";
+  "Six practices that take AI from idea to production for startups. One senior team, scoped in a week, shipped in weeks, with evals, monitoring and cost controls built in.";
 
 export const metadata: Metadata = {
   title: "Services",

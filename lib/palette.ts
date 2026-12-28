@@ -1,9 +1,12 @@
+import { restoreScript } from "@/lib/switcher";
+
 export const PALETTE_KEY = "signiance-palette";
 
 /** The first is the default. Colours: app/palette-signiance.css (blue), design-system.css (green), palettes.css (the rest).
  *  `chips` are the four colours shown beside the name in the switcher. */
 export const PALETTES = [
   { id: "blue", name: "Signiance Blue", chips: ["#0a0f1e", "#193daa", "#7c93d5", "#d6def3"] },
+  { id: "official", name: "Signiance Official", chips: ["#061340", "#182aee", "#0b70e1", "#f27c1e"] },
   { id: "green", name: "Pine Green", chips: ["#0d1a15", "#134e3a", "#6fd3a8", "#d4f24a"] },
   { id: "orange", name: "Branding Orange", chips: ["#000000", "#646464", "#e85002", "#d9c3ab"] },
   { id: "cherry", name: "Cherry Blossom Bloom", chips: ["#590d22", "#a4133c", "#ff4d6d", "#ffb3c1"] },
@@ -16,9 +19,5 @@ export const PALETTES = [
   { id: "sunset", name: "Sunset Gradient", chips: ["#ff7b00", "#ffa200", "#ffc300", "#ffea00"] },
   { id: "nightfall", name: "Vivid Nightfall", chips: ["#10002b", "#5a189a", "#9d4edd", "#e0aaff"] },
 ] as const;
-export type Palette = (typeof PALETTES)[number]["id"];
 
-const others = PALETTES.slice(1).map((p) => p.id);
-
-/** Runs in <head>, before anything is painted, so a visitor who chose another palette never sees a flash of blue. */
-export const paletteScript = `try{var p=localStorage.getItem("${PALETTE_KEY}");if(${JSON.stringify(others)}.indexOf(p)>=0)document.documentElement.dataset.palette=p}catch(e){}`;
+export const paletteScript = restoreScript("palette", PALETTE_KEY, PALETTES);

@@ -49,27 +49,29 @@
   }
 }
 
+/* Each --ff-* is a font pair's own correction, set in fonts.css. The default pair sets none, so it keeps
+   the plain numbers. */
 .page-frame {
   /* Type: five fluid steps, sized from 390px to 1440px and fixed outside that range. */
   --t-caption: 12px;
-  --t-small: 13px;
-  --t-body: 15px;
-  --t-lead: clamp(16px, 15.4px + 0.15vw, 18px);
-  --t-title: clamp(18px, 17.3px + 0.17vw, 20px);
+  --t-small: calc(13px * var(--ff-text, 1));
+  --t-body: calc(15px * var(--ff-text, 1));
+  --t-lead: calc(clamp(16px, 15.4px + 0.15vw, 18px) * var(--ff-text, 1));
+  --t-title: calc(clamp(18px, 17.3px + 0.17vw, 20px) * var(--ff-title, 1));
   --t-h4: var(--t-title);
   --t-h3: var(--t-title);
-  --t-h2: clamp(26px, 20px + 1.35vw, 40px);
-  --t-display: clamp(32px, 22px + 2vw, 54px);
-  --t-figure: clamp(34px, 24px + 2vw, 56px);
+  --t-h2: calc(clamp(26px, 20px + 1.35vw, 40px) * var(--ff-h2, 1));
+  --t-display: calc(clamp(32px, 22px + 2vw, 54px) * var(--ff-display, 1));
+  --t-figure: calc(clamp(34px, 24px + 2vw, 56px) * var(--ff-h2, 1));
 
-  --lh-display: 1.02;
-  --lh-figure: 1;
-  --lh-h2: 1.08;
-  --lh-h3: 1.2;
-  --lh-h4: 1.2;
-  --lh-lead: 1.4;
-  --lh-body: 1.55;
-  --lh-small: 1.5;
+  --lh-display: calc(1.02 * var(--ff-lead, 1));
+  --lh-figure: calc(1 * var(--ff-lead, 1));
+  --lh-h2: calc(1.08 * var(--ff-lead, 1));
+  --lh-h3: calc(1.2 * var(--ff-lead, 1));
+  --lh-h4: calc(1.2 * var(--ff-lead, 1));
+  --lh-lead: calc(1.4 * var(--ff-text-lead, 1));
+  --lh-body: calc(1.55 * var(--ff-text-lead, 1));
+  --lh-small: calc(1.5 * var(--ff-text-lead, 1));
 
   /* Space, phone first. */
   --sp-open-top: 48px;
@@ -92,14 +94,14 @@
   --radius-panel: 4px;
 
   /* Tracking tightens as type grows: display is tight, text is open. */
-  --tracking-display: -0.03em;
-  --tracking-tight: -0.022em;
-  --tracking-snug: -0.01em;
+  --tracking-display: calc(-0.03em * var(--ff-track, 1));
+  --tracking-tight: calc(-0.022em * var(--ff-track, 1));
+  --tracking-snug: calc(-0.01em * var(--ff-track, 1));
   --tracking-text: 0.01em;
 
   /* Weights. Titles have body; text and controls are regular to medium. */
-  --w-display: 500;
-  --w-title: 500;
+  --w-display: var(--ff-w-display, 500);
+  --w-title: var(--ff-w-title, 500);
   --w-text: 400;
   --w-control: 500;
   --w-strong: 600;
@@ -148,9 +150,9 @@
 /* Big monitors: text steps up once, so it is not small in the middle of a wide screen. */
 @media (min-width: 1800px) {
   .page-frame {
-    --t-small: 14px;
+    --t-small: calc(14px * var(--ff-text, 1));
     --t-caption: 13px;
-    --t-body: 16px;
+    --t-body: calc(16px * var(--ff-text, 1));
   }
 }
 
@@ -239,7 +241,7 @@
   justify-content: center;
   min-height: var(--btn-h);
   padding: 0 20px;
-  font-size: 15px;
+  font-size: calc(15px * var(--ff-text, 1));
   line-height: 1;
   font-weight: var(--w-control);
   letter-spacing: var(--tracking-text);

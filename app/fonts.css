@@ -1,0 +1,162 @@
+/* THE FONT PAIRS a visitor can pick in the switcher bottom left (components/FontSwitch.tsx, listed in lib/fonts.ts).
+   The fonts are loaded in app/fonts.ts. data-fonts is set on <html> for the page, and on each row of the list,
+   so a row is written in its own pair. */
+:root,
+[data-fonts="bricolage"] {
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-geist);
+}
+[data-fonts="geist"] {
+  --font-display: var(--font-geist);
+  --font-sans: var(--font-geist);
+}
+[data-fonts="inter"] {
+  --font-display: var(--font-inter-tight);
+  --font-sans: var(--font-inter);
+}
+[data-fonts="manrope"] {
+  --font-display: var(--font-manrope);
+  --font-sans: var(--font-inter);
+}
+[data-fonts="hanken"] {
+  --font-display: var(--font-hanken);
+  --font-sans: var(--font-hanken);
+}
+[data-fonts="dm"] {
+  --font-display: var(--font-dm-sans);
+  --font-sans: var(--font-dm-sans);
+}
+[data-fonts="source"] {
+  --font-display: var(--font-source-serif);
+  --font-sans: var(--font-geist);
+}
+[data-fonts="instrument"] {
+  --font-display: var(--font-instrument-serif);
+  --font-sans: var(--font-inter);
+}
+[data-fonts="playfair"] {
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-montserrat);
+}
+[data-fonts="merriweather"] {
+  --font-display: var(--font-merriweather);
+  --font-sans: var(--font-inter);
+}
+
+/* EACH PAIR'S OWN TYPE SETTINGS. The site's scale is drawn for Bricolage Grotesque + Geist, which has no entry here
+   and so keeps it exactly. Every other pair corrects it for its letters. All but the weights are multipliers:
+     --ff-display, --ff-h2, --ff-title   size of the largest headlines, section heads, card titles
+     --ff-w-display, --ff-w-title        weight of large and small headings
+     --ff-track, --ff-lead               headline letter spacing (0 = none, 1 = as tight as Bricolage), line height
+     --ff-text, --ff-text-lead           text size and line height; --ff-text-track is its letter spacing
+     --ff-gap                            space between a headline and the text under it
+   They are read in scale.css, home-v2.css, board.css, design-system.css and the page stylesheets. */
+/* Wider than Bricolage, and even: a touch smaller. */
+:root[data-fonts="geist"] {
+  --ff-display: 0.96;
+  --ff-h2: 0.96;
+  --ff-title: 0.98;
+  --ff-track: 1;
+  --ff-lead: 1.02;
+}
+/* Inter Tight is spaced tight already. Inter has tall letters, so text comes down a little. */
+:root[data-fonts="inter"] {
+  --ff-display: 0.97;
+  --ff-h2: 0.97;
+  --ff-title: 0.97;
+  --ff-w-display: 600;
+  --ff-w-title: 600;
+  --ff-track: 0.65;
+  --ff-lead: 1.03;
+  --ff-text: 0.97;
+  --ff-text-track: -0.006em;
+}
+/* Wide and round, with deep descenders: smaller, heavier, more air between lines. */
+:root[data-fonts="manrope"] {
+  --ff-display: 0.93;
+  --ff-h2: 0.93;
+  --ff-title: 0.94;
+  --ff-w-display: 600;
+  --ff-w-title: 600;
+  --ff-track: 0.75;
+  --ff-lead: 1.07;
+  --ff-text: 0.97;
+  --ff-text-track: -0.006em;
+}
+/* Short letters: text goes up to read at the same size. */
+:root[data-fonts="hanken"] {
+  --ff-display: 1;
+  --ff-h2: 1;
+  --ff-title: 1.03;
+  --ff-w-display: 500;
+  --ff-w-title: 600;
+  --ff-track: 0.8;
+  --ff-lead: 1.03;
+  --ff-text: 1.04;
+  --ff-text-lead: 0.98;
+}
+/* Narrow at large sizes and short in text. */
+:root[data-fonts="dm"] {
+  --ff-display: 1.03;
+  --ff-h2: 1.03;
+  --ff-title: 1;
+  --ff-w-title: 600;
+  --ff-track: 0.75;
+  --ff-lead: 1.02;
+  --ff-text: 1.02;
+}
+/* A serif with small letters: larger, and spaced looser so serifs do not touch. */
+:root[data-fonts="source"] {
+  --ff-display: 1;
+  --ff-h2: 1.06;
+  --ff-title: 1.05;
+  --ff-track: 0.45;
+  --ff-lead: 1.03;
+  --ff-gap: 1.1;
+}
+/* Very narrow, one weight: much larger, lines closer, no faked bold. */
+:root[data-fonts="instrument"] {
+  --ff-display: 1.22;
+  --ff-h2: 1.22;
+  --ff-title: 1.26;
+  --ff-w-display: 400;
+  --ff-w-title: 400;
+  --ff-track: 0.3;
+  --ff-lead: 0.94;
+  --ff-text: 0.97;
+  --ff-text-track: -0.006em;
+  --ff-gap: 1.1;
+}
+/* Thin strokes: small titles go heavier so they hold. Montserrat is wide, so text is smaller with more line height. */
+:root[data-fonts="playfair"] {
+  --ff-display: 0.96;
+  --ff-h2: 0.97;
+  --ff-title: 1;
+  --ff-w-title: 600;
+  --ff-track: 0.3;
+  --ff-lead: 1.07;
+  --ff-text: 0.93;
+  --ff-text-lead: 1.05;
+  --ff-text-track: -0.012em;
+  --ff-gap: 1.2;
+}
+/* Broad, sturdy letters: smaller, looser, and more line height than any other pair. */
+:root[data-fonts="merriweather"] {
+  --ff-display: 0.92;
+  --ff-h2: 0.92;
+  --ff-title: 0.92;
+  --ff-w-display: 400;
+  --ff-w-title: 500;
+  --ff-track: 0.5;
+  --ff-lead: 1.12;
+  --ff-text: 0.97;
+  --ff-text-track: -0.006em;
+  --ff-gap: 1.25;
+}
+:root[data-fonts="instrument"] :is(h1, h2, h3, h4, strong, p, span) {
+  font-synthesis: none;
+}
+/* Montserrat regular is thin at text size, so running text goes one weight up. */
+:root[data-fonts="playfair"] :is(.page-frame, .cookie-consent) {
+  font-weight: 500;
+}

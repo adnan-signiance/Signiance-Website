@@ -71,7 +71,7 @@
   /* Shorter than the original 120px: at three rows it no longer dominates the
      form, and it still grows if someone writes more. */
   min-height: 76px;
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--ff-text-lead, 1));
 }
 
 .contact-field input:focus-visible,
@@ -90,7 +90,7 @@
 .contact-field-hint {
   margin: 0;
   font-size: var(--fs-xs);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--color-muted);
 }
 
@@ -98,7 +98,7 @@
 .contact-field-error {
   margin: 0;
   font-size: var(--fs-xs);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--color-danger);
 }
 
@@ -119,7 +119,7 @@
 .contact-form-error {
   margin: 10px 0 0;
   font-size: var(--fs-sm);
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--ff-text-lead, 1));
   color: var(--color-danger);
 }
 
@@ -214,6 +214,6 @@
 .form-success-body {
   margin: 10px 0 0;
   font-size: var(--fs-base);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--ff-text-lead, 1));
   color: var(--color-text);
 }

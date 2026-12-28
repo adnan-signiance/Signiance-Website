@@ -36,8 +36,8 @@
      literal sizes below this block: display (the hero and the giant words), h2 (section heads), title
      (card heads, statements), lead (intro paragraphs), body, small (notes, captions) and caption (the
      13px text inside the interface fragments only). */
-  --hv-display: clamp(36px, 24px + 2.7vw, 68px);
-  --hv-h2: clamp(26px, 20px + 1.35vw, 40px); /* every section head, one size */
+  --hv-display: calc(clamp(36px, 24px + 2.7vw, 68px) * var(--ff-display, 1));
+  --hv-h2: calc(clamp(26px, 20px + 1.35vw, 40px) * var(--ff-h2, 1)); /* every section head, one size */
   --hv-title: var(--t-title);
   --hv-lead: var(--t-lead);
   --hv-body: var(--t-body);
@@ -64,7 +64,7 @@
   --hv-pad: 20px; /* text inside a tile: margin + pad meets the site's gutter (28px) */
   --hv-sp: 72px; /* a section's space above and below its content */
   --hv-head-gap: var(--hv-s-8); /* a section head to the block under it */
-  --hv-lead-gap: var(--hv-s-4); /* a head to the paragraph under it */
+  --hv-lead-gap: calc(var(--hv-s-4) * var(--ff-gap, 1)); /* a head to the paragraph under it */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -75,8 +75,8 @@
   color: var(--ink);
   font-family: var(--f-t);
   font-size: var(--hv-body);
-  line-height: 1.5;
-  letter-spacing: normal;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
+  letter-spacing: var(--ff-text-track, normal);
 }
 
 @media (max-width: 1279px) {
@@ -91,9 +91,9 @@
     --hv-pad: 16px;
     --hv-sp: 48px;
     --hv-head-gap: var(--hv-s-6);
-    --hv-lead-gap: var(--hv-s-3);
-    --hv-display: clamp(30px, 8.8vw, 40px); /* the hero's size, so no display figure outgrows the headline */
-    --hv-h2: 26px;
+    --hv-lead-gap: calc(var(--hv-s-3) * var(--ff-gap, 1));
+    --hv-display: calc(clamp(30px, 8.8vw, 40px) * var(--ff-display, 1)); /* the hero's size, so no display figure outgrows the headline */
+    --hv-h2: calc(26px * var(--ff-h2, 1));
   }
 }
 
@@ -172,25 +172,25 @@
 .hv .hv-hbig,
 .hv .hv-giant {
   font-size: var(--hv-h2);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(1.05 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.03em * var(--ff-track, 1));
 }
 .hv .hv-h3 {
   font-size: var(--hv-title);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  line-height: calc(1.15 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.015em * var(--ff-track, 1));
 }
 .hv-statement {
   font-family: var(--f-d);
   font-size: var(--hv-title);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.2 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.01em * var(--ff-track, 1));
 }
 .hv-lead {
   font-size: var(--hv-lead);
-  line-height: 1.45;
+  line-height: calc(1.45 * var(--ff-text-lead, 1));
 }
 
 .hv-link {
@@ -298,9 +298,9 @@
 }
 .hv .hv-h1 {
   font-size: var(--hv-display);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.048em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(0.92 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.048em * var(--ff-track, 1));
 }
 .hv-line {
   display: block;
@@ -315,7 +315,7 @@
   margin-top: var(--hv-s-10);
   max-width: 32em;
   font-size: var(--hv-title);
-  line-height: 1.32;
+  line-height: calc(1.32 * var(--ff-text-lead, 1));
 }
 
 .hv-t-board {
@@ -339,7 +339,7 @@
   background: var(--paper);
   border-radius: 0 var(--hv-r) 0 0;
   font-size: var(--hv-small);
-  line-height: 1.35;
+  line-height: calc(1.35 * var(--ff-text-lead, 1));
   color: var(--ink);
 }
 
@@ -396,7 +396,7 @@
   flex-direction: column;
   gap: var(--hv-s-3);
   font-size: var(--hv-small);
-  line-height: 1.3;
+  line-height: calc(1.3 * var(--ff-text-lead, 1));
 }
 .hv-lb-head {
   display: flex;
@@ -570,7 +570,7 @@
   .hv-sub {
     margin-top: var(--hv-s-6);
     font-size: var(--hv-body);
-    line-height: 1.5;
+    line-height: calc(1.5 * var(--ff-text-lead, 1));
   }
   .hv-t-dark,
   .hv-t-act {
@@ -629,13 +629,13 @@
 }
 .hv .hv-proof-head .hv-h2 {
   font-size: var(--hv-title);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: calc(1.2 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.02em * var(--ff-track, 1));
   color: inherit;
 }
 .hv-proof-note {
   font-size: var(--hv-small);
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
 }
 .hv-proof-strip {
   min-width: 0;
@@ -753,7 +753,7 @@
   margin-top: var(--hv-lead-gap);
   max-width: 32em;
   font-size: var(--hv-title);
-  line-height: 1.32;
+  line-height: calc(1.32 * var(--ff-text-lead, 1));
 }
 .hv-bars {
   margin-top: var(--hv-s-8);
@@ -775,8 +775,8 @@
   padding: var(--hv-s-3) var(--hv-s-5);
   font-family: var(--f-d);
   font-size: var(--hv-title);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: var(--ff-w-title, 500);
+  letter-spacing: calc(-0.01em * var(--ff-track, 1));
   cursor: pointer;
 }
 .hv-barrow summary::-webkit-details-marker {
@@ -844,9 +844,9 @@
   align-items: flex-end;
   font-family: var(--f-d);
   font-size: var(--hv-h2);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(1 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.03em * var(--ff-track, 1));
 }
 @media (max-width: 1023px) {
   .hv-gap {
@@ -994,7 +994,7 @@
   color: var(--ink);
   font-family: var(--f-t);
   font-size: var(--hv-small);
-  line-height: 1.35;
+  line-height: calc(1.35 * var(--ff-text-lead, 1));
   padding: var(--hv-s-5) var(--hv-s-5) var(--hv-s-8);
   display: grid;
   gap: var(--hv-s-3);
@@ -1353,9 +1353,9 @@
 .hv-stage-dur {
   font-family: var(--f-d);
   font-size: var(--hv-title);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-weight: var(--ff-w-title, 500);
+  letter-spacing: calc(-0.01em * var(--ff-track, 1));
+  line-height: calc(1.15 * var(--ff-lead, 1));
 }
 .hv-stage--0 .hv-stage-fill {
   background: var(--tile-2);
@@ -1452,9 +1452,9 @@
 .hv-st-fig {
   font-family: var(--f-d);
   font-size: var(--hv-h2);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(0.95 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.035em * var(--ff-track, 1));
   font-variant-numeric: tabular-nums;
 }
 .hv-st-cap {
@@ -1616,9 +1616,9 @@
 .hv-wk-figv {
   font-family: var(--f-d);
   font-size: var(--hv-h2);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(0.95 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.035em * var(--ff-track, 1));
 }
 .hv-wk-figl {
   max-width: 20ch;
@@ -1800,8 +1800,8 @@
   font-family: var(--f-d);
   font-size: var(--hv-lead);
   font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: calc(-0.01em * var(--ff-track, 1));
+  line-height: calc(1.15 * var(--ff-lead, 1));
 }
 .hv-q-who {
   margin-top: var(--hv-s-4);
@@ -1977,7 +1977,7 @@
   font-family: var(--f-t);
   font-size: var(--hv-lead);
   font-weight: 400;
-  letter-spacing: normal;
+  letter-spacing: var(--ff-text-track, normal);
 }
 .hv-faq-q {
   display: flex;
@@ -1990,7 +1990,8 @@
   text-align: left;
   color: var(--ink-soft);
   font-size: var(--hv-lead);
-  line-height: 1.35;
+  letter-spacing: inherit;
+  line-height: calc(1.35 * var(--ff-text-lead, 1));
   cursor: pointer;
   transition: color 150ms ease;
 }
@@ -2033,8 +2034,8 @@
 .hv-faq-a p {
   font-family: var(--f-d);
   font-size: var(--hv-title);
-  line-height: 1.32;
-  letter-spacing: -0.005em;
+  line-height: calc(1.32 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.005em * var(--ff-track, 1));
   max-width: 34ch;
 }
 .hv-faq-a[hidden] {
@@ -2065,8 +2066,8 @@
   .hv-faq-a p {
     font-family: var(--f-t);
     font-size: var(--hv-lead);
-    line-height: 1.45;
-    letter-spacing: normal;
+    line-height: calc(1.45 * var(--ff-text-lead, 1));
+    letter-spacing: var(--ff-text-track, normal);
   }
   .hv-faq-q {
     padding: var(--hv-s-3) 0;
@@ -2110,7 +2111,7 @@
 }
 .hv-founder-quote p {
   font-size: var(--hv-title);
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
   max-width: 36em;
 }
 .hv-sign {
@@ -2162,7 +2163,7 @@
 }
 .hv-contact-lead {
   font-size: var(--hv-lead);
-  line-height: 1.45;
+  line-height: calc(1.45 * var(--ff-text-lead, 1));
   max-width: 30em;
 }
 .hv-ways {
@@ -2189,8 +2190,8 @@
 .hv-way-t {
   font-family: var(--f-d);
   font-size: var(--hv-title);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: var(--ff-w-title, 500);
+  letter-spacing: calc(-0.01em * var(--ff-track, 1));
   overflow-wrap: anywhere;
 }
 .hv-way-n {
@@ -2232,7 +2233,7 @@
 }
 .hv-write-h {
   font-size: var(--hv-title);
-  letter-spacing: -0.01em;
+  letter-spacing: calc(-0.01em * var(--ff-track, 1));
 }
 .hv-write-toggle {
   justify-self: start;
@@ -2257,7 +2258,7 @@
   grid-column: 1 / -1;
   padding: 0 var(--hv-pad);
   font-size: var(--hv-small);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--tile-2);
   max-width: 120ch;
 }
@@ -2453,9 +2454,9 @@
   align-items: center;
   font-family: var(--f-d);
   font-size: var(--hv-display);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(0.98 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.04em * var(--ff-track, 1));
   white-space: nowrap;
   color: var(--ink);
 }
@@ -2466,7 +2467,7 @@
   max-width: 600px;
   margin-top: var(--hv-s-6);
   font-size: var(--hv-lead);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
   color: var(--ink-soft);
 }
 .hv-hero-actions {
@@ -2474,54 +2475,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--hv-s-3) var(--hv-s-8);
+  gap: var(--hv-s-3);
   margin-top: var(--hv-s-10);
 }
-.hv-hero-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--hv-s-3);
-  min-height: 44px;
-  padding: var(--hv-s-3) var(--hv-s-6);
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--color-white);
-  font: 500 var(--hv-body) / 1 var(--f-t);
-  white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.25s var(--ease-out);
-}
-.hv-hero-btn:hover {
-  background: var(--accent-strong);
-}
-.hv-hero-btn:active {
-  transform: scale(0.97);
-}
-.hv-hero-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--hv-s-2);
-  min-height: 44px;
-  font-size: var(--hv-body);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--blue-200);
-  text-underline-offset: 6px;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease, text-underline-offset 0.2s ease;
-}
-.hv-hero-link:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
-  text-underline-offset: 9px;
-}
-.hv-hero-arr {
-  display: inline-block;
-  transition: transform 0.3s var(--ease-out);
-}
-.hv-hero-btn:hover .hv-hero-arr,
-.hv-hero-link:hover .hv-hero-arr {
-  transform: translateX(4px);
-}
-
 @media (max-width: 767px) {
   .hv .hv-hero {
     min-height: 0;

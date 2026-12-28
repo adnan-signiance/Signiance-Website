@@ -228,7 +228,7 @@ export default async function HallmarkHome() {
               />
             </div>
             <ol className="hm-rows">
-              {services.map((sv) => (
+              {services.slice(0, 5).map((sv) => (
                 <li key={sv.id} className="hm-row">
                   <h3>
                     <Link href={`/services/${sv.slug}`}>{sv.homeTitle ?? sv.title}</Link>

@@ -72,7 +72,7 @@
 .bd-head-note {
   max-width: 40ch;
   font-size: var(--hv-lead);
-  line-height: 1.45;
+  line-height: calc(1.45 * var(--ff-text-lead, 1));
 }
 .bd-row {
   display: grid;
@@ -137,15 +137,15 @@
 }
 .hv .bd-h1 {
   font-size: var(--t-display);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.042em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(1 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.042em * var(--ff-track, 1));
   overflow-wrap: break-word;
 }
 .hv .bd-h1--long {
   font-size: var(--hv-h2);
-  line-height: 1.1;
-  letter-spacing: -0.032em;
+  line-height: calc(1.1 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.032em * var(--ff-track, 1));
 }
 .bd-hero-meta {
   margin-top: var(--hv-s-5);
@@ -157,7 +157,7 @@
   max-width: 54ch;
   margin-top: var(--hv-s-5);
   font-size: var(--hv-lead);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
 }
 .bd-hero-more {
   display: flex;
@@ -221,9 +221,9 @@
 .bd-fig .bd-fig-n {
   font-family: var(--f-d);
   font-size: var(--hv-h2);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(1 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.035em * var(--ff-track, 1));
 }
 
 /* ------------------------------------------------------------------ one engagement */
@@ -268,9 +268,9 @@
   display: block;
   font-family: var(--f-d);
   font-size: var(--hv-h2);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(1.05 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.035em * var(--ff-track, 1));
 }
 .bd-case-meta {
   margin-top: auto;
@@ -319,7 +319,7 @@
   gap: var(--hv-s-5);
 }
 .hv .bd-close-words .hv-h2 {
-  font-size: clamp(24px, 18px + 1vw, 32px);
+  font-size: calc(clamp(24px, 18px + 1vw, 32px) * var(--ff-h2, 1));
 }
 .bd-close-ask .bd-art {
   height: 200px;
@@ -419,7 +419,7 @@
   gap: var(--hv-s-5);
   font-family: var(--f-d);
   font-size: var(--hv-title);
-  line-height: 1.25;
+  line-height: calc(1.25 * var(--ff-lead, 1));
 }
 .bd-tech {
   display: grid;
@@ -482,7 +482,7 @@ a.bd-tile .hv-h3 {
 .bd-week-art > span {
   font-family: var(--f-d);
   font-size: var(--hv-title);
-  font-weight: 500;
+  font-weight: var(--ff-w-title, 500);
 }
 .bd-week-art .bd-art {
   flex: 1 1 0;
@@ -500,7 +500,7 @@ a.bd-tile .hv-h3 {
   gap: var(--hv-s-4);
 }
 .hv .bd-week-text .hv-h3 {
-  font-size: clamp(20px, 16px + 0.6vw, 26px);
+  font-size: calc(clamp(20px, 16px + 0.6vw, 26px) * var(--ff-title, 1));
 }
 .bd-week-doc {
   display: grid;
@@ -519,7 +519,7 @@ a.bd-tile .hv-h3 {
   gap: var(--hv-s-4);
 }
 .hv .bd-model .hv-h3 {
-  font-size: clamp(20px, 16px + 0.6vw, 26px);
+  font-size: calc(clamp(20px, 16px + 0.6vw, 26px) * var(--ff-title, 1));
 }
 .bd-model-when {
   font-weight: 600;
@@ -544,9 +544,9 @@ a.bd-tile .hv-h3 {
 .bd-say p {
   max-width: 34ch;
   font-family: var(--f-d);
-  font-size: clamp(18px, 14px + 0.6vw, 23px);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-size: calc(clamp(18px, 14px + 0.6vw, 23px) * var(--ff-title, 1));
+  line-height: calc(1.25 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.015em * var(--ff-track, 1));
 }
 .bd-why {
   display: grid;
@@ -606,7 +606,7 @@ a.bd-tile .hv-h3 {
   gap: var(--hv-s-4);
 }
 .hv .bd-featured-text .hv-h2 {
-  font-size: clamp(22px, 17px + 1vw, 32px);
+  font-size: calc(clamp(22px, 17px + 1vw, 32px) * var(--ff-h2, 1));
 }
 .hv .cs-filter-rail {
   margin: 0 var(--hv-pad) var(--hv-s-6);
@@ -629,13 +629,13 @@ a.bd-tile .hv-h3 {
   order: -1;
   font-family: var(--f-d);
   font-size: var(--hv-title);
-  font-weight: 500;
-  line-height: 1.15;
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.15 * var(--ff-lead, 1));
 }
 .hv .bd-facts-dl .bd-facts-n dd {
   font-size: var(--hv-display);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  line-height: calc(0.95 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.045em * var(--ff-track, 1));
 }
 .bd-story {
   display: grid;
@@ -753,7 +753,7 @@ a.bd-tile .hv-h3 {
 .hv .prose {
   margin: 0 auto;
   font-size: var(--hv-lead);
-  line-height: 1.65;
+  line-height: calc(1.65 * var(--ff-text-lead, 1));
   color: var(--ink);
 }
 .hv .prose > :is(p, ul, ol, dl, figure, blockquote, pre, div) {
@@ -769,7 +769,7 @@ a.bd-tile .hv-h3 {
   font-weight: 500;
 }
 .hv .prose h2 {
-  font-size: clamp(22px, 17px + 0.7vw, 28px);
+  font-size: calc(clamp(22px, 17px + 0.7vw, 28px) * var(--ff-title, 1));
 }
 .hv .prose h3 {
   font-size: var(--hv-title);
@@ -833,15 +833,27 @@ a.bd-tile .hv-h3 {
 .bd-five .bd-tile {
   padding: var(--hv-s-4);
 }
+/* Five drawings with two-word-and-more names need the room sooner than the plain five do. */
+@media (min-width: 640px) and (max-width: 1199px) {
+  .bd-others {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .bd-others > * {
+    grid-column: span 2;
+  }
+  .bd-others > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
 .bd-band {
   min-height: 220px;
 }
 .bd-band-n {
   font-family: var(--f-d);
   font-size: var(--hv-h2);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(1 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.035em * var(--ff-track, 1));
 }
 .bd-steps3--up > :nth-child(1) {
   margin-top: var(--hv-s-16);
@@ -860,7 +872,7 @@ a.bd-tile .hv-h3 {
   height: 190px;
 }
 .hv .bd-ind .hv-h3 {
-  font-size: clamp(20px, 16px + 0.6vw, 26px);
+  font-size: calc(clamp(20px, 16px + 0.6vw, 26px) * var(--ff-title, 1));
 }
 .bd-ind-stat strong {
   font-weight: 600;
@@ -875,7 +887,7 @@ a.bd-tile .hv-h3 {
 }
 .bd-ba > .bd-t--soft {
   font-size: var(--hv-lead);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--ff-text-lead, 1));
 }
 .bd-ba-after {
   min-height: 290px;
@@ -883,10 +895,10 @@ a.bd-tile .hv-h3 {
 .bd-ba-n strong {
   display: block;
   font-family: var(--f-d);
-  font-size: clamp(44px, 28px + 3vw, 80px);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  font-size: calc(clamp(44px, 28px + 3vw, 80px) * var(--ff-h2, 1));
+  font-weight: var(--ff-w-display, 500);
+  line-height: calc(0.95 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.05em * var(--ff-track, 1));
   color: var(--ds-accent);
 }
 .bd-ba-n {
@@ -910,7 +922,45 @@ a.bd-tile .hv-h3 {
   background: var(--tile);
 }
 .hv .bd-lane .hv-h3 {
-  font-size: clamp(20px, 16px + 0.6vw, 26px);
+  font-size: calc(clamp(20px, 16px + 0.6vw, 26px) * var(--ff-title, 1));
+}
+/* A risk reads across: its name, how it happens, and what stops it. Not a link, so no hover. */
+.bd-risk {
+  display: grid;
+  grid-template-columns: 3fr 5fr 5fr;
+  align-items: center;
+  gap: var(--hv-s-6);
+  min-height: 88px;
+  padding: var(--hv-s-4) var(--hv-pad);
+  border-radius: var(--hv-r);
+  background: var(--tile);
+}
+.hv .bd-risk .hv-h3 {
+  font-size: calc(clamp(20px, 16px + 0.6vw, 26px) * var(--ff-title, 1));
+}
+.bd-risk-fix {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hv-s-3);
+  font-weight: 500;
+}
+.bd-risk-fix svg {
+  flex: none;
+  margin-top: 2px;
+}
+@media (max-width: 1023px) {
+  .bd-risk {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bd-risk > h3 {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 639px) {
+  .bd-risk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hv-s-3);
+  }
 }
 .bd-lane-go {
   display: flex;
@@ -1019,13 +1069,13 @@ a.bd-tile .hv-h3 {
   scroll-margin-top: 88px;
 }
 .hv .bd-legal-text h2 {
-  font-size: clamp(20px, 16px + 0.6vw, 26px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: calc(clamp(20px, 16px + 0.6vw, 26px) * var(--ff-title, 1));
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.1 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.02em * var(--ff-track, 1));
 }
 .bd-legal-text :is(p, li) {
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--ff-text-lead, 1));
 }
 .hv .bd-legal-text ul {
   display: grid;
