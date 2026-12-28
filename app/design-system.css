@@ -473,6 +473,89 @@ html body .site-header .site-panel.is-open .site-mega-list li {
   animation-delay: calc(var(--i, 0) * 35ms + 40ms);
 }
 
+/* Solutions: a tile, then three groups of links. The industries take two columns. */
+html body .site-header .site-sol {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr) minmax(0, 4fr) minmax(0, 4fr);
+  gap: 16px;
+  padding: 16px;
+}
+html body .site-header .site-sol-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-brand);
+  color: var(--ds-on-brand);
+}
+html body .site-header .site-sol-art {
+  display: block;
+  flex: 1;
+  height: 150px;
+  min-height: 150px;
+}
+html body .site-header .site-sol-art .iso {
+  width: 100%;
+  height: 100%;
+}
+html body .site-header .site-sol-card-text {
+  display: grid;
+  gap: 4px;
+  font-size: calc(14px * var(--ff-text, 1));
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
+}
+html body .site-header .site-sol-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: calc(18px * var(--ff-title, 1));
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.2 * var(--ff-lead, 1));
+}
+html body .site-header .site-sol-head {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: calc(14px * var(--ff-text, 1));
+  line-height: calc(1.4 * var(--ff-text-lead, 1));
+  color: var(--ds-ink-muted);
+}
+html body .site-header .site-sol-group ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .site-header .site-sol-group--industry ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html body .site-header .site-sol-item {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: var(--ds-radius-lg);
+  color: var(--ds-ink);
+  transition: background-color 0.2s ease;
+}
+html body .site-header .site-sol-item:is(:hover, :focus-visible, [aria-current="page"]) {
+  background: var(--ds-bg);
+}
+html body .site-header .site-sol-item:is(:hover, :focus-visible, [aria-current="page"]) .site-panel-small-label,
+html body .site-header .site-sol-all {
+  color: var(--ds-brand);
+}
+html body .site-header .site-sol-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Resources: a short list, each item with its line underneath. */
 html body .site-header .site-panel--small {
   width: 320px;
@@ -547,6 +630,17 @@ html body .site-header .site-panel-small-item .site-panel-arrow {
     filter: none;
   }
   html body .site-header .site-sheet-link {
+    color: var(--ds-on-brand);
+  }
+  html body .site-header .site-sheet-group {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 12px;
+  }
+  html body .site-header .site-sheet-group-head {
+    margin: 0;
+    padding: 6px 0 4px 4px;
+    font-size: calc(14px * var(--ff-text, 1));
     color: var(--ds-on-brand);
   }
   html body .site-header :is(.site-sheet-caret, .site-sheet-caret-mark) {

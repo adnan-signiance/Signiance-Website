@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Testimonials from "@/components/Testimonials";
 import CaseStudiesGrid from "@/components/CaseStudiesGrid";
+import { SOLUTIONS } from "@/lib/solutionsNav";
 import { caseStudyEntries, footerColumns, services, testimonials } from "@/lib/data";
 
 // The header reads the current route; outside the App Router there is no router context.
@@ -165,6 +166,15 @@ describe("Mobile menu sheet (WCAG 2.4.3)", () => {
     const serviceHrefs = Array.from(servicesGroup!.querySelectorAll("a")).map((a) => a.getAttribute("href"));
     expect(serviceHrefs).toEqual(services.map((sv) => `/services/${sv.slug}`));
 
+    const solutions = within(sheet).getByRole("button", { name: /^solutions$/i });
+    const solutionsGroup = document.getElementById(solutions.getAttribute("aria-controls")!);
+    expect(solutionsGroup).toBeTruthy();
+    for (const g of SOLUTIONS) {
+      const group = solutionsGroup!.querySelector(`[aria-labelledby="sheet-solutions-${g.id}"]`);
+      const links = Array.from(group!.querySelectorAll("a")).map((a) => a.getAttribute("href"));
+      expect(links).toEqual(expect.arrayContaining(g.items.map((i) => i.href)));
+    }
+
     const resources = within(sheet).getByRole("button", { name: /^resources$/i });
     const resourcesId = resources.getAttribute("aria-controls");
     expect(resourcesId).toBeTruthy();
@@ -174,8 +184,6 @@ describe("Mobile menu sheet (WCAG 2.4.3)", () => {
       "/case-studies",
       "/readiness",
       "/blog",
-      "/aws-quick",
-      "/aws-kiro-credits-program",
       "/careers",
     ]);
   });

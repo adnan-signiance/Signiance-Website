@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Section from "./Section";
 
-/** Why Signiance: twelve years of running production, and the people who do it. */
+/** Why Signiance: five years of running production, and the people who do it. */
 export default function HomeOnCall() {
   return (
     <Section id="why" className="hv-about" labelledBy="hv-about-h">
       <div className="hv-about-top">
         <h2 id="hv-about-h" className="hv-h2" data-r>
-          Twelve years on call
+          Five years on call
         </h2>
         <p className="hv-lead" data-r>
-          Most AI shops have never run production. We have spent over a decade keeping cloud systems up, and we bring the same discipline to AI:
+          Most AI shops have never run production. We have spent five years keeping cloud systems up, and we bring the same discipline to AI:
           evals instead of vibes, dashboards instead of guesswork, an owner when something breaks.
         </p>
       </div>
@@ -31,12 +31,12 @@ export default function HomeOnCall() {
         </figure>
         <div className="hv-about-side">
           <div className="hv-about-badge" data-r>
-            <Image src="/media/aws-well-architected-partner.webp" alt="AWS Well-Architected Partner Program" width={1000} height={1000} />
+            <Image src="/media/aws-advanced-tier-partner.webp" alt="AWS Partner: Advanced Tier Services" width={1000} height={1000} />
           </div>
           <dl className="hv-facts" data-r>
             <div>
               <dt>Running production</dt>
-              <dd>12 years</dd>
+              <dd>5 years</dd>
             </div>
             <div>
               <dt>AWS partner</dt>

@@ -19,7 +19,7 @@ export default function WhySigniance() {
   return (
     <section id="why" className="home-section home-why sec-split">
       <div className="sec-split-head">
-        <RevealHeading className="section-label why-claim">We&apos;ve been running production for twelve years.</RevealHeading>
+        <RevealHeading className="section-label why-claim">We&apos;ve been running production for five years.</RevealHeading>
       </div>
 
       <div className="sec-split-body why-body">
@@ -36,7 +36,7 @@ export default function WhySigniance() {
           ))}
           <RevealItem className="why-col why-col--us">
             <h3 className="why-col-name">Signiance</h3>
-            <p className="why-col-line">A senior team that has spent over a decade keeping cloud systems up, now applying that same discipline to AI.</p>
+            <p className="why-col-line">A senior team that has spent five years keeping cloud systems up, now applying that same discipline to AI.</p>
             <ul className="why-points">
               {POINTS.map((p) => (
                 <li key={p}>{p}</li>

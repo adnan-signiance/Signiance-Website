@@ -7,17 +7,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { brand, caseStudyEntries, services } from "@/lib/data";
 import "../app/header.css";
+import { SOLUTIONS } from "@/lib/solutionsNav";
 import Icon from "./Icon";
+import { TestArt } from "./iso/art";
 import { NavArrowDown, NavArrowRight } from "iconoir-react";
 
-type MenuName = "services" | "resources";
+type MenuName = "services" | "solutions" | "resources";
 
 const RESOURCES = [
   { label: "Case Studies", href: "/case-studies", blurb: "AI in production, with the numbers" },
   { label: "AI readiness check", href: "/readiness", blurb: "Score one workflow in five minutes" },
   { label: "Blogs", href: "/blog", blurb: "Notes from shipping AI for real users" },
-  { label: "AWS Quick", href: "/aws-quick", blurb: "The AI assistant for work, set up for you" },
-  { label: "Free Kiro credits", href: "/aws-kiro-credits-program", blurb: "Three months of AWS Kiro for startups" },
   { label: "Careers", href: "/careers", blurb: "Build production AI with us" },
 ];
 
@@ -66,10 +66,12 @@ export default function Header() {
     pathname.startsWith("/case-studies") ||
     pathname.startsWith("/blog") ||
     pathname.startsWith("/readiness") ||
-    pathname.startsWith("/aws-quick") ||
-    pathname.startsWith("/aws-kiro-credits-program") ||
     pathname.startsWith("/careers");
-  const isIndustriesPage = pathname.startsWith("/industries");
+  const isSolutionsPage =
+    pathname.startsWith("/industries") ||
+    pathname.startsWith("/solutions") ||
+    pathname.startsWith("/aws-quick") ||
+    pathname.startsWith("/aws-kiro-credits-program");
   const isHowWeWorkPage = pathname.startsWith("/how-we-work");
   const isAboutPage = pathname.startsWith("/about");
 
@@ -83,14 +85,16 @@ export default function Header() {
   const [resourcesLeft, setResourcesLeft] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const servicesTriggerRef = useRef<HTMLSpanElement>(null);
+  const solutionsTriggerRef = useRef<HTMLSpanElement>(null);
   const resourcesTriggerRef = useRef<HTMLSpanElement>(null);
-  const panelRefs = useRef<Record<MenuName, HTMLDivElement | null>>({ services: null, resources: null });
+  const panelRefs = useRef<Record<MenuName, HTMLDivElement | null>>({ services: null, solutions: null, resources: null });
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Scroll behaviour, one pass per frame: the bar stays where it is, turns solid once the page
@@ -151,6 +155,7 @@ export default function Header() {
     setLastPathname(pathname);
     setMobileOpen(false);
     setMobileServicesOpen(false);
+    setMobileSolutionsOpen(false);
     setMobileResourcesOpen(false);
     setActiveMenu(null);
   }
@@ -161,6 +166,7 @@ export default function Header() {
       if (window.innerWidth > 1080) {
         setMobileOpen(false);
         setMobileServicesOpen(false);
+        setMobileSolutionsOpen(false);
         setMobileResourcesOpen(false);
       }
     };
@@ -213,8 +219,8 @@ export default function Header() {
   const onPanelKeyDown = (event: React.KeyboardEvent, name: MenuName) => {
     if (event.key === "Escape") {
       setActiveMenu(null);
-      const trigger = name === "services" ? servicesTriggerRef.current : resourcesTriggerRef.current;
-      trigger?.querySelector<HTMLElement>("button, a")?.focus();
+      const triggers = { services: servicesTriggerRef, solutions: solutionsTriggerRef, resources: resourcesTriggerRef };
+      triggers[name].current?.querySelector<HTMLElement>("button, a")?.focus();
       return;
     }
     const links = Array.from(panelRefs.current[name]?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
@@ -254,6 +260,7 @@ export default function Header() {
       if (event.key === "Escape") {
         setMobileOpen(false);
         setMobileServicesOpen(false);
+        setMobileSolutionsOpen(false);
         setMobileResourcesOpen(false);
         toggleRef.current?.focus();
         return;
@@ -335,13 +342,26 @@ export default function Header() {
               </button>
             </span>
 
-            <Link
-              href="/industries"
-              className={`site-link${isIndustriesPage ? " is-current" : ""}`}
-              aria-current={isIndustriesPage ? "page" : undefined}
+            <span
+              ref={solutionsTriggerRef}
+              className="site-item"
+              onMouseEnter={() => openMenu("solutions")}
+              onMouseLeave={scheduleClose}
             >
-              Industries
-            </Link>
+              {/* Solutions has no page of its own, so the trigger carries the label. */}
+              <button
+                type="button"
+                className={`site-link site-link--button${isSolutionsPage ? " is-current" : ""}`}
+                aria-haspopup="true"
+                aria-expanded={activeMenu === "solutions"}
+                aria-controls="nav-panel-solutions"
+                onClick={() => toggleMenu("solutions")}
+                onKeyDown={(e) => onTriggerKeyDown(e, "solutions")}
+              >
+                Solutions
+                <Chevron open={activeMenu === "solutions"} />
+              </button>
+            </span>
 
             <span
               ref={resourcesTriggerRef}
@@ -463,6 +483,62 @@ export default function Header() {
         )}
       </div>
 
+      {/* Solutions: a way in on the left, then every solution by industry, by type of company and by campaign. */}
+      <div
+        id="nav-panel-solutions"
+        ref={(el) => {
+          panelRefs.current.solutions = el;
+        }}
+        className={`site-panel site-panel--services${activeMenu === "solutions" ? " is-open" : ""}`}
+        onMouseEnter={keepOpen}
+        onMouseLeave={scheduleClose}
+        onKeyDown={(e) => onPanelKeyDown(e, "solutions")}
+      >
+        {rendered === "solutions" && (
+          <div className="site-sol">
+            <Link href="/readiness" className="site-sol-card iso-hover">
+              <span className="site-sol-art" aria-hidden="true">
+                <TestArt className="iso--dark" />
+              </span>
+              <span className="site-sol-card-text">
+                <span className="site-sol-card-title">
+                  AI readiness check
+                  <Icon as={NavArrowRight} size={16} />
+                </span>
+                <span>Score one workflow in five minutes.</span>
+              </span>
+            </Link>
+            {SOLUTIONS.map((g) => (
+              <div key={g.id} className={`site-sol-group site-sol-group--${g.id}`}>
+                <p id={`nav-solutions-${g.id}`} className="site-sol-head">
+                  {g.head}
+                </p>
+                <ul aria-labelledby={`nav-solutions-${g.id}`}>
+                  {g.items.map((s) => (
+                    <li key={s.href}>
+                      <Link href={s.href} className="site-sol-item" aria-current={pathname === s.href ? "page" : undefined}>
+                        <span className="site-panel-small-label">{s.label}</span>
+                        <span className="site-panel-small-blurb">{s.blurb}</span>
+                      </Link>
+                    </li>
+                  ))}
+                  {g.id === "industry" && (
+                    <li>
+                      <Link href="/industries" className="site-sol-item">
+                        <span className="site-panel-small-label site-sol-all">
+                          All industries
+                          <Icon as={NavArrowRight} size={14} />
+                        </span>
+                      </Link>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div
         id="nav-panel-resources"
         ref={(el) => {
@@ -513,9 +589,10 @@ export default function Header() {
             className="site-sheet-close"
             aria-label="Close menu"
             onClick={() => {
-              // Every close path collapses both groups, so the sheet reopens tidy.
+              // Every close path collapses every group, so the sheet reopens tidy.
               setMobileOpen(false);
               setMobileServicesOpen(false);
+              setMobileSolutionsOpen(false);
               setMobileResourcesOpen(false);
               toggleRef.current?.focus();
             }}
@@ -554,9 +631,39 @@ export default function Header() {
           </div>
 
           <div className="site-sheet-row" style={{ "--i": 1 } as React.CSSProperties}>
-            <Link href="/industries" className="site-sheet-link">
-              Industries
-            </Link>
+            <button
+              type="button"
+              className="site-sheet-link site-sheet-link--button"
+              aria-expanded={mobileSolutionsOpen}
+              aria-controls="site-sheet-solutions"
+              onClick={() => setMobileSolutionsOpen((v) => !v)}
+            >
+              Solutions
+            </button>
+            <span className="site-sheet-caret-mark" aria-hidden="true">
+              <Chevron open={mobileSolutionsOpen} />
+            </span>
+          </div>
+          <div id="site-sheet-solutions" className={`site-sheet-subs${mobileSolutionsOpen ? " is-open" : ""}`}>
+            <div className="site-sheet-subs-inner">
+              {SOLUTIONS.map((g) => (
+                <div key={g.id} role="group" aria-labelledby={`sheet-solutions-${g.id}`} className="site-sheet-group">
+                  <p id={`sheet-solutions-${g.id}`} className="site-sheet-group-head">
+                    {g.head}
+                  </p>
+                  {g.items.map((s) => (
+                    <Link key={s.href} href={s.href} className="site-sheet-sub">
+                      {s.label}
+                    </Link>
+                  ))}
+                  {g.id === "industry" && (
+                    <Link href="/industries" className="site-sheet-sub">
+                      All industries
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="site-sheet-row" style={{ "--i": 2 } as React.CSSProperties}>
