@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import CampaignBar from "./CampaignBar";
 import Header from "./Header";
 import Footer from "./Footer";
 import RouteMemory from "./RouteMemory";
@@ -16,6 +17,7 @@ export default function PageShell({ children, home = false }: { children: ReactN
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
+      <CampaignBar />
       <div
         className={home ? "page-frame page-frame--home" : "page-frame"}
         style={{

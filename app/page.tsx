@@ -1,5 +1,6 @@
 import "./home-v2.css";
 import "./home-iso.css";
+import "./home-tech.css";
 import PageShell from "@/components/PageShell";
 import JsonLd from "@/components/JsonLd";
 import HomeRoot from "@/components/home/HomeRoot";
@@ -7,6 +8,7 @@ import HomeHero from "@/components/home/HomeHero";
 import HomeProof from "@/components/home/HomeProof";
 import HomeStuck from "@/components/home/HomeStuck";
 import HomeBuild from "@/components/home/HomeBuild";
+import HomeTech from "@/components/home/HomeTech";
 import HomeOnCall from "@/components/home/HomeOnCall";
 import HomeHow from "@/components/home/HomeHow";
 import HomeNumbers from "@/components/home/HomeNumbers";
@@ -25,7 +27,7 @@ import { faqSchema, jsonLdGraph, organizationSchema, websiteSchema } from "@/lib
  * board's edges. Each section is one row of it, closed by its own line and corner marks.
  *
  * The order is the argument: what we do and the live board that shows it, who we've done it for, why
- * pilots stall, what we build, why us, how an engagement runs, what it adds up to, the work, what clients
+ * pilots stall, what we build and what we build it with, why us, how an engagement runs, what it adds up to, the work, what clients
  * say, the guarantee, the questions, the founder's word, then the ask (#contact, which holds the booking
  * widget and the enquiry form, with the readiness check as the softer offer).
  *
@@ -41,6 +43,7 @@ export default function Home() {
         <HomeProof />
         <HomeStuck />
         <HomeBuild />
+        <HomeTech />
         <HomeOnCall />
         <HomeHow />
         <HomeNumbers />

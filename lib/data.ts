@@ -10,7 +10,7 @@ export const socialLinks = {
 } as const;
 
 /** Single source of truth for the public contact address. */
-export const contactEmail = "hello@signiance.com";
+export const contactEmail = "connect@signiance.com";
 
 /**
  * Booking configuration.

@@ -69,7 +69,7 @@ export default function SecurityPage() {
           {
             heading: "8. Contact",
             body: [
-              "Security questions or reports: security@signiance.com. General inquiries: hello@signiance.com.",
+              "Security questions or reports: security@signiance.com. General inquiries: connect@signiance.com.",
             ],
           },
         ]}

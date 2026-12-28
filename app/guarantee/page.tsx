@@ -75,7 +75,7 @@ export default function GuaranteePage() {
           {
             heading: "6. Questions",
             body: [
-              "If you want to check whether your spend and setup qualify, write to hello@signiance.com or book a scoping call from the home page.",
+              "If you want to check whether your spend and setup qualify, write to connect@signiance.com or book a scoping call from the home page.",
             ],
           },
         ]}

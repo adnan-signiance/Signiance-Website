@@ -1,18 +1,18 @@
 # Enquiry delivery via Google Apps Script
 
 The contact form and the readiness check (when someone sends their result) post straight from the browser
-to a Google Apps Script web app. The script emails `hello@signiance.com` and,
+to a Google Apps Script web app. The script emails `connect@signiance.com` and,
 optionally, appends the submission to a Google Sheet. There is no server of our
 own in the path, so the site can be hosted anywhere.
 
 ```
-browser  ──POST text/plain──▶  script.google.com/macros/s/…/exec  ──MailApp──▶  hello@signiance.com
+browser  ──POST text/plain──▶  script.google.com/macros/s/…/exec  ──MailApp──▶  connect@signiance.com
                                                                   └─(optional)─▶  Google Sheet
 ```
 
 ## Set it up (about 5 minutes)
 
-Do this signed in as a **shared company account** (for example `hello@signiance.com`
+Do this signed in as a **shared company account** (for example `connect@signiance.com`
 itself, or a dedicated `website@` mailbox). The email is sent *from* whichever
 account deploys the script, and the script stops working if that account is
 removed. Avoid using a personal account.

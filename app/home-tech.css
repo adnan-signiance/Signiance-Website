@@ -1,0 +1,184 @@
+/* The tech stack on the home page (components/home/HomeTech.tsx): the layers as a list, and the same layers drawn
+   as one stack (components/iso/stack.tsx) that parts above the open one. */
+.hv-tech {
+  display: grid;
+  gap: var(--hv-head-gap) var(--hv-s-8);
+  align-items: center;
+  background: var(--ink);
+  color: var(--color-white);
+}
+.tk-head {
+  padding-inline: var(--hv-pad);
+}
+.tk-head .hv-lead {
+  margin-top: var(--hv-lead-gap);
+  max-width: 44ch;
+}
+
+/* ------------------------------------------------------------------ the list */
+.tk-list {
+  display: grid;
+  gap: var(--hv-s-1);
+}
+.tk-row {
+  display: grid;
+  gap: var(--hv-s-1);
+  width: 100%;
+  padding: 14px var(--hv-pad);
+  border: 0;
+  border-radius: var(--hv-r);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 260ms ease, transform 140ms var(--ease-out);
+}
+.tk-name {
+  font-family: var(--f-d);
+  font-size: var(--hv-title);
+  font-weight: var(--ff-w-title, 500);
+  line-height: calc(1.2 * var(--ff-lead, 1));
+  letter-spacing: calc(-0.015em * var(--ff-track, 1));
+}
+.tk-tools {
+  font-size: var(--hv-small);
+  line-height: 1.45;
+  color: var(--blue-200);
+  transition: color 260ms ease;
+}
+.tk-row[aria-pressed="true"] {
+  background: var(--accent);
+}
+.tk-row[aria-pressed="true"] .tk-tools {
+  color: var(--color-white);
+}
+.tk-row:active {
+  transform: scale(0.99);
+}
+.hv .tk-row:focus-visible {
+  outline-color: var(--color-white);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tk-row[aria-pressed="false"]:hover {
+    background: var(--board-row);
+  }
+}
+
+/* ------------------------------------------------------------------ the stack */
+.tk-stage {
+  position: relative;
+  min-width: 0;
+}
+.tk-art {
+  position: relative;
+  max-height: 460px;
+}
+.tk-art .tk-room {
+  stroke: none;
+}
+/* Layers above the open one go up and the rest go down, half the opening each. With the top one open there is
+   nothing to part, so the stack stays closed in the middle. */
+.tk-layer {
+  --above: clamp(0, var(--open) - var(--i), 1);
+  cursor: pointer;
+  transform: translateY(calc((1 - 2 * var(--above)) * min(var(--open), 1) * 120px)); /* half of OPEN in stack.tsx */
+  transition: transform 760ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.tk-layer path {
+  transition: fill 420ms ease, stroke 420ms ease;
+}
+/* The keys: dark until their layer is open, then lit. */
+.tk-layer {
+  --hi-top: var(--blue-800);
+  --hi-left: var(--blue-800);
+  --hi-right: var(--ds-ink);
+  --logo: var(--blue-200);
+}
+.tk-stage[data-open="0"] .tk-layer--0,
+.tk-stage[data-open="1"] .tk-layer--1,
+.tk-stage[data-open="2"] .tk-layer--2,
+.tk-stage[data-open="3"] .tk-layer--3,
+.tk-stage[data-open="4"] .tk-layer--4 {
+  --top: var(--accent);
+  --left: var(--blue-600);
+  --right: var(--blue-700);
+  --hi-top: var(--color-white);
+  --hi-left: var(--blue-100);
+  --hi-right: var(--blue-200);
+  --logo: var(--ink);
+  --tie: 1;
+}
+.iso-logo {
+  color: var(--logo);
+  fill: var(--logo);
+  transition: fill 420ms ease;
+}
+.tk-art .iso-logo {
+  stroke: none;
+}
+.tk-ties {
+  opacity: var(--tie, 0);
+  transition: opacity 300ms ease;
+}
+
+@media (min-width: 1024px) {
+  .hv-tech {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+  .tk-head {
+    align-self: end;
+  }
+  .tk-list {
+    align-self: start;
+  }
+  .tk-stage {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .tk-art {
+    max-height: 700px;
+  }
+}
+@media (max-width: 1023px) {
+  .tk-stage {
+    grid-row: 2;
+  }
+}
+
+/* The layers land one on another, bottom first, as the section arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .hv.is-js .tk-stage[data-r]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+  .hv.is-js .tk-drop {
+    transition: opacity 420ms ease, transform 760ms var(--ease-expo);
+    transition-delay: calc((4 - var(--i)) * 110ms);
+  }
+  .hv.is-js .tk-stage:not(.is-in) .tk-drop {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+  .tk-stage.is-in .tk-key {
+    transition: transform 420ms var(--ease-out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-layer,
+  .tk-layer path,
+  .iso-logo,
+  .tk-ties,
+  .tk-row {
+    transition: none;
+  }
+}
+/* Short enough on a phone that the stack is still in view while a thumb is on the list. */
+@media (max-width: 639px) {
+  .tk-art {
+    max-height: 390px;
+  }
+  .tk-row {
+    padding-block: 11px;
+  }
+}

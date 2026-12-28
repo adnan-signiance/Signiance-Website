@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { services, caseStudyEntries } from "@/lib/data";
+import { RESOURCES } from "@/lib/resourcesNav";
 
 const ROOT = process.cwd();
 const APP_DIR = join(ROOT, "app");
@@ -82,6 +83,12 @@ function resolves(href: string): boolean {
   if (knownDynamicRoutes.has(clean)) return true;
   return dynamicPrefixes.some((p) => clean.startsWith(`${p}/`));
 }
+
+describe("Resources menu", () => {
+  it("marks exactly the pages that aren't built yet", () => {
+    for (const r of RESOURCES.flatMap((g) => g.items)) expect(resolves(r.href), r.href).toBe(!r.soon);
+  });
+});
 
 describe("route discovery", () => {
   it("finds the expected static routes", () => {

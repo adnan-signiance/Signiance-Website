@@ -213,6 +213,13 @@ export class Scene {
       <path key={k} d={`M${r1(cx - rx)} ${cy}C${r1(cx - rx)} ${r1(cy - h * 1.33)} ${r1(cx + rx)} ${r1(cy - h * 1.33)} ${r1(cx + rx)} ${cy}A${rx} ${ry} 0 0 1 ${r1(cx - rx)} ${cy}`} className="iso-glass" />
     ));
   }
+  /** A symbol from an SVG sprite, lying flat on a level surface and centred on a point. */
+  mark([x, y, z]: P3, href: string, size: number) {
+    const [e, f] = flat([x - size / 2, y - size / 2, z]);
+    return this.push((k) => (
+      <use key={k} href={href} width={size} height={size} transform={`matrix(.866 .5 -.866 .5 ${e} ${f})`} className="iso-logo" />
+    ));
+  }
   /** Words, always upright and centred on a point. */
   label(p: P3, words: string) {
     const [x, y] = flat(p);
